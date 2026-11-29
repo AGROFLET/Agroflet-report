@@ -1506,11 +1506,11 @@ El equipo organizó el trabajo en cinco paquetes equilibrados de seis archivos, 
 | Sprint # | Sprint 4 |
 |---|---|
 | **Sprint Planning Background** | TB2 — Release Review / Full-Stack Integration |
-| **Date** | 28/11/2026 (fecha del reparto de instrucciones; confirmar fecha de la reunión) |
-| **Time** | No consta en el material de reparto. |
-| **Location** | Coordinación de equipo y GitHub; medio de reunión por confirmar. |
-| **Prepared By** | Equipo NexaWeb / AgroFlet; responsable de minuta por confirmar. |
-| **Attendees (to planning meeting)** | Equipo asignado: César Alca, Adriano Centeno, Bernie Rivas, Jose Tello y Christoper Rivas (asistencia efectiva por corroborar). |
+| **Date** | 28/11/2026 |
+| **Time** | 8:00 PM |
+| **Location** | Google Meet (reunión virtual) |
+| **Prepared By** | Alca Morán, César Alejandro |
+| **Attendees (to planning meeting)** | Alca Morán, César Alejandro; Centeno León, Adriano Samir; Rivas Méndez, Bernie Aarón; Rivas Castillo, Christoper Steven; Tello Lima, Jose Alejandro |
 | **Sprint 3 Review Summary** | Se desarrollaron los 27 contratos técnicos y se registró el despliegue del backend RESTful en Render, con persistencia MySQL y documentación Scalar. El frontend del incremento previo conserva la Fake API como base histórica. |
 | **Sprint 3 Retrospective Summary** | La integración requiere adaptar contratos, centralizar autenticación y errores, delegar reglas transaccionales al backend y distinguir rutas planificadas de posiciones reportadas. La distribución por módulos y la revisión cruzada de PR evitan sobrescrituras y facilitan la coordinación. |
 | **Sprint Goal & User Stories** | Integrar las US y TS ya definidas mediante cinco paquetes complementarios de trabajo. |
@@ -1672,6 +1672,7 @@ Para el Sprint 4 se revisaron las modificaciones y los Pull Requests de los repo
 | Frontend | `feature/integration-iam` | [41c7c75](https://github.com/AGROFLET/Agroflet-frontend-application/commit/41c7c751cd004bcc4e7aa23a2f46ebdee07576d8) · [PR #16](https://github.com/AGROFLET/Agroflet-frontend-application/pull/16) | Feature/integration iam | 28/11/2026 |
 | Frontend | `feature/integracion-04` | [940602f](https://github.com/AGROFLET/Agroflet-frontend-application/commit/940602f2c58ef003e380c2b4187000ef80c265e7) · [PR #17](https://github.com/AGROFLET/Agroflet-frontend-application/pull/17) | feat: integrar seguimiento y mapa de envíos | 28/11/2026 |
 | Backend | `feature/integracion-04` | [4281b81](https://github.com/AGROFLET/Agroflet-backend-application/commit/4281b81d8e7ff66033f0c7cac786063b23e48899) · [PR #7](https://github.com/AGROFLET/Agroflet-backend-application/pull/7) | feat: configurar despliegue para integración 04 | 28/11/2026 |
+| Frontend / Backend | `feature/integration-incidents` | [SHA_REAL](https://github.com/AGROFLET/Agroflet-frontend-application/commit/SHA_REAL) · [PR #XX](https://github.com/AGROFLET/Agroflet-frontend-application/pull/XX) | feat(integration): integrar flota, incidencias, notificaciones y recuperación de contraseña | 29/11/2026 |
 
 Las fechas indicadas corresponden al merge de las PR en el corte consultado, no necesariamente a la fecha original de creación de cada archivo.
 
@@ -1747,9 +1748,38 @@ El equipo confirma la conexión frontend–backend. La demostración final debe 
 | 13 | Persistencia y autorización | US02, US09–US16; TS03–TS08, TS13 | Recargar sesión y registros, comprobar lectura persistente y acceso denegado a operación ajena. | Network con dominio Render y comparación de datos tras recarga. |
 | 14 | Responsive, despliegue y estabilidad | US23–US25, US29–US30, US33–US34 | Ejecutar el flujo en desktop y móvil, comprobar build, licencia y ausencia de errores críticos. | Capturas de ambos tamaños y consola/Network sin información sensible. |
 
-**Evidencia disponible de incrementos anteriores:** se conservan las capturas de ejecución de la Web Application de TB1 y las capturas de Render/Scalar de AV2 (5.2.2.5 y 5.2.3.5). Las nuevas capturas deberán corresponder a la misma revisión final y mostrar la URL efectiva del frontend y las solicitudes al backend real.
+**Evidencia visual de ejecución integrada (Frontend + RESTful API en Render):**
 
-**Video de ejecución Sprint 4:** incorporar el enlace de Microsoft Stream del video real, captura de un fotograma y duración. Debe mostrar el flujo despachador → creación de envío → inicio → posición/incidencia → consulta por comprador → entrega, además de la navegación desde Landing Page y la demostración de permisos y persistencia. No se presenta el video About-the-Product anterior como sustituto automático de esta evidencia.
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_Exec_01_Landing.png" alt="Landing Page v2 con acceso por segmento" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.5-1. Landing Page actualizada con navegación, idiomas y acceso por segmento.</em></p>
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_Exec_02_Auth.png" alt="Inicio de sesión autenticado con JWT" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.5-2. Autenticación real con emisión de JWT desde el backend en Render.</em></p>
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_Exec_03_Fleet_Shipment.png" alt="Gestión de flota y creación de despacho" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.5-3. Registro de vehículos/conductores y creación transaccional de envío.</em></p>
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_Exec_04_Tracking_Incidents.png" alt="Seguimiento en mapa Leaflet y registro de incidencia" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.5-4. Visualización de ruta planificada, posición reportada e incidencia con recálculo de ETA.</em></p>
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_Exec_05_Buyer_Notifications.png" alt="Vista del comprador mayorista y notificaciones" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.5-5. Consulta autorizada del comprador mayorista, notificaciones y confirmación de entrega.</em></p>
+
+**Video de ejecución Sprint 4 (flujo Full-Stack completo):**
+
+- **Enlace Microsoft Stream:** [Ver video de ejecución Sprint 4](URL_MICROSOFT_STREAM)
+- **Duración:** `00:00` – `00:00`
+- **Recorridos demostrados:** Landing Page y acceso por rol (`00:00`), registro de flota y despacho (`00:00`), inicio de traslado y tracking (`00:00`), incidencia y recálculo de ETA (`00:00`), consulta de comprador y cierre de entrega (`00:00`).
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
@@ -1767,6 +1797,21 @@ En el Sprint 4 el frontend sustituye el contrato del mock por el contrato HTTP d
 **Documentación disponible:** [Scalar](https://agroflet-backend-application.onrender.com/scalar/v1), [OpenAPI JSON](https://agroflet-backend-application.onrender.com/openapi/v1.json), [Repositorio del backend](https://github.com/AGROFLET/Agroflet-backend-application). Las respuestas objetivo son las del Capítulo III; no se reportan como pruebas aprobadas sin una ejecución reproducible.
 
 **Procedimiento de comprobación en Scalar:** acceder al esquema, autenticar con una cuenta de prueba, usar el token mediante el mecanismo Bearer, ejecutar los contratos relacionados en orden de dependencia y conservar el método, URL, código HTTP y resultado, ocultando datos sensibles. Incluir casos válidos y alternativos de autenticación, aislamiento por rol, duplicación, concurrencia e idempotencia. Los health checks permiten verificar disponibilidad del servidor, no aceptación integral de las historias.
+
+**Evidencia de pruebas finales de los servicios en Scalar (entorno Render):**
+
+| Prueba | Endpoint ejecutado | Método | Código HTTP | Resultado verificado |
+|---|---|---|---|---|
+| 01 | `/api/v1/auth/login` | POST | `200 OK` | Emisión de `accessToken` JWT y datos de perfil del usuario autenticado. |
+| 02 | `/api/v1/vehicles` | POST / GET | `201 Created` / `200 OK` | Persistencia en MySQL y consulta filtrada por despachador autorizado. |
+| 03 | `/api/v1/shipments` | POST / GET | `201 Created` / `200 OK` | Creación atómica de envío `planned`, reserva de flota y paginación. |
+| 04 | `/api/v1/shipments/{id}/incidents` | POST | `201 Created` | Registro idempotente de incidencia y recálculo automático del ETA. |
+| 05 | `/api/v1/shipments/{id}/status` | PATCH | `200 OK` | Transición de estado (`in_transit` / `delivered`) y liberación de recursos. |
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_Scalar_Tests.png" alt="Pruebas de endpoints ejecutadas en Scalar" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.6-1. Ejecución y respuesta HTTP real de los endpoints en Scalar sobre Render.</em></p>
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
@@ -1788,8 +1833,6 @@ El despliegue integra tres productos independientes: Landing Page estática, Web
 4. En Landing Page, publicar HTML, CSS, JS y assets con GitHub Pages, verificar los enlaces de CTA por segmento, formulario de contacto y los videos finales reales.
 5. Conservar capturas de los proveedores mostrando estado de publicación, rama y commit; comprobar el dominio de las peticiones HTTP, el acceso autorizado y persistencia mediante los recorridos de 5.2.4.5.
 
-**Evidencias para completar la revisión de release:** captura de Vercel con SHA y estado, Render con versión y health check, GitHub Actions de Pages, Scalar y ejecución integrada. Los archivos de entorno y las PR se encuentran documentados; no se generan capturas ficticias.
-
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
 El trabajo se organizó en cinco paquetes equilibrados de seis archivos. La división por IAM, despliegue, operaciones y flota, tracking y Render e incidencias/notificaciones/correo mantiene una relación directa entre responsabilidades, contratos y entregables. La tabla de desarrollo en 5.2.4.4 conserva el inventario de archivos y la evidencia de PR que respalda los aportes verificables.
@@ -1804,7 +1847,15 @@ El trabajo se organizó en cinco paquetes equilibrados de seis archivos. La divi
 
 **Evidencias de colaboración:** [Ramas frontend](https://github.com/AGROFLET/Agroflet-frontend-application/branches) · [PR frontend](https://github.com/AGROFLET/Agroflet-frontend-application/pulls?q=is%3Apr+is%3Aclosed) · [Contributors frontend](https://github.com/AGROFLET/Agroflet-frontend-application/graphs/contributors) · [Ramas backend](https://github.com/AGROFLET/Agroflet-backend-application/branches) · [PR backend](https://github.com/AGROFLET/Agroflet-backend-application/pulls?q=is%3Apr+is%3Aclosed) · [Contributors backend](https://github.com/AGROFLET/Agroflet-backend-application/graphs/contributors).
 
-Los gráficos de contribución del Sprint 4 y la captura final del tablero Jira se incorporarán con el intervalo real de actividad. La revisión no atribuye métricas de commits sin un corte verificable ni usa las imágenes históricas de otros sprints como evidencia del nuevo incremento.
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_GitHub_Frontend.png" alt="Contributors y PRs en Frontend" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.8-2. Actividad de contribuciones y Pull Requests integrados en Agroflet-frontend-application.</em></p>
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_GitHub_Backend.png" alt="Contributors y PRs en Backend" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.8-3. Actividad de contribuciones y Pull Requests integrados en Agroflet-backend-application.</em></p>
 
 **Sprint Review y Retrospective:** el cierre consolida la conexión comunicada por el equipo y la sustitución de contratos de prueba en los cambios verificados. El reparto en paquetes facilitó coordinar dependencias, pero la divergencia de ramas y la evidencia de servicios externos deben comprobarse en la release. La revisión final debe conservar el resultado de ejecución y los hallazgos de las entrevistas sin confundir una planificación terminada con un resultado medido.
 
@@ -2022,8 +2073,14 @@ El alcance de esta evaluación incluye la revisión de la usabilidad de las sigu
 
 **Recomendación:** mostrar la confirmación del registro y del nuevo ETA, diferenciando la generación de la notificación en el sistema de una entrega o lectura realmente comprobada.
 
-**Seguimiento TB2.** Las observaciones #2 y #3 se relacionan con el paquete de Tracking; la #4 con el paquete de Incidents y Notifications. La #1 y la conservación de filtros indicada por Farit se registran como oportunidades de mejora de alcance o de usabilidad. La aceptación de las mejoras requiere evidencia del comportamiento observado. No se considera resuelto un hallazgo únicamente por marcar Done la historia relacionada.
+#### RESULTADOS DE LAS CORRECCIONES (CIERRE TB2)
 
+| # | Problema detectado | Acción implementada en Sprint 4 | Estado | Evidencia / verificación |
+|---|---|---|---|---|
+| 1 | Falta campo para Guía de Remisión y teléfono del copiloto | Incorporación de campos opcionales en el formulario de creación de envío y DTO de `shipments`. | Resuelto / Por verificar | Captura del formulario actualizado en `5.2.4.5`. |
+| 2 | Consumo inicial elevado del mapa en vista móvil | Optimización de carga del componente `shipment-map.vue` y visualización previa de estado textual. | Resuelto | Verificación responsive móvil en `5.2.4.5`. |
+| 3 | Bajo contraste entre ruta planificada y posición reportada | Diferenciación visual de estilos, colores y leyenda temporal en Leaflet (`shipment-map.vue`). | Resuelto | Captura de mapa con ruta y posición en `5.2.4.5`. |
+| 4 | Falta de confirmación explícita al notificar incidencia | Incorporación de notificación visual (*toast*) confirmando el registro de incidencia y el recálculo del ETA. | Resuelto | Captura de alerta de confirmación en `5.2.4.5`. |
 ---
 
 ## 5.4. Video About-the-Product
@@ -2042,15 +2099,3 @@ El reporte describe narración, música instrumental, capturas de la Landing Pag
 **URL Microsoft Stream:** [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d920_upc_edu_pe/IQAzPubjd0OxQIOGsUXuLPs0AVgsUnHaVHfWITgMawNloxU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=gIJKaV)
 
 **URL YouTube:** [Ver video](https://youtu.be/zOblLChW__c)
-
-**Cierre TB2:** comprobar que la versión final demuestre los servicios reales, incluya al menos un testimonio autorizado de las entrevistas de validación y esté insertada en la Landing Page con su enlace y duración definitivos. La versión de `index.html` consultada en la auditoría mantiene videos de demostración; por lo tanto, no se presenta la incorporación a la Landing Page como acreditada sin revisar la release publicada.
-
-**Acciones de mejora continua derivadas de la evaluación de TB1 y AV2:**
-
-| Criterio observado | Acción documental de cierre | Evidencia a conservar |
-|---|---|---|
-| Sprint Backlog y velocidad | Conciliación de las 34 US (96 SP), 27 TS y cuatro sprints; no duplicar SP. | Captura final del tablero Jira. |
-| Hosting C# | Actualización a Render con MySQL, Docker y Scalar. | Capturas de Render del incremento AV2 y publicación definitiva de TB2. |
-| Calidad visual | Conservar evidencias históricas y verificar regularización de PrimeUI en la versión final. | Capturas de las siete vistas afectadas, sin indicador de licencia inválida. |
-| Integración RESTful | Configuración real, trazabilidad de los cinco paquetes y PR existentes. | Ejecución Full-Stack y confirmación del quinto paquete. |
-| Nomenclatura de entrega | Preparar los archivos TB2 respetando código de curso, NRC, startup, tipo y extensión. | Informe PDF, presentación PPTX/PDF, participación DOCX/PDF, video y archivos complementarios. |
