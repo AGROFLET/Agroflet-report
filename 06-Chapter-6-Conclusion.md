@@ -47,3 +47,27 @@
 5. **Refinar los artefactos audiovisuales y preparar un piloto en campo.** Utilizar la retroalimentación recibida sobre las primeras versiones del *Video About-the-Product* y *Video About-the-Team* para pulir la narrativa, claridad técnica y demostración de flujos de cara al cierre del proyecto. Paralelamente, planificar una prueba piloto acotada con un despacho real entre centro de acopio y mercado mayorista para recopilar métricas reales de tiempos de espera y cumplimiento de ETA.
 
 6. **Mantener la disciplina de integración continua y sincronización documental.** Conservar el flujo de trabajo basado en GitFlow con revisiones cruzadas en cada Pull Request antes de actualizar las ramas productivas (`main`). Asegurar que cada despliegue de frontend, landing page o web services quede registrado con su respectiva versión, commit y documentación OpenAPI actualizada para evitar desviaciones entre el informe final y el software publicado.
+
+---
+
+## Video About-the-Team 
+
+**Nomenclatura del archivo:** `upc-pre-202620-1asi0730-16127-agroflet-about-the-team-sprint-4`
+
+El video About-the-Team resume el proceso de trabajo realizado por el equipo NexaWeb durante el ciclo de vida del proyecto AgroFlet. El video se estructura con los testimonios individuales de cada integrante ante cámara describiendo sus actividades, logros y competencias desarrolladas.
+
+El equipo adoptó Domain-Driven Design (DDD) como eje organizativo de la arquitectura, estructurando la solución en cinco Bounded Contexts (IAM, Fleet & Resource Management, Shipment & Dispatch Operations, Real-Time Tracking & Telemetry, y Incident, Alert & Audit Management), lo que permitió distribuir de forma equilibrada y modular el desarrollo tanto en el frontend (Vue.js 3 con Vite y PrimeVue) como en el backend (ASP.NET Core con persistencia en MySQL). La coordinación se ejecutó a lo largo de los sprints con objetivos definidos, matrices de liderazgo y colaboración, flujo GitFlow y comunicación continua mediante canales asincrónicos.
+
+| Sección | Timing | Descripción |
+| :--- | :---: | :--- |
+| Testimonio — Christopher | `00:00 – 01:46` | Presentación del equipo AgroFlet. Organización inicial de prioridades, actividades y coordinaciones del equipo. Continuidad técnica, revisión de integración entre componentes, resolución de fallos y ajustes finales para el despliegue en línea. Oportunidad de mejora: mejor distribución de responsabilidades, revisiones más frecuentes, mayor transferencia de conocimiento y delegación con autonomía. |
+| Testimonio — César Alca | `01:47 – 03:25` | Investigación cualitativa (*needfinding*) sobre mermas en el transporte agrícola y entrevistas al segmento 1. Modelado de dominio con EventStorming y arquitectura de software bajo el modelo C4. Desarrollo modular en Frontend con GitFlow (vistas y componentes de gestión operativa) y revisiones cruzadas en *pull requests*. Oportunidades de mejora: alinear estrictamente el alcance del documento con el código desplegado y realizar integraciones (*merges*) más tempranas antes del cierre del Sprint. |
+| Testimonio — Adriano Centeno | `03:26 – 05:34` | Investigación del transporte agrícola en el Perú, entrevistas a productores mayoristas, User Personas y EventStorming. Liderazgo en *wireframes* y *mockups* de la Landing Page y la aplicación web; participación en Impact Mapping y User Stories. Desarrollo bajo GitFlow: sistema de internacionalización (i18n) con persistencia en navegador, *footer* y página legal en la Landing; módulos de configuración de perfil, cambio de contraseña, selector de idioma y términos de servicio en la app web, además de liderar la consolidación documental. Oportunidad de mejora: sincronizar mejor el reporte con producción para no documentar historias antes de desplegarlas. |
+| Testimonio — Bernie Rivas | `05:35 – 06:40` | Diseño de entrevistas de validación, redacción de historias de usuario y apoyo en la documentación del proyecto y despliegue web dentro de los plazos establecidos. Oportunidad de mejora: mayor atención en la revisión de detalles formales y consistencia de la documentación preparada en GitHub. |
+| Testimonio — Jose Tello | `06:41 – 08:34` | Investigación sobre transporte agrícola, identidad visual, diseño UX, *wireframes* y *mockups*. Sprint 1: implementación de las secciones de equipo y videos de la Landing Page y apoyo en su publicación. Sprint 2: API simulada con datos de prueba para gestión de flotas (registro y consulta de vehículos y conductores) y actualización de planificación, responsabilidades y *backlog*. Oportunidad de mejora: reuniones cortas durante el Sprint, revisiones más frecuentes, pruebas conjuntas y fechas internas de integración. |
+
+<img src="assets/images/portada_team_agroflet.png" alt="portada_team_agroflet">
+
+**URL Microsoft Stream:** [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d920_upc_edu_pe/IQA-3Obyc8iFT6drAe8XaTjRAaNqj2xve40Insdof1A2CXE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=2t6GAc)
+
+**URL YouTube:** [Ver video](https://youtu.be/B1cmSLfMQEw)
