@@ -18,6 +18,15 @@
 
 <!-- pagebreak -->
 
+### Anexo C. Videos de Exposiciones
+
+| Entrega | Título del video | Enlace |
+|---|---|---|
+| AV1 | upc-pre-202620-1asi0730-16127-AgroFlet-expo-av1 | [Colocar link] |
+| TB1 | upc-pre-202620-1asi0730-16127-AgroFlet-expo-tb1 | [Colocar link] |
+| AV2 | upc-pre-202620-1asi0730-16127-AgroFlet-expo-av2 | [Colocar link] |
+| TB2 | upc-pre-202620-1asi0730-16127-AgroFlet-expo-tb2 | [Colocar link] |
+
 # Bibliografía
 
 Banco Mundial. (2021). *Connecting to compete 2023: Trade logistics in the global economy. The Logistics Performance Index and its indicators*. The World Bank Group. https://lpi.worldbank.org/sites/default/files/2023-04/LPI_2023_report_with_layout.pdf
