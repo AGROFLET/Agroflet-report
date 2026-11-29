@@ -1921,7 +1921,7 @@ Las sesiones de validación siguen el protocolo de **User Testing con Think Alou
 
 ### 5.3.2. Registro de Entrevistas de Validación
 
-Se conservan los cuatro registros de validación publicados en el reporte de AV2. La duración se presenta separada del inicio conforme a los intervalos consignados en el reporte. No se atribuye una validación a la versión Full-Stack definitiva si el registro no permite identificar el incremento demostrado.
+El registro reúne las cuatro entrevistas de validación publicadas en el reporte de AV2 y una tercera entrevista del segmento de compradores. La duración se presenta separada del inicio conforme a los intervalos consignados en el reporte. No se atribuye una validación a la versión Full-Stack definitiva si el registro no permite identificar el incremento demostrado.
 
 #### Segmento 1: Medianos Productores Agrícolas y Acopiadores
 
@@ -1976,7 +1976,19 @@ Se conservan los cuatro registros de validación publicados en el reporte de AV2
 | Screenshot | ![Screenshot Farit](assets/images/EntrevistaValidacion_Farit.png) |
 | Resumen | En esta sesión, Farit Santoyo evaluó la plataforma simulando la recepción de cargamentos de papas y cebollas. Se enfocó en la lectura oportuna del estado de los traslados y el mapa cartográfico. Consideró necesaria la herramienta para los mercados de destino, ya que la comunicación actual por WhatsApp es deficiente. Señaló que las alertas de retraso le permitirían reorganizar su espacio en almacén. Encontró el panel intuitivo, aunque sugirió que los filtros de historial mantengan sus parámetros al salir y volver a la pantalla. El registro indica una puntuación alta en intención de recomendar el sistema, sin consignar el valor exacto. |
 
-**Consolidación de las sesiones registradas:** dos entrevistas por segmento (cuatro en total). La exigencia de tres a cinco por segmento implica incorporar una entrevista adicional de cada segmento. No se generan nombres, videos, porcentajes, testimonios ni observaciones no suministrados.
+| Segmento: Compradores | Entrevista #3 |
+|---|---|
+| Nombres y Apellidos | Darikson Salazar Quiche |
+| Edad | 26 |
+| Distrito | No indicado en la entrevista |
+| Ocupación | Encargado de abastecimiento de productos agrícolas |
+| Timing de inicio | 00:00:00 |
+| Duración | 00:07:39 |
+| URL | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202421618_upc_edu_pe/IQAFNiJ0mFmMS77g32KqwLYLASwZ8TMyIK5JuNWUIHxC6pE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=XDKP7V) |
+| Screenshot | ![Screenshot Darikson](assets/images/EntrevistaValidacion_Darikson.png) |
+| Resumen | Darikson exploró la página principal de AgroFlet y simuló en el panel el seguimiento de un pedido de papas. Destacó que el mapa y la hora estimada de llegada le ayudarían a coordinar al personal de descarga y reducir las llamadas al transportista. Propuso enviar notificaciones al celular cuando haya retrasos o el vehículo esté cerca, e incluir en las alertas el motivo de la incidencia, la ubicación del vehículo y la nueva hora estimada de llegada. Para el historial, sugirió filtros por fecha, proveedor y tipo de producto, además de exportar las entregas a Excel. Indicó que le gustaría probar la plataforma durante una entrega real para comprobar la precisión de la información. |
+
+**Consolidación de las sesiones registradas:** se registraron cinco entrevistas de validación en total, dos del segmento 1 (despachadores) y tres del segmento 2 (compradores). El segmento 2 alcanza el mínimo de tres entrevistas. Falta una entrevista del segmento 1 para alcanzar ese mínimo en ambos segmentos.
 
 ---
 
