@@ -1777,9 +1777,8 @@ El equipo confirma la conexión frontend–backend. La demostración final debe 
 
 **Video de ejecución Sprint 4 (flujo Full-Stack completo):**
 
-- **Enlace Microsoft Stream:** [Ver video de ejecución Sprint 4](URL_MICROSOFT_STREAM)
-- **Duración:** `00:00` – `00:00`
-- **Recorridos demostrados:** Landing Page y acceso por rol (`00:00`), registro de flota y despacho (`00:00`), inicio de traslado y tracking (`00:00`), incidencia y recálculo de ETA (`00:00`), consulta de comprador y cierre de entrega (`00:00`).
+- **Enlace Microsoft Stream:** [Ver video de ejecución Sprint 4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202421618_upc_edu_pe/IQByDAD1R3hCRb3AtdujkL7VAeb38rpbi3RJD_EGU2MAfyo?e=K3Hzi3&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+- **Duración:** `00:00` – `09:30`
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
