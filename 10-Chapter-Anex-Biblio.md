@@ -21,6 +21,15 @@
 
 <!-- pagebreak -->
 
+### Anexo C. Videos de Exposiciones
+
+| Entrega | Título del video | Enlace |
+|---|---|---|
+| AV1 | upc-pre-202620-1asi0730-16127-AgroFlet-expo-av1 | [Colocar link] |
+| TB1 | upc-pre-202620-1asi0730-16127-AgroFlet-expo-tb1 | [Colocar link] |
+| AV2 | upc-pre-202620-1asi0730-16127-AgroFlet-expo-av2 | [Colocar link] |
+| TB2 | upc-pre-202620-1asi0730-16127-AgroFlet-expo-tb2 | [Colocar link] |
+
 # Bibliografía
 
 Arvis, J.-F., Ojala, L., Shepherd, B., Ulybina, D., & Wiederer, C. (2023). *Connecting to compete 2023: Trade logistics in an uncertain global economy—The logistics performance index and its indicators*. World Bank. https://hdl.handle.net/10986/39760
