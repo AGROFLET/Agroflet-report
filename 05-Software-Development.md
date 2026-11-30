@@ -1994,105 +1994,323 @@ El registro reúne las cuatro entrevistas de validación publicadas en el report
 
 ### 5.3.3. Evaluaciones según heurísticas
 
+La evaluación se realizó el 29 de noviembre de 2026 sobre las versiones desplegadas de la Landing Page (GitHub Pages) y de la Frontend Web Application (Vercel y GitHub Pages), conectada al Backend API publicado en Render, siguiendo el formato del Anexo D del enunciado. Los problemas se identificaron a partir de dos fuentes: lo que los participantes manifestaron durante las sesiones de validación registradas en la sección 5.3.2 y la inspección del equipo al recorrer las mismas tareas de los User Goals definidos en la sección 5.3.1. Cada problema indica el producto y la pantalla donde ocurre, lo que observa el usuario y, cuando corresponde, la entrevista que lo respalda.
+
+Las vistas que requieren una sesión iniciada se recorrieron con cuentas de prueba sobre las mismas versiones publicadas del frontend (commit `9596188`) y del backend (commit `e2891d6`), ejecutadas con una base de datos MySQL de prueba, para no registrar datos ficticios en la base de producción. En esas capturas el mapa base de OpenStreetMap aparece en gris porque el entorno de prueba no tenía acceso a los mosaicos del mapa; el resto de la interfaz es idéntico al publicado.
+
 #### UX Heuristics & Principles Evaluation
 
 **Usability – Inclusive Design – Information Architecture**
 
 | Campo | Detalle |
-|---|---|
+|-------|---------|
 | CARRERA | Ingeniería de Software |
-| CURSO | 1ASI0730 Aplicaciones Web |
-| SECCIÓN | NRC 12053 (registro del informe; comprobar con la carátula) |
-| PROFESORES | Todos |
-| AUDITOR | NexaWeb Team |
-| CLIENTE(S) | Andrea Villanueva, Ariel León, Farit Santoyo |
-| SITE A EVALUAR | [Landing Page](https://agroflet.github.io/Agroflet-landing-page/) / [Web Application](https://agroflet-frontend-application.vercel.app/) |
+| CURSO | Aplicaciones Web (1ASI0730) |
+| SECCIÓN | NRC 16127 |
+| PROFESOR | Villafuerte Bazán, Óscar Iván |
+| AUDITOR | NexaWeb |
+| CLIENTE(S) | Andrea Villanueva, Carmen Lara, Ariel León y Farit Santoyo |
+| SITE O APP A EVALUAR | AgroFlet: [Landing Page](https://agroflet.github.io/Agroflet-landing-page/) (GitHub Pages), [Frontend Web Application](https://agroflet-frontend-application.vercel.app/) (Vercel y [GitHub Pages](https://agroflet.github.io/Agroflet-frontend-application/)) y [Backend API](https://agroflet-backend-application.onrender.com/scalar/v1) (Render) |
 
-#### TAREAS A EVALUAR
+*Tabla: Datos generales de la evaluación*
 
-El alcance de esta evaluación incluye la revisión de la usabilidad de las siguientes tareas:
+**Tareas a evaluar.** El alcance de esta evaluación incluye la revisión de las siguientes tareas:
 
-1. Navegación general del Landing Page y propuesta de valor.
-2. Inicio de sesión y acceso según rol (IAM).
-3. Registro de flota vehicular y conductores.
-4. Programación de un nuevo flete agrícola.
-5. Monitoreo cartográfico de las posiciones reportadas.
-6. Registro y visualización de incidencias en ruta y recálculo del ETA.
+1. Comprender la propuesta de valor de AgroFlet en la Landing Page según el segmento (despachadores o compradores mayoristas).
+2. Revisar los planes y encontrar el acceso a la Web Application (registro e inicio de sesión) desde la Landing Page.
+3. Iniciar sesión según el rol y cambiar el idioma de la Web Application.
+4. Como despachador, registrar un vehículo y un conductor.
+5. Como despachador, programar un nuevo flete y asignarle el vehículo y el conductor registrados.
+6. Como despachador, reportar una incidencia en ruta y revisar el recálculo de la llegada estimada (ETA).
+7. Como comprador mayorista, consultar dónde se encuentra un envío entrante y su hora estimada de llegada.
+8. Como comprador mayorista, revisar las notificaciones de incidencias que puedan demorar la entrega.
+9. Como comprador mayorista, consultar el historial de operaciones concluidas con filtros.
 
-#### ESCALA DE SEVERIDAD
+**Tareas no incluidas.** No están incluidas en esta versión de la evaluación las siguientes tareas, porque aún no forman parte del producto desplegado:
+
+1. Contratación y pago de un plan de suscripción.
+2. Rastreo GPS automático y continuo de las unidades (las posiciones se registran de forma manual).
+3. Recepción de notificaciones fuera de la aplicación (correo, SMS o notificaciones push).
+4. Uso de una aplicación móvil nativa.
+
+**Escala de severidad.** Los problemas se puntúan con la siguiente escala:
 
 | Nivel | Descripción |
-|---|---|
-| 1 | Problema superficial: puede ser fácilmente superado por el usuario u ocurre con muy poca frecuencia. No necesita ser corregido a menos que exista disponibilidad de tiempo. |
-| 2 | Problema menor: puede ocurrir con más frecuencia o es algo más difícil de superar para el usuario. Se le debería asignar una prioridad baja de cara al siguiente release. |
-| 3 | Problema mayor: ocurre frecuentemente o los usuarios no son capaces de resolverlo. Es importante que sea corregido y se le debe asignar una prioridad alta. |
-| 4 | Problema muy grave: un error de gran impacto que impide al usuario continuar con el uso de la herramienta. Es imperativo que sea corregido antes del lanzamiento. |
+|-------|-------------|
+| 1 | Problema superficial: puede ser fácilmente superado por el usuario u ocurre con muy poca frecuencia. No necesita ser arreglado a no ser que exista disponibilidad de tiempo. |
+| 2 | Problema menor: puede ocurrir con mayor frecuencia o es un poco más difícil de superar para el usuario. Se le debe asignar una prioridad baja de cara al siguiente release. |
+| 3 | Problema mayor: ocurre frecuentemente o los usuarios no son capaces de resolverlo. Es importante corregirlo y se le debe asignar una prioridad alta. |
+| 4 | Problema muy grave: impide al usuario continuar con el uso de la herramienta. Es imperativo corregirlo antes del lanzamiento. |
 
-#### TABLA RESUMEN
+*Tabla: Escala de severidad*
 
-| # | Problema | Severidad | Heurística / Principio violado | Módulo afectado |
-|---|---|---|---|---|
-| 1 | Falta campo para ingresar número de Guía de Remisión y teléfono del copiloto | 3 | Usability: Coincidencia entre el sistema y el mundo real | Shipments (Core) |
-| 2 | El mapa cartográfico consume muchos recursos iniciales en vista móvil (riesgo de datos) | 3 | Usability: Flexibilidad y eficiencia de uso | Tracking |
-| 3 | No se distingue visualmente con suficiente contraste la ruta planificada vs. la posición reportada | 2 | Usability: Visibilidad del estado del sistema | Tracking |
-| 4 | Al crear una incidencia, no hay confirmación explícita (toast) de que el comprador fue avisado | 2 | Usability: Visibilidad del estado del sistema / Prevención de errores | Incidents |
+**Tabla resumen.** Cada fila describe qué observa el usuario y en qué pantalla.
 
-#### DESCRIPCIÓN DE PROBLEMAS
+| # | Producto | Problema | Sev. | Heurística o principio violado |
+|---|----------|----------|------|--------------------------------|
+| 1 | Web App | Cuando el Backend API no responde (por ejemplo, mientras el servicio de Render se reactiva), el panel muestra “La API de AgroFlet no está disponible. Inicia la Fake API (npm run server) y recarga la página”, una instrucción técnica que el usuario no puede ejecutar; el inicio de sesión atribuye la falla a la conexión del usuario. | 3 | Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores |
+| 2 | Web App | El formulario “Registrar envío” no permite ingresar el número de Guía de Remisión ni el teléfono de contacto en ruta (copiloto), datos que el despachador usa en cada traslado. | 3 | Usability: Coincidencia entre el sistema y el mundo real |
+| 3 | Web App | El panel de ambos roles carga de inmediato el mapa interactivo con sus mosaicos, sin una vista ligera en texto, lo que consume datos móviles en zonas de baja conectividad. | 2 | Usability: Flexibilidad y eficiencia de uso |
+| 4 | Web App | El inicio de sesión y el registro siguen mencionando una “Fake API” pública, aunque desde el Sprint 3 la aplicación usa el Backend API; el Backend API no crea las cuentas demo anunciadas, que solo funcionan si alguien las registró a mano. | 2 | Information Architecture: Is it credible? |
+| 5 | Web App | Una insignia roja “Invalid PrimeUI License” queda fija sobre el contenido de todas las pantallas y tapa información de las tarjetas y enlaces del pie de página. | 2 | Usability: Estética y diseño minimalista |
+| 6 | Web App | La Web Application se abre en inglés aunque el usuario llegue desde la Landing Page en español, y algunos campos de contraseña muestran “Enter a password” en la versión en español. | 2 | Inclusive Design: Considera la situación |
+| 7 | Web App | El despachador recibe notificaciones redactadas para el comprador (“Se programó un nuevo envío para ti”) por envíos que él mismo registró, junto con avisos de cada cambio de estado que él mismo realizó. | 2 | Usability: Coincidencia entre el sistema y el mundo real |
+| 8 | Landing Page | Todos los botones de acceso abren el registro o el inicio de sesión del segmento despachador; el comprador mayorista llega a una pantalla que le habla de “asignar tu flota” y no tiene un acceso propio. | 2 | Information Architecture: Is it findable? |
+| 9 | Landing Page | Los planes y la sección de la App prometen funciones que el producto no ofrece (“Rastreo GPS en tiempo real”, “Notificaciones por SMS”, “Predicción de rutas con IA”, “App Móvil Intuitiva”), mientras la Web Application indica que “no es un rastreo GPS continuo”. | 2 | Usability: Consistencia y estándares |
+| 10 | Landing Page | La sección principal y los testimonios presentan cifras sin fuente (“#1 en Perú”, “+500 Transportistas”, “+12,000 Envíos rastreados”, “98 % Satisfacción”, “redujimos las pérdidas post-cosecha en un 40 %”) para un producto que aún está en validación. | 2 | Information Architecture: Is it credible? |
+| 11 | Landing Page | Los botones “Elegir Plan” llevan al registro de despachador sin seleccionar el plan ni explicar el siguiente paso, y “Contactar ventas” solo desplaza la página. | 2 | Usability: Consistencia y estándares |
+| 12 | Landing Page | El formulario “Déjanos tus datos” guarda la información solo en el navegador del visitante; el mensaje nunca llega al equipo, aunque el Backend API ya expone el recurso de mensajes de contacto. | 2 | Information Architecture: Is it usable? |
+| 13 | Web App | Los filtros del “Historial de envíos” se pierden al recargar la página o al volver a iniciar sesión. | 1 | Usability: Flexibilidad y eficiencia de uso |
+| 14 | Landing Page | Los íconos de LinkedIn y GitHub del equipo y los íconos de redes del pie de página no llevan a ningún destino. | 1 | Information Architecture: Is it usable? |
 
-##### 1. App — Operaciones de Envío (Shipments)
+*Tabla: Resumen de problemas identificados en la evaluación heurística*
 
-**PROBLEMA #1: Falta campo para ingresar número de Guía de Remisión y teléfono del copiloto.**
+**Descripción de problemas.**
 
-- **Severidad:** 3.
-- **Heurística violada:** Usability — Coincidencia entre el sistema y el mundo real.
-- **Módulo afectado:** Shipments (Core).
+**PROBLEMA #1: El mensaje de error da instrucciones técnicas al usuario**
 
-**Problema:** En la realidad agrologística peruana, la Guía de Remisión Remitente y los datos del contacto en ruta ayudan a coordinar el despacho. La ausencia de campos específicos puede obligar al usuario a llevar un registro paralelo.
+**Severidad:** 3<br>
+**Heurística violada:** Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores<br>
+**Producto y pantalla:** Web Application, panel de envíos e inicio de sesión.
 
-**Recomendación:** añadir campos de texto opcionales para número de Guía de Remisión y teléfono de contacto en ruta, utilizando el vocabulario propio del transportista.
+**Problema:** el Backend API está publicado en Render, cuyo servicio se suspende tras un periodo sin uso y tarda en responder la primera solicitud. Si en ese momento el usuario abre el panel, la vista muestra “La API de AgroFlet no está disponible. Inicia la Fake API (npm run server) y recarga la página”, un texto heredado de la versión con datos simulados que pide ejecutar un comando de desarrollo. En el inicio de sesión aparece “No se pudo conectar con el servicio. Revisa tu conexión e inténtalo de nuevo”, que atribuye la falla a la conexión del usuario. Además, si el usuario recarga la página mientras el servicio no responde, la sesión se cierra y vuelve al inicio de sesión sin ningún aviso. Un despachador en carretera, que según el análisis de entrevistas trabaja con cobertura intermitente, no puede saber si el problema es suyo ni cuánto esperar.
 
-##### 2. App — Monitoreo (Tracking)
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_ErrorPanel.png" alt="Panel de envíos con el mensaje que pide iniciar la Fake API" width="800">
+  <p align="center"><em>Figura. Panel de envíos con el mensaje “Inicia la Fake API (npm run server)” cuando el Backend API no responde.</em></p>
+</div>
 
-**PROBLEMA #2: El mapa cartográfico consume muchos recursos iniciales en vista móvil.**
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_ErrorSignIn.png" alt="Inicio de sesión con el mensaje que atribuye la falla a la conexión del usuario" width="800">
+  <p align="center"><em>Figura. Inicio de sesión con el mensaje “Revisa tu conexión” mientras el servicio está detenido.</em></p>
+</div>
 
-- **Severidad:** 3.
-- **Heurística violada:** Usability — Flexibilidad y eficiencia de uso.
-- **Módulo afectado:** Tracking.
+**Recomendación:** reemplazar el texto por uno en lenguaje sencillo, por ejemplo “El servicio de AgroFlet se está iniciando. Esto puede tardar hasta un minuto; reintentaremos automáticamente”, reintentar la solicitud de forma automática, conservar la sesión cuando la falla es de disponibilidad y no de autenticación, y mantener activo el servicio de Render (por ejemplo, con un plan sin suspensión o un health check programado).
 
-**Problema:** al abrir el detalle de un envío desde un smartphone en zonas de baja conectividad, la carga inmediata del mapa puede ralentizar la pantalla y aumentar el consumo de datos.
+**PROBLEMA #2: El registro de envío no incluye la Guía de Remisión ni el contacto en ruta**
 
-**Recomendación:** implementar carga diferida (*Lazy Loading*) del mapa interactivo, mostrar inicialmente información textual y permitir al usuario solicitar la vista cartográfica.
+**Severidad:** 3<br>
+**Heurística violada:** Usability: Coincidencia entre el sistema y el mundo real<br>
+**Producto y pantalla:** Web Application, rol de despachador, “Registrar envío”.
 
-**PROBLEMA #3: No se distingue visualmente con suficiente contraste la ruta planificada vs. la posición reportada.**
+**Problema:** el formulario solicita la carga, la ruta, el comprador, el vehículo y el conductor, pero no permite registrar el número de la Guía de Remisión Remitente, que es el documento legal del traslado, ni un teléfono de contacto durante la ruta, que suele ser el del copiloto porque el conductor va manejando. Andrea Villanueva (entrevista 1, despachadores) pidió expresamente ambos campos, y el despachador debe llevar esos datos en un registro aparte. La Política de Privacidad de la Landing Page, además, afirma que la plataforma recopila las guías de remisión, aunque la aplicación no lo permite.
 
-- **Severidad:** 2.
-- **Heurística violada:** Usability — Visibilidad del estado del sistema.
-- **Módulo afectado:** Tracking.
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_RegistrarEnvio.png" alt="Formulario Registrar envío sin campos de guía de remisión ni contacto en ruta" width="800">
+  <p align="center"><em>Figura. Formulario “Registrar envío”: las secciones Carga, Ruta y comprador y Recursos de transporte no incluyen la guía de remisión ni el contacto en ruta.</em></p>
+</div>
 
-**Problema:** las similitudes de color y grosor entre la ruta prevista y los marcadores de posición dificultan interpretar cuál es el recorrido estimado y cuál es la última referencia reportada.
+**Recomendación:** agregar en la sección “Carga” un campo opcional “N.° de Guía de Remisión” (formato serie y número, por ejemplo T001-00012345) y en “Recursos de transporte” un campo “Teléfono de contacto en ruta”, mostrarlos en el detalle del envío para el comprador y exponerlos en el recurso de envíos del Backend API.
 
-**Recomendación:** utilizar estilos diferenciados, etiquetas y leyenda de fuente y fecha de posición; evitar presentar una ruta prevista como trayecto realmente recorrido.
+**PROBLEMA #3: El mapa se carga siempre, sin una vista ligera**
 
-##### 3. App — Gestión de Incidencias
+**Severidad:** 2<br>
+**Heurística violada:** Usability: Flexibilidad y eficiencia de uso<br>
+**Producto y pantalla:** Web Application, panel de envíos (despachador y comprador) y detalle del envío.
 
-**PROBLEMA #4: Al crear una incidencia, no hay confirmación explícita de que el comprador fue avisado.**
+**Problema:** al abrir el panel, la aplicación carga de inmediato el mapa interactivo con los mosaicos de OpenStreetMap, aunque el usuario solo necesite revisar el estado o la llegada estimada de sus operaciones, que ya se muestran en la lista “Operaciones activas”. Andrea Villanueva (entrevista 1) sugirió que la plataforma ahorre consumo de datos en la vista del mapa cuando están en ruta, y el análisis de entrevistas del segmento despachador señala la pérdida de señal en zonas rurales y carreteras altoandinas.
 
-- **Severidad:** 2.
-- **Heurística violada:** Usability — Visibilidad del estado del sistema / Prevención de errores.
-- **Módulo afectado:** Incidents & Alerts.
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_PanelMapa.png" alt="Panel de envíos con el mapa cargado junto a las operaciones activas" width="800">
+  <p align="center"><em>Figura. Panel de envíos: el mapa ocupa la mayor parte de la pantalla y se carga al abrir la vista.</em></p>
+</div>
 
-**Problema:** el despachador registra el evento y observa el ETA modificado, pero la ausencia de una confirmación clara sobre el aviso puede llevarlo a duplicar la comunicación mediante llamadas.
+**Recomendación:** cargar el mapa solo a pedido del usuario (botón “Ver mapa”) o cuando la conexión lo permita, mostrar primero la lista de operaciones y el historial de estados en texto, y recordar la preferencia del usuario.
 
-**Recomendación:** mostrar la confirmación del registro y del nuevo ETA, diferenciando la generación de la notificación en el sistema de una entrega o lectura realmente comprobada.
+**PROBLEMA #4: Los textos de acceso siguen describiendo la Fake API**
 
-#### RESULTADOS DE LAS CORRECCIONES (CIERRE TB2)
+**Severidad:** 2<br>
+**Heurística violada:** Information Architecture: Is it credible?<br>
+**Producto y pantalla:** Web Application, inicio de sesión y registro.
 
-| # | Problema detectado | Acción implementada en Sprint 4 | Estado | Evidencia / verificación |
-|---|---|---|---|---|
-| 1 | Falta campo para Guía de Remisión y teléfono del copiloto | Incorporación de campos opcionales en el formulario de creación de envío y DTO de `shipments`. | Resuelto / Por verificar | Captura del formulario actualizado en `5.2.4.5`. |
-| 2 | Consumo inicial elevado del mapa en vista móvil | Optimización de carga del componente `shipment-map.vue` y visualización previa de estado textual. | Resuelto | Verificación responsive móvil en `5.2.4.5`. |
-| 3 | Bajo contraste entre ruta planificada y posición reportada | Diferenciación visual de estilos, colores y leyenda temporal en Leaflet (`shipment-map.vue`). | Resuelto | Captura de mapa con ruta y posición en `5.2.4.5`. |
-| 4 | Falta de confirmación explícita al notificar incidencia | Incorporación de notificación visual (*toast*) confirmando el registro de incidencia y el recálculo del ETA. | Resuelto | Captura de alerta de confirmación en `5.2.4.5`. |
+**Problema:** el inicio de sesión muestra “Cuentas demo (Fake API): dispatcher@agroflet.pe o buyer@agroflet.pe · contraseña Agroflet2026”, y el registro advierte que “las cuentas se guardan en una Fake API pública”. Desde el Sprint 3 la aplicación ya no usa la Fake API sino el Backend API, que no incluye datos semilla con esas cuentas: solo funcionan si fueron registradas manualmente en la base de producción, y en una base nueva el sistema responde “El correo o la contraseña son incorrectos”. Además, la advertencia del registro ya no describe dónde se guardan los datos del usuario.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_CuentasDemo.png" alt="Inicio de sesión que rechaza las cuentas demo anunciadas en la misma pantalla" width="800">
+  <p align="center"><em>Figura. Inicio de sesión sobre una base de datos nueva: las cuentas demo anunciadas son rechazadas porque el Backend API no las crea.</em></p>
+</div>
+
+**Recomendación:** retirar la mención a la Fake API de ambos textos y, si se desea mantener cuentas de demostración, crearlas mediante datos semilla del Backend API y verificarlas en cada despliegue.
+
+**PROBLEMA #5: La insignia “Invalid PrimeUI License” tapa el contenido**
+
+**Severidad:** 2<br>
+**Heurística violada:** Usability: Estética y diseño minimalista<br>
+**Producto y pantalla:** Web Application, todas las pantallas.
+
+**Problema:** una insignia roja con el texto “Invalid PrimeUI License” queda fija en la esquina inferior derecha de todas las vistas. En el panel cubre la línea “Última actualización” de las tarjetas de operaciones activas y en el inicio de sesión se superpone a los enlaces del pie de página. El texto no tiene relación con la tarea del usuario y transmite la idea de un producto con errores. Esta observación ya había sido señalada por el docente en la revisión del TB1.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_PanelMapa.png" alt="Insignia Invalid PrimeUI License sobre la tarjeta de una operación activa" width="800">
+  <p align="center"><em>Figura. La insignia “Invalid PrimeUI License” cubre la última actualización de la operación AGF-0001.</em></p>
+</div>
+
+**Recomendación:** configurar la variable `VITE_PRIME_UI_LICENSE_KEY` con una licencia válida en Vercel y en el workflow de GitHub Pages, o reemplazar los componentes que la requieren por componentes de PrimeVue que no la necesitan, y volver a capturar las evidencias del informe.
+
+**PROBLEMA #6: La Web Application no conserva el idioma de la Landing Page**
+
+**Severidad:** 2<br>
+**Heurística violada:** Inclusive Design: Considera la situación<br>
+**Producto y pantalla:** Web Application, inicio de sesión, registro y configuración.
+
+**Problema:** un usuario que navega la Landing Page en español y pulsa “Iniciar Sesión” o “Registrarse” llega a la Web Application en inglés, su idioma predeterminado, y debe cambiar el idioma manualmente. Todos los participantes de las entrevistas de validación son usuarios peruanos hispanohablantes. Además, en la versión en español los campos de contraseña del inicio de sesión y de “Cambiar contraseña” muestran el texto de ayuda “Enter a password” en inglés.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_SignInEN.png" alt="Inicio de sesión en inglés al llegar desde la Landing Page en español" width="800">
+  <p align="center"><em>Figura. Inicio de sesión en inglés al abrir el enlace de la Landing Page en español.</em></p>
+</div>
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_Perfil.png" alt="Perfil y preferencias en español con campos de contraseña en inglés" width="800">
+  <p align="center"><em>Figura. “Perfil y preferencias”: los campos “Contraseña actual” y “Confirmar contraseña” muestran “Enter a password”.</em></p>
+</div>
+
+**Recomendación:** enviar el idioma elegido en la Landing Page como parámetro al abrir la Web Application (por ejemplo, `?lang=es`) o usar el idioma del navegador como valor inicial, y traducir el texto de ayuda de todos los campos de contraseña.
+
+**PROBLEMA #7: Notificaciones con un destinatario equivocado**
+
+**Severidad:** 2<br>
+**Heurística violada:** Usability: Coincidencia entre el sistema y el mundo real<br>
+**Producto y pantalla:** Web Application, rol de despachador, “Notificaciones”.
+
+**Problema:** cuando el despachador registra un envío, recibe la notificación “Se programó un nuevo envío para ti”, redactada para el comprador. También recibe un aviso por cada cambio de estado que él mismo realiza (“El estado cambió de Programado a En tránsito”). En la prueba, tras registrar tres envíos y reportar una incidencia, el despachador tenía siete notificaciones nuevas sobre sus propias acciones, entre las que el aviso relevante de la incidencia pierde visibilidad.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_Notificaciones.png" alt="Notificaciones del despachador con mensajes dirigidos al comprador" width="800">
+  <p align="center"><em>Figura. Notificaciones del despachador: “Se programó un nuevo envío para ti” y avisos de cambios realizados por el propio usuario.</em></p>
+</div>
+
+**Recomendación:** generar las notificaciones según el rol del destinatario, por ejemplo “Registraste el envío AGF-0002 para Luis Paredes” para el despachador, y no notificar al usuario las acciones que él mismo realizó, salvo las incidencias.
+
+**PROBLEMA #8: El comprador mayorista no tiene un acceso propio desde la Landing Page**
+
+**Severidad:** 2<br>
+**Heurística violada:** Information Architecture: Is it findable?<br>
+**Producto y pantalla:** Landing Page, encabezado y sección principal; Web Application, inicio de sesión.
+
+**Problema:** los botones “Iniciar Sesión”, “Registrarse” y “Empieza ahora” abren siempre la Web Application con el segmento despachador. Un comprador mayorista llega a una pantalla titulada “Despachadores y acopiadores” que le propone “programar envíos, asignar tu flota y reportar incidencias”, tareas que no le corresponden. Los enlaces, además, llevan a la copia de la Web Application en GitHub Pages, cuyas rutas internas responden con un estado HTTP 404 aunque la pantalla se muestre, en lugar de la publicación en Vercel.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Hero.png" alt="Sección principal de la Landing Page con un solo botón de acceso" width="800">
+  <p align="center"><em>Figura. Sección principal de la Landing Page: “Empieza ahora”, “Iniciar Sesión” y “Registrarse” llevan al segmento despachador.</em></p>
+</div>
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_SignInES.png" alt="Inicio de sesión del segmento despachadores y acopiadores" width="800">
+  <p align="center"><em>Figura. Pantalla a la que llega cualquier visitante, incluido el comprador mayorista.</em></p>
+</div>
+
+**Recomendación:** ofrecer dos accesos diferenciados en la Landing Page (“Soy despachador” y “Soy comprador mayorista”) que abran el inicio de sesión con `segment=buyer` o `segment=dispatcher`, y apuntar los enlaces a la publicación principal en Vercel.
+
+**PROBLEMA #9: La Landing Page promete funciones que el producto no ofrece**
+
+**Severidad:** 2<br>
+**Heurística violada:** Usability: Consistencia y estándares<br>
+**Producto y pantalla:** Landing Page, secciones “Elige tu Plan Ideal” y “La App que transforma la logística agrícola”.
+
+**Problema:** los planes incluyen “Rastreo GPS en tiempo real”, “Notificaciones por SMS” y “Predicción de rutas con IA”, y la sección de la App anuncia una “App Móvil Intuitiva”. En la Web Application las posiciones se registran de forma manual, las notificaciones solo se ven dentro de la aplicación y el propio mapa aclara que “no es un rastreo GPS continuo”. El usuario que elige un plan por esas funciones no las encuentra al ingresar.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Planes.png" alt="Planes de suscripción con funciones de rastreo GPS, SMS e IA" width="800">
+  <p align="center"><em>Figura. Planes Básico, Estándar y Profesional con funciones que aún no forman parte del producto.</em></p>
+</div>
+
+**Recomendación:** describir las funciones con el vocabulario de la aplicación (“Seguimiento con posiciones reportadas”, “Alertas de incidencias dentro de la plataforma”) y marcar como “Próximamente” las que estén planificadas.
+
+**PROBLEMA #10: Cifras y testimonios sin respaldo**
+
+**Severidad:** 2<br>
+**Heurística violada:** Information Architecture: Is it credible?<br>
+**Producto y pantalla:** Landing Page, sección principal y sección “Lo que dicen nuestros usuarios”.
+
+**Problema:** la sección principal se presenta como “Plataforma de trazabilidad agrícola #1 en Perú” y muestra los contadores “+500 Transportistas”, “+12,000 Envíos rastreados” y “98 % Satisfacción”. Los testimonios afirman resultados como “redujimos las pérdidas post-cosecha en un 40 %” y uno de ellos usa el nombre de Carlos Mendoza, el User Persona del segmento despachador. Las propias conclusiones del informe indican que aún no es posible atribuir a AgroFlet una reducción de mermas, por lo que estas cifras pueden reducir la confianza de un comprador formal que las verifique.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Testimonios.png" alt="Testimonios con resultados cuantitativos sin fuente" width="800">
+  <p align="center"><em>Figura. Sección de testimonios con resultados cuantitativos sin fuente.</em></p>
+</div>
+
+**Recomendación:** reemplazar las cifras por características verificables (por ejemplo, “ETA recalculado al reportar una incidencia” o “Historial de cada operación”) y sustituir los testimonios por citas reales de las entrevistas de validación, con el consentimiento de los participantes.
+
+**PROBLEMA #11: Los botones de planes no seleccionan un plan**
+
+**Severidad:** 2<br>
+**Heurística violada:** Usability: Consistencia y estándares<br>
+**Producto y pantalla:** Landing Page, sección “Elige tu Plan Ideal”.
+
+**Problema:** los dos botones “Elegir Plan” llevan al formulario de registro de despachador, igual que “Empieza ahora”, sin indicar qué plan se eligió ni cómo se contrata. El botón “Contactar ventas” del plan Profesional solo desplaza la página hasta el formulario de contacto. El usuario espera elegir un plan o ver el siguiente paso para contratarlo.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Planes.png" alt="Botones Elegir Plan y Contactar ventas" width="800">
+  <p align="center"><em>Figura. Botones “Elegir Plan” y “Contactar ventas” de la sección de planes.</em></p>
+</div>
+
+**Recomendación:** mientras no exista contratación, cambiar el texto a “Probar AgroFlet” o mostrar un mensaje con el plan elegido y los próximos pasos, y precargar el tipo de usuario “Otro” y el plan en el formulario de contacto al pulsar “Contactar ventas”.
+
+**PROBLEMA #12: El formulario de contacto no envía el mensaje**
+
+**Severidad:** 2<br>
+**Heurística violada:** Information Architecture: Is it usable?<br>
+**Producto y pantalla:** Landing Page, sección “Déjanos tus datos”.
+
+**Problema:** la sección invita a contar “cómo podemos ayudarte con AgroFlet”, pero el aviso del formulario indica que los datos “se guardan únicamente en este navegador” y “no se envían al equipo de AgroFlet”. El visitante completa cinco campos sin que su consulta llegue a nadie, aunque el Backend API ya expone el endpoint `POST /api/v1/contact-messages` para recibir estos mensajes.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Contacto.png" alt="Formulario de contacto con el aviso de guardado local" width="800">
+  <p align="center"><em>Figura. Formulario “Déjanos tus datos” con el aviso de que los datos no se envían al equipo.</em></p>
+</div>
+
+**Recomendación:** enviar el formulario al endpoint `POST /api/v1/contact-messages`, mostrar una confirmación con el plazo de respuesta y retirar el aviso de guardado local.
+
+**PROBLEMA #13: Los filtros del historial no se conservan**
+
+**Severidad:** 1<br>
+**Heurística violada:** Usability: Flexibilidad y eficiencia de uso<br>
+**Producto y pantalla:** Web Application, “Historial de envíos”.
+
+**Problema:** los filtros aplicados se mantienen al abrir el detalle de un envío y regresar, pero se pierden al recargar la página o al iniciar sesión nuevamente, y la dirección de la página no los incluye. Farit Santoyo (entrevista 2, compradores) sugirió que los filtros del historial mantengan sus parámetros al salir y volver a la pantalla, para repetir sus auditorías semanales de recepciones.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_FiltrosAplicados.png" alt="Historial de envíos con un filtro aplicado" width="800">
+  <p align="center"><em>Figura. Historial de envíos con el filtro “AGF-0001” aplicado.</em></p>
+</div>
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_FiltrosRecarga.png" alt="Historial de envíos sin filtros después de recargar" width="800">
+  <p align="center"><em>Figura. La misma vista después de recargar: los filtros vuelven a sus valores iniciales.</em></p>
+</div>
+
+**Recomendación:** guardar los filtros en los parámetros de la dirección (por ejemplo, `?status=delivered&from=2026-11-23`) y en el almacenamiento local del navegador.
+
+**PROBLEMA #14: Enlaces sin destino en la Landing Page**
+
+**Severidad:** 1<br>
+**Heurística violada:** Information Architecture: Is it usable?<br>
+**Producto y pantalla:** Landing Page, sección “El equipo detrás de AgroFlet” y pie de página.
+
+**Problema:** los íconos de LinkedIn y GitHub de cada integrante del equipo y los cuatro íconos de redes del pie de página apuntan a “#”, por lo que al pulsarlos no ocurre nada.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Equipo.png" alt="Tarjetas del equipo con íconos de LinkedIn y GitHub" width="800">
+  <p align="center"><em>Figura. Tarjetas del equipo con íconos de LinkedIn y GitHub sin destino.</em></p>
+</div>
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Footer.png" alt="Pie de página con íconos de redes sociales" width="800">
+  <p align="center"><em>Figura. Pie de página con íconos de redes sociales sin destino.</em></p>
+</div>
+
+**Recomendación:** enlazar los íconos a los perfiles reales de los integrantes y a las cuentas del producto, o retirarlos.
+
+**Aspectos valorados positivamente.** Los participantes de ambos segmentos comprendieron la propuesta de valor desde la Landing Page y calificaron la navegación de la Web Application como ágil e intuitiva. Andrea Villanueva completó los flujos de registro de unidades, conductores, fletes e incidencias; Carmen Lara valoró la asignación de vehículos y conductores para coordinar varios despachos en un mismo día, y Ariel León y Farit Santoyo consideraron clara la consulta de la ruta, la llegada estimada y las alertas, incluso desde el celular. Durante la inspección se comprobó que la observación de la evaluación anterior sobre la confirmación de incidencias ya fue atendida: al registrar una incidencia, la aplicación muestra “La llegada estimada se actualizó y se notificó a los participantes” y el detalle del envío indica cuántos minutos de retraso incluye el ETA. Los problemas de severidad 3 (problemas 1 y 2) se priorizarán en el Sprint 4, junto con la retirada de los textos de la Fake API (problema 4) y la licencia de PrimeUI (problema 5).
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_Incidencia.png" alt="Diálogo Registrar incidencia del detalle de un envío" width="800">
+  <p align="center"><em>Figura. Diálogo “Registrar incidencia”, que recalcula la llegada estimada y notifica a los participantes.</em></p>
+</div>
+
+
+
 ---
 
 ## 5.4. Video About-the-Product
