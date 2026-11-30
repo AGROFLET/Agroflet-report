@@ -2315,16 +2315,24 @@ Las vistas que requieren una sesión iniciada se recorrieron con cuentas de prue
 
 ## 5.4. Video About-the-Product
 
-El Video About-the-Product presenta la propuesta de valor de AgroFlet a visitantes del Landing Page y usuarios potenciales del sector agrologístico peruano. El informe AV2 registra la siguiente secuencia de escenas:
+El Video About-the-Product comunica en menos de dos minutos la propuesta de valor de AgroFlet. Está dirigido a los visitantes del Landing Page y a los usuarios potenciales del sector agrologístico peruano: despachadores de carga y compradores de mercados mayoristas. Su objetivo es que el espectador entienda el problema, reconozca la solución y sepa cómo empezar a usarla.
 
-1. **Problema y contexto (0:00–0:23):** apertura con el logotipo de AgroFlet y presentación de la problemática de visibilidad en el transporte agrícola, pérdidas y sobrecostos por tiempos muertos.
-2. **Propuesta de solución (0:23–0:38):** presentación de AgroFlet por el equipo NexaWeb como plataforma de control y trazabilidad logística que conecta el campo con los mercados mayoristas, con una revisión de la propuesta de valor del Landing Page.
-3. **Demostración de funcionalidades por segmento (0:38–1:18):** el recorrido del despachador (0:38–0:54) muestra la flota, el centro de alertas y el detalle de la operación AGF-0001, con opciones de inicio, incidencia y entrega; el recorrido del comprador (0:54–1:18) muestra el panel de envíos, mapa de rutas previstas y posiciones reportadas, historial y avisos con ETA. Las escenas corresponden al incremento mostrado en el video original.
-4. **Modelo comercial, cierre y CTA (1:18–1:45):** presentación de las modalidades de suscripción propuestas y acceso a la plataforma por segmento, con cierre de identidad visual.
+| Escena | Tiempo | Contenido |
+|:--|:--:|:--|
+| **1. Problema y contexto** | 0:00 – 0:23 | Apertura con el logotipo de AgroFlet. Se expone la falta de visibilidad en el transporte agrícola y su impacto en pérdidas de producto y sobrecostos por tiempos muertos. |
+| **2. Propuesta de solución** | 0:23 – 0:38 | El equipo NexaWeb presenta AgroFlet como plataforma de control y trazabilidad logística que conecta el campo con los mercados mayoristas, apoyándose en la propuesta de valor del Landing Page. |
+| **3a. Recorrido del despachador** | 0:38 – 0:54 | Gestión de flota, centro de alertas y detalle de la operación AGF-0001, con las acciones de iniciar traslado, reportar incidencia y confirmar entrega. |
+| **3b. Recorrido del comprador** | 0:54 – 1:18 | Panel de envíos, mapa con ruta prevista y posiciones reportadas, historial de la operación y avisos con ETA actualizada. |
+| **4. Modelo comercial y CTA** | 1:18 – 1:45 | Planes de suscripción propuestos, acceso a la plataforma según segmento y cierre con la identidad visual de la marca. |
 
-El reporte describe narración, música instrumental, capturas de la Landing Page y la Web Application e identidad visual consistente. Se conserva la evidencia y los enlaces existentes. Duración registrada: **1 minuto y 45 segundos**.
+**Recursos de producción:** narración en off, música instrumental de fondo, capturas reales del Landing Page y de la Web Application, y una línea gráfica alineada con la identidad visual de AgroFlet.
 
-![Screenshot About-the-Product](assets/images/portada_AgroFlet.png)
+**Duración:** 1 minuto y 45 segundos.
+
+<p align="center">
+  <img src="assets/images/portada_AgroFlet.png" alt="Portada del Video About-the-Product de AgroFlet" width="80%">
+</p>
+<p align="center"><em>Figura: Portada del Video About-the-Product de AgroFlet.</em></p>
 
 **URL Microsoft Stream:** [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d920_upc_edu_pe/IQAzPubjd0OxQIOGsUXuLPs0AVgsUnHaVHfWITgMawNloxU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=gIJKaV)
 
