@@ -318,17 +318,17 @@ El trabajo documental incluye actualizaciones de los capítulos I, III, IV, V y 
 
 **Evidencia del informe:** [Ramas](https://github.com/AGROFLET/Agroflet-report/branches) · Historiales de [develop](https://github.com/AGROFLET/Agroflet-report/commits/develop/), [capítulo I](https://github.com/AGROFLET/Agroflet-report/commits/feature/chapter1/), [capítulo III](https://github.com/AGROFLET/Agroflet-report/commits/feature/chapter3/), [capítulo IV](https://github.com/AGROFLET/Agroflet-report/commits/feature/chapter4/), [capítulo V](https://github.com/AGROFLET/Agroflet-report/commits/feature/chapter5/), [capítulo VI](https://github.com/AGROFLET/Agroflet-report/commits/feature/chapter6/) y [anexos](https://github.com/AGROFLET/Agroflet-report/commits/feature/chapterAnex/). La tabla reúne las nueve ramas para el intervalo indicado; los historiales enlazados corresponden a las ramas con actividad en ese intervalo.
 
-![Ramas del repositorio del informe en TB2](assets/images/presentation/ramas-tb2-informe.png)
+**Evidencia visual de colaboración**
 
-*Figura. Ramas de trabajo del informe.*
+![Top committers del informe para el período seleccionado](assets/images/IMAGENCOMMIT4.png)
 
-![Commits del capítulo V para TB2](assets/images/presentation/commits-tb2-capitulo5.png)
+*Figura. Top committers de Agroflet-report en la vista Pulse de GitHub.*
 
-*Figura. Historial de la rama del capítulo V.*
+![GitHub Contributors del informe para el período seleccionado](assets/images/IMAGENCOMMIT5.png)
 
-![Commits del capítulo VI para TB2](assets/images/presentation/commits-tb2-capitulo6.png)
+*Figura. Commits over time y tarjetas de Contributors de Agroflet-report.*
 
-*Figura. Historial de la rama del capítulo VI.*
+La vista [Pulse](https://github.com/AGROFLET/Agroflet-report/pulse?period=monthly) presenta el período mensual indicado en la captura, que puede incluir actividad anterior a TB2. La vista [Contributors](https://github.com/AGROFLET/Agroflet-report/graphs/contributors) muestra la actividad de `main` y excluye commits de merge. El conteo de la tabla utiliza el intervalo y las nueve ramas indicados arriba.
 
 #### Colaboración técnica del Sprint 4
 
@@ -347,13 +347,7 @@ Al corte de las 19:00 del 29/11/2026, los siete PR de los paquetes estaban fusio
 
 El [Capítulo V, sección 5.2.4.8](https://github.com/AGROFLET/Agroflet-report/blob/feature/chapter5/05-Software-Development.md#5248-team-collaboration-insights-during-sprint) contiene la matriz de colaboración y capturas de Contributors. Su texto conserva un corte anterior en el que todavía faltaba registrar los PR del paquete 05.
 
-![Pull Requests fusionados del frontend para TB2](assets/images/presentation/pull-requests-tb2-frontend.png)
 
-*Figura. Pull Requests del frontend para los paquetes del Sprint 4.*
-
-![Pull Requests fusionados del backend para TB2](assets/images/presentation/pull-requests-tb2-backend.png)
-
-*Figura. Pull Requests del backend para la integración del Sprint 4.*
 
 ---
 
