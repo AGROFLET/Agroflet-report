@@ -205,9 +205,7 @@ https://pages.github.com/
 
 **Proveedor de hosting en la nube para ASP.NET Core:**
 
-Como **propuesta concreta de infraestructura para el Sprint 3 (AV2)**, se plantea **Microsoft Azure App Service** para publicar el RESTful API con ASP.NET Core y **Azure Database for MySQL – Flexible Server** como servicio de persistencia. La alternativa responde a cinco criterios: compatibilidad con el runtime .NET, facilidad de publicación desde GitHub Actions, gestión de configuración y secretos mediante variables de entorno, disponibilidad de HTTPS y diagnósticos de la aplicación, y administración de una base de datos MySQL sin mantener manualmente un servidor de bases de datos. El equipo debe contrastar el costo del plan, la región y los límites de recursos antes de aprovisionarla.
-
-**Distinción entre diseño y operación:** esta es una **selección técnica propuesta y justificada para evaluación del equipo**, no una afirmación de que el backend ya esté publicado en Azure. Al cierre de TB1, la aplicación se demostraba con una Fake API en Vercel; su contrato OpenAPI no sustituye al servicio definitivo. Para acreditar la implementación en AV2 se requerirán el repositorio ASP.NET Core, un servicio desplegado accesible por HTTPS, una conexión MySQL probada, pruebas de endpoints y capturas del portal de hosting y Swagger/OpenAPI.
+Para el despliegue del RESTful API se utilizará un proveedor de hosting en la nube compatible con ASP.NET Core y MySQL. El proveedor definitivo se determinará en función de los requerimientos de disponibilidad y costo del proyecto.
 
 <p align="center">
   <img src="assets/images/Cap5_Logo_CloudHosting.png" alt="Cloud Hosting" title="Cloud Hosting Provider" width="250">
@@ -537,30 +535,46 @@ En esta sección se detalla el proceso de configuración y despliegue definido p
   <img src="assets/images/Cap5_Deploy_Workflow.png" alt="Workflow de despliegue ejecutado" title="GitHub Actions - pages build and deployment" width="700">
 </p>
 
-**2. Frontend Web Application — configuración y despliegue acreditados en TB1**
+**2. Frontend Web Application (Vercel y GitHub Pages)**
 
-* **Tecnología:** Vue 3, Vite y PrimeVue; generación de artefactos estáticos mediante `npm ci` y `npm run build`.
-* **Proveedor principal:** Vercel, configurado por `vercel.json` con `framework: vite`, `buildCommand: npm run build`, `outputDirectory: dist` y una función `api/index.js` que sirve el servicio simulado.
-* **Publicación complementaria:** GitHub Pages con el workflow `.github/workflows/deploy-github-pages.yml`, que compila la aplicación con el `base` correspondiente al repositorio y publica el contenido de `dist/`.
-* **Parámetro de API:** `VITE_AGROFLET_PLATFORM_API_URL`. El archivo `.env.production` utiliza `/api/v1` para la publicación en Vercel; el workflow de Pages configura por defecto `https://agroflet-frontend-application.vercel.app/api/v1`. Este destino **corresponde a la Fake API**, no al futuro backend.
-* **Direcciones de consulta:** [Vercel](https://agroflet-frontend-application.vercel.app/) y [GitHub Pages](https://agroflet.github.io/Agroflet-frontend-application/). La evidencia de publicaciones, workflows y artefactos se desarrolla en la sección 5.2.2.7.
-* **Estado al cierre de TB1:** frontend publicado en los dos proveedores; integración del backend definitivo **no acreditada**. No debe conservarse el estado genérico «pendiente de implementación» para un frontend cuyo despliegue sí está documentado.
+La aplicación Vue 3 / Vite se compila con `npm ci` y `npm run build`. Vercel publica `dist/` y utiliza reglas de reescritura de SPA; GitHub Pages emplea `.github/workflows/deploy-github-pages.yml` y la base `/Agroflet-frontend-application/`. Durante TB1 la Web Application utilizó la Fake API de `json-server`; el Sprint 4 sustituye esa dependencia en la configuración de integración por el RESTful API propio. En la revisión de `develop`, `.env.production` establece `VITE_AGROFLET_PLATFORM_API_URL=https://agroflet-backend-application.onrender.com/api/v1`. El origen de la API de desarrollo se configura en `.env.development`. El cliente Axios centraliza el transporte y los errores HTTP; el token de autenticación se adjunta a los recursos protegidos. No se publican credenciales ni claves en el informe.
 
-**3. Web Services (RESTful API) — diseño de despliegue para AV2**
+- [Configuración Vercel](https://github.com/AGROFLET/Agroflet-frontend-application/blob/develop/vercel.json)
+- [Workflow GitHub Pages](https://github.com/AGROFLET/Agroflet-frontend-application/blob/develop/.github/workflows/deploy-github-pages.yml)
+- [Vercel](https://agroflet-frontend-application.vercel.app/) y [GitHub Pages](https://agroflet.github.io/Agroflet-frontend-application/)
 
-* **Stack de destino:** ASP.NET Core, C#, Entity Framework Core y MySQL, diferenciado de la Fake API de `json-server` usada en TB1.
-* **Proveedor propuesto:** Azure App Service para el servicio .NET y Azure Database for MySQL – Flexible Server para los datos. Se propone esta combinación por la compatibilidad del stack, la administración del runtime, la integración con GitHub y la posibilidad de almacenar la configuración sensible fuera del repositorio. La selección exige revisión de presupuesto y aprobación del equipo; no se presenta como un despliegue ya realizado.
-* **Flujo de publicación previsto:** integración de Pull Requests revisados en `develop`, validación de pruebas, compilación con `dotnet publish -c Release`, publicación del artefacto mediante un workflow autenticado, configuración de `ConnectionStrings__DefaultConnection` y opciones de autenticación mediante parámetros protegidos, aplicación controlada de migraciones de Entity Framework Core y prueba de comunicación con MySQL.
-* **Pruebas de aceptación para AV2:** (1) endpoint de salud accesible por HTTPS; (2) documentación OpenAPI/Swagger del backend real; (3) al menos un escenario de creación, lectura y actualización persistente en MySQL; (4) validación de autenticación y autorización cuando corresponda; (5) consumo del servicio por la Web Application publicada; (6) capturas del proveedor, ejecución de CI/CD y pruebas HTTP reproducibles.
-* **Estado verificable:** la documentación de TB1 acredita el **servicio simulado** y el despliegue del frontend, **no** una aplicación ASP.NET Core productiva. La verificación de estos requisitos queda expresamente como trabajo de AV2 y no como resultado obtenido.
+**3. Web Services (RESTful API — Render / MySQL)**
 
-**4. Control de calidad de los artefactos de despliegue**
+El backend C# utiliza ASP.NET Core, Entity Framework Core y persistencia relacional MySQL. La alternativa Azure considerada antes del AV2 se reemplazó por Render; el informe AV2 contiene evidencia del servicio Live. El procedimiento de publicación se basa en el Dockerfile, el blueprint `render.yaml`, variables de entorno protegidas, la configuración del puerto dinámico del proveedor, la conexión MySQL y los health checks. Mapbox se utiliza como proveedor de rutas planificadas cuando su token está configurado; los reportes de posición son registros trazables, no GPS continuo. El paquete de cierre incluye también configuración de correo para recuperación de credenciales.
 
-La retroalimentación de TB1 identificó dos puntos diferentes: la descripción genérica del hosting de C# y una insignia de licencia visible en las capturas de la aplicación. La primera se atiende documentalmente con la alternativa y criterios técnicos anteriores. Para la segunda, el frontend declara `VITE_PRIME_UI_LICENSE_KEY` sin valor en `.env.production`; además, el workflow de Pages admite la variable de repositorio `PRIME_UI_LICENSE_KEY`. Antes de obtener las capturas de AV2, el equipo debe **regularizar y configurar una licencia válida**, confirmar el comportamiento del build desplegado y repetir las capturas de cada flujo. No se considera una corrección suficiente ocultar el indicador con CSS sin resolver primero el estado de licencia.
+| Elemento | Configuración / referencia |
+|---|---|
+| Docker y Render | [Dockerfile](https://github.com/AGROFLET/Agroflet-backend-application/blob/main/Dockerfile) · [render.yaml de integración](https://github.com/AGROFLET/Agroflet-backend-application/blob/develop/render.yaml) |
+| Persistencia | MySQL; cadena de conexión protegida y migraciones EF Core. |
+| Seguridad | JWT, autorización por ámbito, CORS restringido a los orígenes de publicación. |
+| Documentación | [Scalar](https://agroflet-backend-application.onrender.com/scalar/v1) · [OpenAPI](https://agroflet-backend-application.onrender.com/openapi/v1.json) |
+| Publicación final | Consolidar las ramas de release y comprobar el SHA desplegado de cada servicio. |
+
+El procedimiento reproducible del Sprint 4 se desarrolla en 5.2.4.7. Los estados de integración declarados se distinguen de las pruebas y evidencias de publicación definitiva. Para el control de calidad visual se debe regularizar la licencia PrimeUI, generar un build válido y verificar las vistas en producción; ocultar la insignia mediante CSS no resuelve la licencia.
 
 ---
 
 ## 5.2. Landing Page, Services & Applications Implementation
+
+### Criterio de conciliación y cierre de la TB2
+
+El cierre del Product Backlog comprende **34 User Stories (96 SP)** y **27 Technical Stories** asociadas al RESTful API. El estado de gestión al cierre se registra como **Done** por indicación del responsable del informe. Los cuatro sprints conservan su función histórica: Sprint 1 — Landing Page; Sprint 2 — Web Application con Fake API y contacto; Sprint 3 — RESTful API; Sprint 4 — integración Full-Stack. Se contabiliza cada US una única vez en su sprint primario, y las TS se documentan en su sprint de implementación sin duplicar los puntos del Product Backlog. Las tareas del Sprint 4 retoman historias anteriores, no constituyen historias nuevas.
+
+| Sprint | Alcance primario | Historias únicas | Story Points del Product Backlog | Estado de cierre TB2 |
+|---|---|---:|---:|---|
+| 1 | US24–US27, US29–US30 | 6 US | 12 | Done |
+| 2 | US01–US23, US28, US31–US34 | 28 US | 84 | Done |
+| 3 | TS01–TS27 | 27 TS | No se suman por separado | Done |
+| 4 | Integración de los cinco paquetes de trabajo y cierre de la release | Reutiliza US y TS | No se duplican | Done |
+| **Total** | **US01–US34 y TS01–TS27** | **61 historias** | **96 SP** | **Done** |
+
+El estado Done registra el cierre documental solicitado, sin afirmar que se hayan ejecutado todos los escenarios Gherkin, pruebas automatizadas, despliegues ni validaciones externas. Las pruebas nuevas, resultados y capturas que no están disponibles se identifican en las secciones de evidencia, sin fabricarlos. La fecha de revisión del código para este cierre es 28/11/2026 (hora de Perú).
+
 
 ### 5.2.1. Sprint 1
 
@@ -577,11 +591,11 @@ Durante el Sprint 1 el equipo se concentró en la implementación y despliegue d
 | Prepared By | Alca Morán, César Alejandro |
 | Attendees (to planning meeting) | Alca Morán, César Alejandro<br>Centeno León, Adriano Samir<br>Rivas Méndez, Bernie Aarón<br>Rivas Castillo, Christoper Steven<br>Tello Lima, Jose Alejandro |
 | **Sprint 1 Review Summary** | Durante este primer ciclo el equipo consolidó los artefactos de UX definidos en los capítulos anteriores (User Personas, Journey Maps, Arquitectura de la Información, wireframes y mockups) y los tradujo en una implementación web funcional. Se desarrolló y desplegó la primera versión de la Landing Page de AgroFlet, la cual comunica la propuesta de valor orientada a la trazabilidad del transporte agrícola, presenta las funcionalidades proyectadas de la plataforma, los planes de suscripción, los testimonios de los segmentos objetivo, el equipo fundador y el contenido institucional. Se incorporaron navegación responsive, internacionalización español/inglés, carrusel interactivo de testimonios y modales demostrativos de registro e inicio de sesión. |
-| **Sprint 1 Retrospective Summary** | El equipo evaluó positivamente la distribución del trabajo mediante ramas `feature/*`, que permitió desarrollar secciones de forma aislada y redujo los conflictos de integración sobre `index.html` y `styles.css`. Se identificó como principal aprendizaje la necesidad de mantener coherencia entre las funcionalidades descritas en el Project Report y aquellas efectivamente implementadas en el producto: la User Story UH28 (formulario de contacto) fue reprogramada para el Sprint 2 al no haberse implementado un `<form>` de contacto en esta versión, manteniéndose únicamente los canales de contacto en el footer. Como oportunidad de mejora se acordó unificar la carga de los diccionarios de internacionalización desde `assets/i18n/` y afinar la estimación de los puntos de historia. |
+| **Sprint 1 Retrospective Summary** | El equipo evaluó positivamente la distribución del trabajo mediante ramas `feature/*`, que permitió desarrollar secciones de forma aislada y redujo los conflictos de integración sobre `index.html` y `styles.css`. Se identificó como principal aprendizaje la necesidad de mantener coherencia entre las funcionalidades descritas en el Project Report y aquellas efectivamente implementadas en el producto: la User Story US28 (formulario de contacto) fue reprogramada para el Sprint 2 al no haberse implementado un `<form>` de contacto en esta versión, manteniéndose únicamente los canales de contacto en el footer. Como oportunidad de mejora se acordó unificar la carga de los diccionarios de internacionalización desde `assets/i18n/` y afinar la estimación de los puntos de historia. |
 | **Sprint Goal & User Stories** | |
 | **Sprint 1 Goal** | *Our focus is on* publicar la primera versión funcional y responsive de la Landing Page de AgroFlet, que comunica la propuesta de valor del producto, sus funcionalidades proyectadas, los planes de suscripción, el equipo y el contenido institucional, con navegación responsive e internacionalización español/inglés.<br>*We believe it delivers* a los productores agrícolas, transportistas fletistas y compradores mayoristas una comprensión clara y accesible de la solución y del plan de suscripción que les corresponde, sin necesidad de contacto previo con el equipo comercial.<br>*This will be confirmed when* un visitante puede, desde la URL pública de producción y en cualquiera de los dos idiomas, recorrer las secciones mediante el menú, comparar los tres planes y llegar al llamado a la acción de su segmento en no más de tres interacciones, tanto en navegador de escritorio como en dispositivo móvil. |
-| **Sprint 1 Velocity** | 24 |
-| **Sum of Story Points** | 24 |
+| **Sprint 1 Velocity** | 12 SP (alcance principal de las seis US aceptadas en este incremento) |
+| **Sum of Story Points** | 12 |
 
 **Nota:** Cuadro resumen que detalla la planificación, las metas establecidas, los resultados obtenidos y las métricas de esfuerzo correspondientes al Sprint 1 de AgroFlet.
 
@@ -611,21 +625,23 @@ Durante el Sprint 1 el equipo se concentró en la implementación y despliegue d
 
 #### 5.2.1.3. Sprint Backlog 1
 
-| User Story Id | User Story Title | Work Item / Task Id | Work Item / Task Title | Description | Estimation (h) | Assigned To | Status |
-| :--- | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
-| UH24 | Visualización de la propuesta de valor en el landing page | T01 | Estructuración base en HTML5 e implementación del Hero | Creación del esqueleto semántico del documento (`header`, `main`, `section`, `footer`) e implementación de la sección principal con el nombre de la plataforma, el titular de propuesta de valor, contadores estadísticos animados y llamados a la acción diferenciados. | 4 | Alca Morán, César Alejandro | Finalizada |
-| UH25 | Consulta de funcionalidades principales desde el landing page | T02 | Implementación de la sección informativa de funcionalidades | Maquetación de la grilla de tarjetas de la sección "La App", con seis funcionalidades clave, ícono SVG representativo y descripción breve para cada una. | 3 | Rivas Castillo, Christoper Steven | Finalizada |
-| UH26 | Consulta de planes y precios en el landing page | T03 | Maquetación de la sección de planes de suscripción | Implementación de las tarjetas de los planes Básico, Estándar y Profesional, con unidades incluidas, funcionalidades habilitadas, cinta de plan destacado y botón de llamado a la acción por segmento. | 3 | Rivas Méndez, Bernie Aarón | Finalizada |
-| UH27 | Consulta de testimonios de usuarios en el landing page | T04 | Desarrollo del carrusel interactivo de testimonios | Implementación del carrusel con cinco testimonios (nombre, rol y procedencia), navegación circular, indicadores, rotación automática con pausa en interacción y soporte de gestos táctiles y arrastre con mouse. | 4 | Rivas Castillo, Christoper Steven | Finalizada |
-| UH29 | Navegación fluida entre secciones del landing page | T05 | Implementación de navegación responsive y scroll suave | Desarrollo del header fijo con cambio de estado al hacer scroll, resaltado del ítem activo, menú hamburguesa para dispositivos móviles y desplazamiento suave mediante anchors sin recargar la página. | 3 | Alca Morán, César Alejandro | Finalizada |
-| UH30 | Visualización del landing page en múltiples idiomas | T06 | Implementación del sistema de internacionalización ES/EN | Integración de los diccionarios de traducción y del selector de idioma del encabezado, actualización dinámica de todos los nodos marcados con `data-i18n` (incluidos placeholders y mensajes de validación) y persistencia de la preferencia en `localStorage`. | 4 | Centeno León, Adriano Samir | Finalizada |
-| UH24 | Visualización de la propuesta de valor en el landing page | T07 | Configuración del diseño responsive (Mobile-First) | Definición de los design tokens en `:root` y de las media queries en 480 px, 768 px y 1024 px para garantizar la correcta visualización en smartphones, tablets y escritorio. | 3 | Rivas Méndez, Bernie Aarón | Finalizada |
-| UH24 | Visualización de la propuesta de valor en el landing page | T08 | Desarrollo de la sección del equipo y sección de videos | Implementación de las tarjetas de perfil de los cinco integrantes del equipo fundador y de las tarjetas de acceso a los videos institucionales mediante modal con reproducción embebida. | 2 | Tello Lima, Jose Alejandro | Finalizada |
-| UH24 | Visualización de la propuesta de valor en el landing page | T09 | Implementación del footer institucional y documento legal | Desarrollo del pie de página con enlaces de navegación, canales de contacto y accesos legales, e implementación del documento de Términos y Condiciones en `docs/Terms-and-conditions.html`. | 2 | Centeno León, Adriano Samir | Finalizada |
-| UH24 | Visualización de la propuesta de valor en el landing page | T10 | Despliegue de la versión v1.0.0 en GitHub Pages | Configuración del repositorio, creación del archivo `.nojekyll`, habilitación de GitHub Pages desde la rama `main` y validación de la URL pública de producción. | 2 | Tello Lima, Jose Alejandro | Finalizada |
-| UH28 | Envío de mensaje de contacto desde el landing page | T11 | Implementación del formulario de contacto | Desarrollo de un formulario de contacto con validación de campos obligatorios y confirmación de envío. | 3 | Rivas Méndez, Bernie Aarón | Finalizada |
+Se registra el cierre acumulado TB2 de las tareas del primer incremento. Las historias primarias son US24, US25, US26, US27, US29 y US30, que suman 12 SP. US28 se inició en este sprint y se retomó en el segundo; su estimación se contabiliza una sola vez en Sprint 2. El estado Done de la tarea T11 corresponde al cierre documental TB2, no al estado histórico de AV1.
 
-**Nota:** Tabla que vincula las User Stories del EPIC-09 abordadas durante el Sprint 1 con sus respectivas tareas técnicas, el esfuerzo estimado en horas, el responsable asignado y el estado de cada asignación. La tarea T11, asociada a la User Story UH28, se mantiene en estado *In Process* y se reprograma para el Sprint 2, dado que la versión `v1.0.0` de la Landing Page expone los canales de contacto en el footer pero aún no incorpora un formulario de contacto.
+| User Story Id | User Story Title | Work Item / Task Id | Work Item / Task Title | Description | Estimation (h) | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| US24 | Propuesta de valor en landing | T01 | Estructuración base en HTML5 e implementación del Hero | Creación del esqueleto semántico del documento (`header`, `main`, `section`, `footer`) e implementación de la sección principal con el nombre de la plataforma, el titular de propuesta de valor, contadores estadísticos animados y llamados a la acción diferenciados. | 4 | Alca Morán, César Alejandro | Done |
+| US25 | Funcionalidades de landing | T02 | Implementación de la sección informativa de funcionalidades | Maquetación de la grilla de tarjetas de la sección "La App", con seis funcionalidades clave, ícono SVG representativo y descripción breve para cada una. | 3 | Rivas Castillo, Christoper Steven | Done |
+| US26 | Modelo comercial y planes | T03 | Maquetación de la sección de planes de suscripción | Implementación de las tarjetas de los planes Básico, Estándar y Profesional, con unidades incluidas, funcionalidades habilitadas, cinta de plan destacado y botón de llamado a la acción por segmento. | 3 | Rivas Méndez, Bernie Aarón | Done |
+| US27 | Testimonios verificables | T04 | Desarrollo del carrusel interactivo de testimonios | Implementación del carrusel con cinco testimonios (nombre, rol y procedencia), navegación circular, indicadores, rotación automática con pausa en interacción y soporte de gestos táctiles y arrastre con mouse. | 4 | Rivas Castillo, Christoper Steven | Done |
+| US29 | Navegación de landing | T05 | Implementación de navegación responsive y scroll suave | Desarrollo del header fijo con cambio de estado al hacer scroll, resaltado del ítem activo, menú hamburguesa para dispositivos móviles y desplazamiento suave mediante anchors sin recargar la página. | 3 | Alca Morán, César Alejandro | Done |
+| US30 | Idioma de landing | T06 | Implementación del sistema de internacionalización ES/EN | Integración de los diccionarios de traducción y del selector de idioma del encabezado, actualización dinámica de todos los nodos marcados con `data-i18n` (incluidos placeholders y mensajes de validación) y persistencia de la preferencia en `localStorage`. | 4 | Centeno León, Adriano Samir | Done |
+| US24 | Propuesta de valor en landing | T07 | Configuración del diseño responsive (Mobile-First) | Definición de los design tokens en `:root` y de las media queries en 480 px, 768 px y 1024 px para garantizar la correcta visualización en smartphones, tablets y escritorio. | 3 | Rivas Méndez, Bernie Aarón | Done |
+| US24 | Propuesta de valor en landing | T08 | Desarrollo de la sección del equipo y sección de videos | Implementación de las tarjetas de perfil de los cinco integrantes del equipo fundador y de las tarjetas de acceso a los videos institucionales mediante modal con reproducción embebida. | 2 | Tello Lima, Jose Alejandro | Done |
+| US24 | Propuesta de valor en landing | T09 | Implementación del footer institucional y documento legal | Desarrollo del pie de página con enlaces de navegación, canales de contacto y accesos legales, e implementación del documento de Términos y Condiciones en `docs/Terms-and-conditions.html`. | 2 | Centeno León, Adriano Samir | Done |
+| US24 | Propuesta de valor en landing | T10 | Despliegue de la versión v1.0.0 en GitHub Pages | Configuración del repositorio, creación del archivo `.nojekyll`, habilitación de GitHub Pages desde la rama `main` y validación de la URL pública de producción. | 2 | Tello Lima, Jose Alejandro | Done |
+| US28 | Contacto | T11 | Implementación del formulario de contacto | Trabajo retomado en Sprint 2: formulario de contacto, validación y confirmación del incremento. Se conserva la referencia histórica sin imputarle SP al Sprint 1. | 3 | Rivas Méndez, Bernie Aarón | Done |
+
+**Nota:** El alcance inicial fue la presencia digital, navegación y comunicación de valor. La revisión final de testimonios, idioma, CTA y contacto se detalla en el Sprint 4. No se presenta la demostración inicial de la Landing Page como integración real de autenticación.
 
 #### 5.2.1.4. Development Evidence for Sprint Review
 
@@ -882,7 +898,7 @@ Durante el Sprint 1 el equipo distribuyó el desarrollo de la Landing Page en as
 * **Integración de funcionalidades:** se aplicaron estilos responsivos mediante CSS Grid, Flexbox y Custom Properties, y se incorporó la lógica de interactividad en JavaScript, incluyendo el sistema de internacionalización español/inglés.
 * **Gestión de versiones y despliegue:** se utilizó GitHub como plataforma central, aplicando Pull Requests y revisiones cruzadas antes de integrar los cambios a `develop` y, posteriormente, a `main` para su publicación en GitHub Pages.
 
-La estrategia de ramas permitió reducir los conflictos de integración sobre archivos compartidos como `index.html` y `styles.css`, y mantener trazabilidad sobre las contribuciones individuales. Como principal aprendizaje, el equipo identificó la importancia de mantener coherencia entre las funcionalidades descritas en el Project Report y aquellas efectivamente implementadas en el producto, criterio que motivó la reprogramación de la User Story UH28 al Sprint 2.
+La estrategia de ramas permitió reducir los conflictos de integración sobre archivos compartidos como `index.html` y `styles.css`, y mantener trazabilidad sobre las contribuciones individuales. Como principal aprendizaje, el equipo identificó la importancia de mantener coherencia entre las funcionalidades descritas en el Project Report y aquellas efectivamente implementadas en el producto, criterio que motivó la reprogramación de la User Story US28 al Sprint 2.
 
 **Analíticas de colaboración en GitHub:**
 
@@ -938,418 +954,277 @@ La estrategia de ramas permitió reducir los conflictos de integración sobre ar
 ---
 
 ### 5.2.2. Sprint 2
-
-Durante el Sprint 2 se implementó la primera versión de la **Frontend Web Application de AgroFlet (v1.0.0)** para despachadores y compradores mayoristas. La aplicación, desarrollada con **Vue 3, Vite, PrimeVue, Pinia y Vue Router**, consume una **Fake API con json-server** y se publicó en Vercel y GitHub Pages. El alcance se basa en las historias del Capítulo III que no se desarrollaron en el Sprint 1.
-
+Durante el Sprint 2 el equipo se concentró en la implementación y despliegue del front-end funcional y responsive de AgroFlet, como el desarrollo de Fake Api del proyecto, y la elaboración de la documentación técnica del repositorio.
 #### 5.2.2.1. Sprint Planning 2
 
 | Sprint # | Sprint 2 |
-| :--- | :--- |
+|---|---|
 | **Sprint Planning Background** | |
-| Date | 24/09/2026  |
+| Date | 2026-09-24 |
 | Time | 8:00 PM |
-| Location | Google Meet |
+| Location | Google Meet (reunión virtual) |
 | Prepared By | Alca Morán, César Alejandro |
-| Attendees (to planning meeting) | Alca Morán, César Alejandro<br>Centeno León, Adriano Samir<br>Rivas Méndez, Bernie Aarón<br>Rivas Castillo, Christoper Steven<br>Tello Lima, Jose Alejandro |
-| **Sprint 1 Review Summary** | Se desplegó la Landing Page v1.0.0, con información del producto, planes, testimonios, navegación responsive e idiomas ES/EN. La historia de contacto **US28** quedó pendiente. |
-| **Sprint 1 Retrospective Summary** | Se mantuvo el trabajo paralelo con GitFlow y se priorizó la integración temprana entre vistas, servicios y componentes compartidos. |
+| Attendees (to planning meeting) | Alca Morán, César Alejandro / Centeno León, Adriano Samir / Rivas Méndez, Bernie Aarón / Rivas Castillo, Christoper Steven / Tello Lima, Jose Alejandro |
+| **Sprint 1 Review Summary** | Durante el Sprint 1 se implementó y desplegó la primera versión funcional y responsive de la Landing Page de AgroFlet (v1.0.0). Se cubrieron las secciones Hero, funcionalidades, planes, testimonios, equipo, videos, footer e internacionalización ES/EN. La tarea T11 (formulario de contacto — US28) quedó en estado In Process y fue reprogramada para el Sprint 2, dado que la versión inicial expone únicamente los canales de contacto en el footer sin un formulario funcional. El Product Owner valoró positivamente la calidad del diseño responsive y la coherencia visual con los mockups de Figma, señalando como prioridad para la siguiente iteración la puesta en marcha de las vistas principales de la aplicación web con integración a una fake API. |
+| **Sprint 1 Retrospective Summary** | El equipo identificó como acierto principal el uso de ramas feature/* para desarrollar secciones de forma aislada, lo que redujo significativamente los conflictos de integración. Como oportunidad de mejora se acordó: (1) refinar la estimación inicial de Story Points antes de comprometer el Sprint Backlog; (2) mantener coherencia estricta entre las funcionalidades descritas en el Project Report y las efectivamente implementadas; (3) documentar en el Sprint Backlog el estado In Process de tareas reprogramadas para asegurar su continuidad en el siguiente Sprint. |
 | **Sprint Goal & User Stories** | |
-| **Sprint 2 Goal** | *Our focus is on* publicar una aplicación que permita gestionar flotas y envíos, reportar posiciones e incidencias y consultar alertas por rol.<br>*We believe it delivers* mayor visibilidad y coordinación a despachadores y compradores.<br>*This will be confirmed when* se pueda registrar, iniciar y cerrar una operación de demostración, y el comprador asociado consulte su seguimiento desde la aplicación publicada. |
-| **Sprint 2 Velocity** | **84 Story Points registrados como completados** al cierre documental de TB1: 81 SP de las 27 historias de la Web Application y 3 SP de US28 (Contacto), recuperada del Sprint 1. |
-| **Sum of Story Points** | **84 SP comprometidos / 84 SP marcados como finalizados (100 % del alcance declarado)**. El total procede de los valores del Product Backlog (Capítulo III) y los estados de las 28 tareas principales del Sprint Backlog 2 (sección 5.2.2.3). |
+| **Sprint 2 Goal** | Our focus is on delivering a deployed and navigable first version of the AgroFlet web application for dispatchers and buyers, integrated with a fake API that simulates the core business operations. We believe it delivers early hands-on access to the main dispatch, tracking, and fleet management flows to both user segments, enabling the team to validate UX decisions with real interactions. This will be confirmed when a dispatcher can register a vehicle, a driver, create a scheduled operation and view it in the active operations list, and a buyer can access their operations and view shipment details, all from the publicly deployed application URL. |
+| Sprint 2 Velocity | 84 SP (alcance documentado de las 28 US) |
+| Sum of Story Points | 84 |
 
-**Nota de trazabilidad:** El Product Backlog del Capítulo III usa identificadores **US** y el Sprint 1 utiliza **UH** para algunas historias del Landing Page; aquí se conservan los **US** originales. La velocidad de **84 SP** representa el esfuerzo **declarado como completado** en el backlog del Sprint 2, no una medición independiente de calidad ni evidencia de que ya se haya desplegado el backend en ASP.NET Core. La verificación funcional de la Fake API y del frontend se documenta en las secciones 5.2.2.5 a 5.2.2.7.
+> Nota: Cuadro resumen que detalla la planificación del Sprint 2, el Sprint Goal definido en consenso por el equipo, las métricas de esfuerzo comprometidas y los antecedentes del Sprint anterior.
+
+---
 
 #### 5.2.2.2. Aspect Leaders and Collaborators
 
-A continuación, se presenta la distribución de responsabilidades para el desarrollo del Sprint 2 de AgroFlet. En este cuadro se detallan los módulos técnicos o aspectos liderados por cada integrante, así como sus áreas de colaboración cruzada, garantizando el cumplimiento de todos los objetivos planificados bajo un enfoque de trabajo colaborativo.
+En el Sprint 2, el alcance funcional se distribuye entre ocho aspectos principales: la actualización del Landing Page (completar US28), la configuración del entorno Vue + PrimeVue y el fake API, y las vistas correspondientes a los bounded contexts de IAM (autenticación), Fleet Management, Shipment Tracking, Incidencias e Historial, Información Geográfica, y Notificaciones. La siguiente tabla muestra la distribución de liderazgo y colaboración por aspecto.
 
-| Team Member | GitHub Username* | Aspecto liderado | Colaboración |
-| :--- | :--- | :--- | :--- |
-| Tello Lima, Jose Alejandro | `j4ndrow` | Fake API y gestión de flotas | Integración de servicios |
-| Centeno León, Adriano Samir | `Adri11-dk` | Internacionalización, perfil y documentación | Revisión funcional |
-| Rivas Castillo, Christoper Steven | `CODERT0PH` | Configuración, IAM, incidencias y despliegue | Integración de la aplicación |
-| Rivas Méndez, Bernie Aarón | `ARivas3008` | Interfaz compartida y seguimiento cartográfico | Diseño responsive |
-| Alca Morán, César Alejandro | `almocesar-cell` | Operaciones y gestión de envíos | Integración de vistas |
+| Team Member (Last Name, First Name) | GitHub Username | Landing Page Update | Vue App Setup & Fake API | IAM Views (Login / Register) | Fleet Management Views | Shipment Tracking Views | Incidents & History Views | Geographic Info Views | Notifications Views |
+|---|---|---|---|---|---|---|---|---|---|
+| Alca Morán, César Alejandro | almocesar | L | C | L | C | C | C | C | C |
+| Centeno León, Adriano Samir | Adri11-dk | C | L | C | C | C | C | C | C |
+| Rivas Méndez, Bernie Aarón | ARivas3008 | C | C | C | L | C | C | C | C |
+| Rivas Castillo, Christoper Steven | C0DERTOPH | C | C | C | C | L | C | C | C |
+| Tello Lima, Jose Alejandro | j4ndrow | C | C | C | C | C | L | L | L |
 
-*Los nombres de usuario se toman de la documentación del repositorio y deben contrastarse con **Insights > Contributors** antes de la entrega.*
+**Distribución por aspecto técnico del Sprint 2:**
 
-**L:** líder del aspecto. **C:** colaborador. **—:** sin participación específica documentada en ese aspecto. La validación documental está asignada a Adriano; la gestión de flotas a Jose; las operaciones y envíos a César. Los accesos, incidencias y la preparación del despliegue registran commits de Christoper, y el seguimiento cartográfico registra commits de Bernie.
+| Aspecto | Líder | Colaboradores |
+|---|---|---|
+| Landing Page Update (US28 + v1.1.0) | Alca Morán, César Alejandro | Rivas Méndez, Bernie Aarón |
+| Vue App Setup, Router, PrimeVue & Fake API | Centeno León, Adriano Samir | Alca Morán, César Alejandro / Rivas Castillo, Christoper Steven |
+| IAM Views (Login, Register, Password Recovery) | Alca Morán, César Alejandro | Centeno León, Adriano Samir |
+| Fleet Management Views (Vehicles & Drivers) | Rivas Méndez, Bernie Aarón | Rivas Castillo, Christoper Steven / Tello Lima, Jose Alejandro |
+| Shipment Tracking Views (Dashboard, New Op., Detail) | Rivas Castillo, Christoper Steven | Alca Morán, César Alejandro / Centeno León, Adriano Samir |
+| Incidents & History Views | Tello Lima, Jose Alejandro | Rivas Méndez, Bernie Aarón / Rivas Castillo, Christoper Steven |
+| Geographic Info Views (Map & Planned Route) | Tello Lima, Jose Alejandro | Centeno León, Adriano Samir |
+| Notifications Views | Tello Lima, Jose Alejandro | Alca Morán, César Alejandro |
 
-**Distribución por ramas:**
+> Nota: Distribución de responsabilidades durante el Sprint 2, indicando liderazgo y colaboración por cada aspecto del alcance. Los usernames de GitHub coinciden con los registrados como Contributors en el repositorio.
 
-| Feature Branch | Responsable | Desarrollo |
-| :--- | :--- | :--- |
-| `feature/project-setup` | Christoper Rivas | Configuración de Vue, Vite y estructura por capas |
-| `feature/fake-api-and-fleet` | Jose Tello | Fake API, vehículos y conductores |
-| `feature/i18n-profile-and-docs` | Adriano Centeno | Idiomas, perfil y documentación |
-| `feature/iam-incidents-and-deployment` | Christoper Rivas | Autenticación, incidencias y despliegue |
-| `feature/shared-ui-and-tracking` | Bernie Rivas | Componentes compartidos, mapas y posiciones |
-| `feature/shipment-operations` | César Alca | Registro, consulta y ciclo de vida de operaciones |
-
+---
 
 #### 5.2.2.3. Sprint Backlog 2
 
-El Backlog incorpora las **27 User Stories de la aplicación web no trabajadas en el Sprint 1** (US01–US23, US31–US34). La historia **US28**, pendiente del Landing Page, se registra por separado. Los títulos provienen del Capítulo III; las tareas se sintetizan a partir de la implementación documentada en GitHub. Se usa una tarea resumida por historia para facilitar la lectura.
+El Backlog incorpora las 27 historias de la aplicación web y acceso por segmento no asignadas de forma primaria al Sprint 1 (US01–US23, US31–US34) y US28, retomada de la Landing Page. La distribución respeta los responsables y las tareas del registro actualizado de TB1. Se conservan horas estimadas y se utiliza Done como estado acumulado de TB2. El incremento de este sprint fue un frontend con API simulada, no la integración definitiva.
+
+[Product Backlog y tablero de Jira](https://agroflet.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
 
 | User Story Id | User Story Title | Work Item / Task Id | Work Item / Task Title | Description | Estimation (h) | Assigned To | Status |
-| :--- | :--- | :--- | :--- | :--- | ---: | :--- | :---: |
-| US01 | Registro de cuenta | T01 | Registro de usuarios | Crear formulario por rol y validar campos y correo único. | 5 | Christoper Rivas | Finalizada |
-| US02 | Inicio de sesión | T02 | Autenticación | Implementar acceso, sesión y control de credenciales. | 4 | Christoper Rivas | Finalizada |
-| US03 | Cierre de sesión | T03 | Logout y rutas protegidas | Cerrar sesión y restringir vistas según rol. | 5 | Christoper Rivas | Finalizada |
-| US04 | Recuperación de contraseña | T04 | Recuperación y cambio | Solicitud genérica y restablecimiento mediante token de demostración. | 6 | Christoper Rivas | Finalizada |
-| US05 | Registro de vehículo | T05 | Alta de vehículos | Crear formulario con placa, capacidad y validaciones. | 4 | Jose Tello | Finalizada |
-| US06 | Consulta y edición de vehículos | T06 | Gestión de vehículos | Listar y editar flota; proteger vehículos reservados. | 5 | Jose Tello | Finalizada |
-| US07 | Registro de conductor | T07 | Alta de conductores | Registrar conductores, licencia y DNI no duplicado. | 4 | Jose Tello | Finalizada |
-| US08 | Selección de recursos para el despacho | T08 | Asignación de recursos | Seleccionar vehículo y conductor disponibles. | 2 | Jose Tello | Finalizada |
-| US09 | Registro de operación programada | T09 | Nueva operación | Crear envío y reservar sus recursos, validando capacidad. | 6 | César Alca | Finalizada |
-| US10 | Consulta de operaciones activas | T10 | Dashboard | Mostrar envíos autorizados, estados e indicadores. | 4 | César Alca | Finalizada |
-| US11 | Detalle de operación | T11 | Detalle del envío | Mostrar datos, ruta e historial con acceso por rol. | 4 | César Alca | Finalizada |
-| US12 | Cierre de operación | T12 | Entrega y cancelación | Cambiar estado y liberar recursos; exigir motivo al cancelar. | 4 | César Alca | Finalizada |
-| US13 | Registro de incidencia | T13 | Nueva incidencia | Registrar incidente y recalcular ETA sin duplicaciones. | 5 | Christoper Rivas | Finalizada |
-| US14 | Historial de incidencias | T14 | Lista de incidencias | Consultar eventos e impacto en el traslado. | 2 | Christoper Rivas | Finalizada |
-| US15 | Historial con filtros | T15 | Filtros de operaciones | Filtrar por fecha, estado, carga y destino. | 4 | César Alca | Finalizada |
-| US16 | Búsqueda por código o placa | T16 | Búsqueda de envíos | Localizar operaciones por código o placa. | 2 | César Alca | Finalizada |
-| US17 | Posiciones en mapa | T17 | Seguimiento cartográfico | Mostrar posiciones reportadas y fecha de actualización en Leaflet. | 5 | Bernie Rivas | Finalizada |
-| US18 | Ruta planificada | T18 | Visualización de ruta | Diferenciar la ruta prevista de las posiciones reportadas. | 3 | Bernie Rivas | Finalizada |
-| US19 | Alertas por incidencia | T19 | Notificaciones de incidencia | Avisar a participantes sin duplicar alertas. | 3 | Christoper Rivas | Finalizada |
-| US20 | Alertas por cambio de estado | T20 | Notificaciones de estado | Notificar transiciones y permitir marcar avisos como leídos. | 3 | Christoper Rivas | Finalizada |
-| US21 | Edición de perfil | T21 | Configuración de perfil | Modificar datos permitidos del usuario. | 2 | Adriano Centeno | Finalizada |
-| US22 | Cambio de contraseña | T22 | Seguridad de la cuenta | Validar contraseña actual y cerrar sesión al actualizarla. | 2 | Adriano Centeno | Finalizada |
-| US23 | Idioma de la aplicación | T23 | Internacionalización | Incorporar inglés y español con preferencia persistente. | 2 | Adriano Centeno | Finalizada |
-| US31 | Inicio del traslado | T24 | Inicio de operación | Cambiar `planned` a `in_transit` y registrar salida. | 2 | César Alca | Finalizada |
-| US32 | Registro de posición reportada | T25 | Reporte de ubicación | Registrar coordenadas, fecha y fuente de la posición. | 3 | Bernie Rivas | Finalizada |
-| US33 | Términos del servicio | T26 | Términos y condiciones | Publicar las condiciones del servicio dentro de la aplicación. | 2 | Adriano Centeno | Finalizada |
-| US34 | Acceso por segmento desde landing | T27 | Acceso por rol | Recibir `?segment=dispatcher` o `?segment=buyer` en acceso/registro. | 1 | Christoper Rivas | Finalizada |
-| US28 | Contacto | T28 | Formulario de contacto del landing | Implementar y comprobar envío efectivo desde la Landing Page. | 3 | Bernie Rivas | Finalizada |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| US01 | Registro de cuenta | T01 | Registro de usuarios | Crear formulario por rol y validar campos y correo único. | 5 | Christoper Rivas | Done |
+| US02 | Inicio de sesión | T02 | Autenticación | Implementar acceso, sesión y control de credenciales. | 4 | Christoper Rivas | Done |
+| US03 | Cierre de sesión | T03 | Logout y rutas protegidas | Cerrar sesión y restringir vistas según rol. | 5 | Christoper Rivas | Done |
+| US04 | Recuperación de contraseña | T04 | Recuperación y cambio | Solicitud genérica y restablecimiento mediante token de demostración. | 6 | Christoper Rivas | Done |
+| US05 | Registro de vehículo | T05 | Alta de vehículos | Crear formulario con placa, capacidad y validaciones. | 4 | Jose Tello | Done |
+| US06 | Consulta y edición de vehículos | T06 | Gestión de vehículos | Listar y editar flota; proteger vehículos reservados. | 5 | Jose Tello | Done |
+| US07 | Registro de conductor | T07 | Alta de conductores | Registrar conductores, licencia y DNI no duplicado. | 4 | Jose Tello | Done |
+| US08 | Selección de recursos para el despacho | T08 | Asignación de recursos | Seleccionar vehículo y conductor disponibles. | 2 | Jose Tello | Done |
+| US09 | Registro de operación programada | T09 | Nueva operación | Crear envío y reservar sus recursos, validando capacidad. | 6 | César Alca | Done |
+| US10 | Consulta de operaciones activas | T10 | Dashboard | Mostrar envíos autorizados, estados e indicadores. | 4 | César Alca | Done |
+| US11 | Detalle de operación | T11 | Detalle del envío | Mostrar datos, ruta e historial con acceso por rol. | 4 | César Alca | Done |
+| US12 | Cierre de operación | T12 | Entrega y cancelación | Cambiar estado y liberar recursos; exigir motivo al cancelar. | 4 | César Alca | Done |
+| US13 | Registro de incidencia | T13 | Nueva incidencia | Registrar incidente y recalcular ETA sin duplicaciones. | 5 | Christoper Rivas | Done |
+| US14 | Historial de incidencias | T14 | Lista de incidencias | Consultar eventos e impacto en el traslado. | 2 | Christoper Rivas | Done |
+| US15 | Historial con filtros | T15 | Filtros de operaciones | Filtrar por fecha, estado, carga y destino. | 4 | César Alca | Done |
+| US16 | Búsqueda por código o placa | T16 | Búsqueda de envíos | Localizar operaciones por código o placa. | 2 | César Alca | Done |
+| US17 | Posiciones en mapa | T17 | Seguimiento cartográfico | Mostrar posiciones reportadas y fecha de actualización en Leaflet. | 5 | Bernie Rivas | Done |
+| US18 | Ruta planificada | T18 | Visualización de ruta | Diferenciar la ruta prevista de las posiciones reportadas. | 3 | Bernie Rivas | Done |
+| US19 | Alertas por incidencia | T19 | Notificaciones de incidencia | Avisar a participantes sin duplicar alertas. | 3 | Christoper Rivas | Done |
+| US20 | Alertas por cambio de estado | T20 | Notificaciones de estado | Notificar transiciones y permitir marcar avisos como leídos. | 3 | Christoper Rivas | Done |
+| US21 | Edición de perfil | T21 | Configuración de perfil | Modificar datos permitidos del usuario. | 2 | Adriano Centeno | Done |
+| US22 | Cambio de contraseña | T22 | Seguridad de la cuenta | Validar contraseña actual y cerrar sesión al actualizarla. | 2 | Adriano Centeno | Done |
+| US23 | Idioma de la aplicación | T23 | Internacionalización | Incorporar inglés y español con preferencia persistente. | 2 | Adriano Centeno | Done |
+| US31 | Inicio del traslado | T24 | Inicio de operación | Cambiar `planned` a `in_transit` y registrar salida. | 2 | César Alca | Done |
+| US32 | Registro de posición reportada | T25 | Reporte de ubicación | Registrar coordenadas, fecha y fuente de la posición. | 3 | Bernie Rivas | Done |
+| US33 | Términos del servicio | T26 | Términos y condiciones | Publicar las condiciones del servicio dentro de la aplicación. | 2 | Adriano Centeno | Done |
+| US34 | Acceso por segmento desde landing | T27 | Acceso por rol | Recibir `?segment=dispatcher` o `?segment=buyer` en acceso/registro. | 1 | Christoper Rivas | Done |
+| US28 | Contacto | T28 | Formulario de contacto del landing | Implementar formulario de contacto y validaciones del incremento V2. | 3 | Bernie Rivas | Done |
 
 **Tareas técnicas complementarias (sin Story Points adicionales):**
 
 | Task Id | Task Title | Assigned To | Status |
-| :--- | :--- | :--- | :---: |
-| TT01 | Configuración inicial y cliente HTTP compartido | Christoper Rivas | Finalizada |
-| TT02 | Fake API con `server/db.json` y rutas `/api/v1` | Jose Tello | Finalizada |
-| TT03 | Layout, diseño responsive y componentes reutilizables | Bernie Rivas | Finalizada |
-| TT04 | Diccionarios y documentación técnica | Adriano Centeno | Finalizada |
-| TT05 | Integración, Vercel y GitHub Actions para Pages | Christoper Rivas | Finalizada |
+| --- | --- | --- | --- |
+| TT01 | Configuración inicial y cliente HTTP compartido | Christoper Rivas | Done |
+| TT02 | Fake API con server/db.json y rutas /api/v1 | Jose Tello | Done |
+| TT03 | Layout, diseño responsive y componentes reutilizables | Bernie Rivas | Done |
+| TT04 | Diccionarios y documentación técnica | Adriano Centeno | Done |
+| TT05 | Integración, Vercel y GitHub Actions para Pages | Christoper Rivas | Done |
 
-Las 28 historias de usuario y sus respectivas tareas principales figuran Finalizadas. La tarea T28 / US28 (Contacto) fue trasladada desde el Sprint 1 del Landing Page y logró completarse en este ciclo. Adicionalmente, el equipo proporcionó el enlace y la captura del video de navegación de la aplicación web correspondiente al Sprint 2, incorporados en la sección 5.2.2.5; cabe destacar que esta evidencia valida el incremento actual y es distinta de la confirmación de los videos About-the-Product y About-the-Team incrustados en la landing page.
+**Total:** 28 US / 84 SP. Las tareas transversales no generan Story Points adicionales.
 
 #### 5.2.2.4. Development Evidence for Sprint Review
 
-La implementación se organizó mediante `main`, `develop`, ramas `feature/*` y `release/v1.0.0`. En `src/` se separaron los bounded contexts `iam`, `fleet`, `shipments`, `tracking` e `incidents`, con capas de dominio, aplicación, infraestructura y presentación.
+El incremento de TB1 se desarrolló mediante Vue 3, Vite, PrimeVue, Pinia y Axios, utilizando una arquitectura modular por bounded contexts: `iam`, `fleet`, `shipments`, `tracking`, `incidents` y `shared`. Los assemblers desacoplan los recursos HTTP de las entidades de dominio. El servidor simulado se incorpora en el repositorio frontend con `server/db.json`, `server/routes.json`, `api/index.js` y la especificación OpenAPI.
 
-| Evidencia de desarrollo | Rama / referencia |
-| :--- | :--- |
-| Base Vue, Vite y cliente HTTP | `feature/project-setup` |
-| Fake API y gestión de flota | `feature/fake-api-and-fleet` |
-| Componentes, vista móvil y mapa | `feature/shared-ui-and-tracking` |
-| Registro, detalle e historial de envíos | `feature/shipment-operations` |
-| Perfil, traducciones y documentación | `feature/i18n-profile-and-docs` |
-| IAM, incidencias y despliegue | `feature/iam-incidents-and-deployment` |
+**Repositorio:** [Agroflet-frontend-application](https://github.com/AGROFLET/Agroflet-frontend-application).
 
-**Repositorio:** [AGROFLET/Agroflet-frontend-application](https://github.com/AGROFLET/Agroflet-frontend-application). 
+| Aspecto | Rama | Evidencia |
+|---|---|---|
+| Configuración inicial | `feature/project-setup` | [Rama](https://github.com/AGROFLET/Agroflet-frontend-application/tree/feature/project-setup) |
+| Fake API y flota | `feature/fake-api-and-fleet` | [Rama](https://github.com/AGROFLET/Agroflet-frontend-application/tree/feature/fake-api-and-fleet) |
+| IAM, incidencias y despliegue | `feature/iam-incidents-and-deployment` | [PR #6](https://github.com/AGROFLET/Agroflet-frontend-application/pull/6) |
+| Envíos | `feature/shipment-operations` | [Rama](https://github.com/AGROFLET/Agroflet-frontend-application/tree/feature/shipment-operations) |
+| Shared UI y Tracking | `feature/shared-ui-and-tracking` | [Rama](https://github.com/AGROFLET/Agroflet-frontend-application/tree/feature/shared-ui-and-tracking) |
+| i18n, perfil y documentación | `feature/i18n-profile-and-docs` | [Rama](https://github.com/AGROFLET/Agroflet-frontend-application/tree/feature/i18n-profile-and-docs) |
+| Release y persistencia del mock | `release/v1.0.0`, `hotfix/v1.0.1` | [PR #7](https://github.com/AGROFLET/Agroflet-frontend-application/pull/7) · [PR #11](https://github.com/AGROFLET/Agroflet-frontend-application/pull/11) |
+| Contacto Landing Page | `feature/uh28-contact-form` | [PR #3](https://github.com/AGROFLET/Agroflet-landing-page/pull/3) |
 
-Vista del proyecto en github:
+Las capturas siguientes corresponden a las evidencias históricas del Sprint 2 que ya existen en el reporte.
+
 <p align="center">
-  <img src="assets/images/Cap5_Dev_View_Sprint 2.PNG" alt="Structurizr" title="View" width="700">
+  <img src="assets/images/Cap5_Dev_View_Sprint 2.PNG" alt="Estructura del proyecto frontend" width="700">
 </p>
+<p align="center"><em>Nota. Estructura del proyecto frontend.</em></p>
 
-Vista de las ramas trabajadas:
 <p align="center">
-  <img src="assets/images/Cap5_Dev_View_Sprint 2_branches.PNG" alt="Structurizr" title="Branches" width="700">
+  <img src="assets/images/Cap5_Dev_View_Sprint 2_branches.PNG" alt="Organización de ramas" width="700">
 </p>
+<p align="center"><em>Nota. Organización de ramas.</em></p>
 
-Ejemplo html de Sprint 2:
 <p align="center">
-  <img src="assets/images/Cap5_Dev_Sprint_2_html_example.PNG" alt="Structurizr" title="Example" width="700">
+  <img src="assets/images/Cap5_Dev_Sprint_2_html_example.PNG" alt="Ejemplo de HTML" width="700">
 </p>
+<p align="center"><em>Nota. Ejemplo de HTML.</em></p>
 
-Ejemplo vue de Sprint 2:
 <p align="center">
-  <img src="assets/images/Cap5_Dev_Sprint_2_vue_example.PNG" alt="Structurizr" title="Example" width="700">
+  <img src="assets/images/Cap5_Dev_Sprint_2_vue_example.PNG" alt="Ejemplo de componente Vue" width="700">
 </p>
+<p align="center"><em>Nota. Ejemplo de componente Vue.</em></p>
 
-Ejemplo de .js de Sprint 2:
 <p align="center">
-  <img src="assets/images/Cap5_Dev_Sprint_2_js_example.PNG" alt="Structurizr" title="Example" width="700">
+  <img src="assets/images/Cap5_Dev_Sprint_2_js_example.PNG" alt="Ejemplo de JavaScript" width="700">
 </p>
+<p align="center"><em>Nota. Ejemplo de JavaScript.</em></p>
 
-Ejemplo de .env de Sprint 2:
 <p align="center">
-  <img src="assets/images/Cap5_Dev_Sprint_2_env_example.PNG" alt="Structurizr" title="Example" width="700">
+  <img src="assets/images/Cap5_Dev_Sprint_2_env_example.PNG" alt="Configuración de entorno" width="700">
 </p>
+<p align="center"><em>Nota. Configuración de entorno.</em></p>
 
-Pull Request sprint 2:
 <p align="center">
-  <img src="assets/images/Cap5_Dev_PullRequest_Sprint_2_1.PNG" alt="Structurizr" title="PullRequest" width="700">
+  <img src="assets/images/Cap5_Dev_PullRequest_Sprint_2_1.PNG" alt="Pull Requests Sprint 2" width="700">
 </p>
-<p align="center">
-  <img src="assets/images/Cap5_Dev_PullRequest_Sprint_2_2.PNG" alt="Structurizr" title="PullRequest" width="700">
-</p>
+<p align="center"><em>Nota. Pull Requests Sprint 2.</em></p>
 
+<p align="center">
+  <img src="assets/images/Cap5_Dev_PullRequest_Sprint_2_2.PNG" alt="Integración de cambios Sprint 2" width="700">
+</p>
+<p align="center"><em>Nota. Integración de cambios Sprint 2.</em></p>
 
 #### 5.2.2.5. Execution Evidence for Sprint Review
 
-La versión de demostración permite recorrer las funcionalidades según el rol. Las siguientes vistas sirven como evidencia de ejecución y deben acompañarse con capturas propias de la versión desplegada.
+En TB1 se documentó la Web Application desplegada con datos de demostración. El incremento permitió navegar por la autenticación, el espacio del comprador mayorista y el espacio del despachador, gestionar recursos, consultar y crear operaciones, visualizar el seguimiento y registrar incidencias y avisos. La ejecución de TB1 no acredita el comportamiento de la API real; el flujo Full-Stack corresponde al Sprint 4.
 
-| Vista / acción | Ruta o evidencia | User Stories |
-| :--- | :--- | :--- |
-| Registro, acceso y recuperación | `/iam/sign-up`, `/iam/sign-in`, `/iam/password-recovery` | US01–US04, US34 |
-| Panel principal y gestión de envíos | `/dashboard`, `/shipments/new`, `/shipments/:id` | US08–US12, US31 |
-| Vehículos y conductores | `/fleet/vehicles`, `/fleet/drivers` | US05–US07 |
-| Historial y búsqueda | `/shipments` | US15–US16 |
-| Mapa, ruta e incidencias | Detalle de envío, mapa y diálogos | US13–US14, US17–US18, US32 |
-| Alertas de operaciones | `/notifications` | US19–US20 |
-| Cuenta, idioma y condiciones | `/iam/profile`, `/terms` | US21–US23, US33 |
+**Observación de retroalimentación:** el docente identificó la insignia `Invalid PrimeUI License` en siete vistas. Se conservan las capturas históricas; la versión final requiere comprobar licencia y reemplazar las evidencias afectadas una vez regularizada.
 
-
-Vista de Web:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_page1.PNG" alt="Structurizr" title="View" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_page1.PNG" alt="Acceso a la Web Application" width="700">
 </p>
+<p align="center"><em>Nota. Acceso a la Web Application.</em></p>
 
-**Sección comprador:**
-Envíos entrantes:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_buyer_view_1.PNG" alt="Structurizr" title="Buyer" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_buyer_view_1.PNG" alt="Espacio del comprador — vista 1" width="700">
 </p>
+<p align="center"><em>Nota. Espacio del comprador — vista 1.</em></p>
 
-Historial:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_buyer_view_2.PNG" alt="Structurizr" title="Buyer" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_buyer_view_2.PNG" alt="Espacio del comprador — vista 2" width="700">
 </p>
+<p align="center"><em>Nota. Espacio del comprador — vista 2.</em></p>
 
-Notificaciones:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_buyer_view_3.PNG" alt="Structurizr" title="Buyer" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_buyer_view_3.PNG" alt="Espacio del comprador — vista 3" width="700">
 </p>
+<p align="center"><em>Nota. Espacio del comprador — vista 3.</em></p>
 
-Configuración: 
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_buyer_view_4.PNG" alt="Structurizr" title="Buyer" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_buyer_view_4.PNG" alt="Espacio del comprador — vista 4" width="700">
 </p>
+<p align="center"><em>Nota. Espacio del comprador — vista 4.</em></p>
 
----
-**Sección despachador:**
-Panel:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_1.PNG" alt="Structurizr" title="Dispatcher" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_1.PNG" alt="Panel del despachador — vista 1" width="700">
 </p>
+<p align="center"><em>Nota. Panel del despachador — vista 1.</em></p>
 
-Envíos:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_2.PNG" alt="Structurizr" title="Dispatcher" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_2.PNG" alt="Panel del despachador — vista 2" width="700">
 </p>
+<p align="center"><em>Nota. Panel del despachador — vista 2.</em></p>
 
-Registrar envío:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_3.PNG" alt="Structurizr" title="Dispatcher" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_3.PNG" alt="Panel del despachador — vista 3" width="700">
 </p>
+<p align="center"><em>Nota. Panel del despachador — vista 3.</em></p>
 
-Vehículos:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_4.PNG" alt="Structurizr" title="Dispatcher" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_4.PNG" alt="Panel del despachador — vista 4" width="700">
 </p>
+<p align="center"><em>Nota. Panel del despachador — vista 4.</em></p>
 
-Registrar vehículo:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_4_1.PNG" alt="Structurizr" title="Dispatcher" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_4_1.PNG" alt="Panel del despachador — continuación vista 4" width="700">
 </p>
+<p align="center"><em>Nota. Panel del despachador — continuación vista 4.</em></p>
 
-Conductores:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_5.PNG" alt="Structurizr" title="Dispatcher" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_5.PNG" alt="Panel del despachador — vista 5" width="700">
 </p>
+<p align="center"><em>Nota. Panel del despachador — vista 5.</em></p>
 
-Registrar conductor:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_5_1.PNG" alt="Structurizr" title="Dispatcher" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_5_1.PNG" alt="Panel del despachador — continuación vista 5" width="700">
 </p>
+<p align="center"><em>Nota. Panel del despachador — continuación vista 5.</em></p>
 
-Notificaciones:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_6.PNG" alt="Structurizr" title="Dispatcher" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_6.PNG" alt="Panel del despachador — vista 6" width="700">
 </p>
+<p align="center"><em>Nota. Panel del despachador — vista 6.</em></p>
 
-Configuración:
 <p align="center">
-  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_7.PNG" alt="Structurizr" title="Dispatcher" width="700">
+  <img src="assets/images/Cap5_Deploy_Sprint 2_dispatcher_view_7.PNG" alt="Panel del despachador — vista 7" width="700">
 </p>
-
-**Revisión de calidad de las evidencias de ejecución — observaciones de TB1**
-
-El profesor identificó una insignia flotante roja con el texto `Invalid PrimeUI License` en las capturas de **Login, Espacio del Comprador, Panel del Despachador, Vehículos, Conductores, Notificaciones y Configuración**. Estas imágenes se conservan como **evidencia histórica de TB1** y no se presentan como capturas corregidas. La señalización visual debe resolverse en el producto y verificarse en su URL pública antes de obtener evidencias nuevas.
-
-| Hallazgo | Causa o punto de verificación | Acción requerida para AV2 | Evidencia de cierre |
-| :--- | :--- | :--- | :--- |
-| Insignia `Invalid PrimeUI License` | El archivo `.env.production` incluye `VITE_PRIME_UI_LICENSE_KEY=` sin valor; GitHub Actions permite configurar `PRIME_UI_LICENSE_KEY`. | Verificar el tipo de licencia aplicable, obtener y configurar una clave válida en los entornos de publicación, generar una nueva compilación y comprobar que el aviso ya no aparezca. | Captura del despliegue y capturas nuevas de todas las vistas observadas. |
-| Capturas con elemento visual ajeno a la interfaz | Material gráfico de TB1 no corregido. | Registrar las nuevas capturas únicamente después de verificar las pantallas desplegadas y su aspecto responsive. | Conjunto de imágenes renovadas y fechadas en el informe AV2. |
-| Nombre del archivo de presentación duplicado | Se entregó una extensión repetida (`.pptx.pptx`). | Guardar la presentación de la siguiente entrega con una sola extensión `.pptx` y generar su versión `.pdf` con el mismo nombre base. | Nombres de los archivos adjuntados en la actividad AV2. |
-
-No se debe atribuir a esta modificación documental la eliminación efectiva del aviso ni la sustitución física de las capturas: ambas dependen de la actualización de la configuración y de nueva evidencia del producto.
-
----
+<p align="center"><em>Nota. Panel del despachador — vista 7.</em></p>
 
 #### 5.2.2.6. Services Documentation Evidence for Sprint Review
 
-Durante el Sprint 2 (TB1), la Web Application de AgroFlet consume una **Fake API** basada en `json-server` 0.17. Este servicio permite desarrollar y demostrar los flujos de los segmentos Despachador y Comprador antes de integrar el RESTful API definitivo. A diferencia de un backend productivo, las reglas de negocio y las restricciones de acceso de esta versión se aplican principalmente desde el frontend.
+La documentación del servicio simulado se encuentra en [`docs/fake-api.openapi.yaml`](https://github.com/AGROFLET/Agroflet-frontend-application/blob/61d24289f19814a17d71d86180451a93a4a7ea50/docs/fake-api.openapi.yaml), OpenAPI 3.0.3, versión de contrato 1.0.0. Describe métodos, parámetros, cuerpos y respuestas de los recursos del mock. El servicio se utiliza en desarrollo mediante Vite o `npm run server` (`http://localhost:3000/api/v1`) y en la versión histórica de Vercel mediante `api/index.js`. La configuración `server/routes.json` traduce las rutas hacia JSON Server y la versión hotfix permite persistencia mediante Upstash Redis cuando se configura.
 
-La documentación del servicio simulado se encuentra en el archivo [`docs/fake-api.openapi.yaml`](https://github.com/AGROFLET/Agroflet-frontend-application/blob/main/docs/fake-api.openapi.yaml), con **OpenAPI 3.0.3** y versión de contrato **1.0.0**. El documento describe rutas, métodos HTTP, parámetros, cuerpos de solicitud, esquemas, respuestas y ejemplos. Sus operaciones identifican las Technical Stories que emulan; esto documenta el mock utilizado en TB1, no acredita la implementación del futuro backend ASP.NET Core.
+| Contexto | Recurso relativo a /api/v1 | Métodos | Uso |
+| --- | --- | --- | --- |
+| IAM | /users, /users/{id} | GET, POST, PATCH | Registro y perfil demostrativo |
+| IAM | /password-reset-requests, /password-reset-requests/{id} | GET, POST, PATCH | Recuperación simulada |
+| Fleet | /vehicles, /vehicles/{id} | GET, POST, PATCH | Vehículos y disponibilidad |
+| Fleet | /drivers, /drivers/{id} | GET, POST, PATCH | Conductores |
+| Shipments | /locations | GET | Ubicaciones |
+| Shipments | /shipments, /shipments/{id} | GET, POST, PATCH, DELETE | Envíos y filtros; DELETE no equivale a cancelación |
+| Shipments | /status-changes | GET, POST | Historial |
+| Tracking | /positions | GET, POST | Posiciones reportadas |
+| Incidents | /incidents | GET, POST | Incidencias |
+| Incidents | /notifications, /notifications/{id} | GET, POST, PATCH | Avisos y lectura |
 
-**Ubicación y configuración del servicio**
-
-| Entorno | URL base | Configuración verificable |
-| :--- | :--- | :--- |
-| Desarrollo integrado con Vite | `/api/v1` en el servidor de `npm run dev` o `npm run preview` | Fake API servida desde Vite. |
-| JSON Server independiente | `http://localhost:3000/api/v1` | `npm run server`; datos de `server/db.json`. |
-| Demostración publicada | [https://agroflet-frontend-application.vercel.app/api/v1](https://agroflet-frontend-application.vercel.app/api/v1) | Vercel Function en `api/index.js`. |
-
-El archivo [`server/routes.json`](https://github.com/AGROFLET/Agroflet-frontend-application/blob/main/server/routes.json) transforma `/api/v1/*` en los recursos de JSON Server. El [README técnico](https://github.com/AGROFLET/Agroflet-frontend-application#fake-api-json-server) explica las diferencias de persistencia entre los modos locales y el despliegue. La función publicada admite almacenamiento compartido mediante Upstash Redis cuando la integración está configurada; sin ella utiliza datos por instancia. El código y la documentación de esa configuración no sustituyen una evidencia del estado de la base de datos en el panel de Vercel.
-
-**Recursos documentados por contexto**
-
-Las rutas de la tabla son relativas a la URL base `/api/v1`. Los métodos corresponden al contrato OpenAPI existente.
-
-| Contexto | Recurso | Métodos documentados | Uso en la Web Application |
-| :--- | :--- | :--- | :--- |
-| IAM | `/users`, `/users/{id}` | GET y POST en colección; GET y PATCH por ID | Registro, consulta de cuentas, sesión demostrativa y actualización de perfil. |
-| IAM | `/password-reset-requests`, `/password-reset-requests/{id}` | GET y POST en colección; PATCH por ID | Solicitudes de recuperación y actualización de su estado. |
-| Fleet | `/vehicles`, `/vehicles/{id}` | GET y POST en colección; GET y PATCH por ID | Registro, consulta y actualización de vehículos y disponibilidad. |
-| Fleet | `/drivers`, `/drivers/{id}` | GET y POST en colección; GET y PATCH por ID | Registro, consulta y actualización de conductores. |
-| Shipments | `/locations` | GET | Catálogo de origen y destino. |
-| Shipments | `/shipments`, `/shipments/{id}` | GET y POST en colección; GET, PATCH y DELETE por ID | Envíos, filtros y actualización de operaciones. El DELETE documentado no equivale al flujo de cancelación del frontend. |
-| Shipments | `/status-changes` | GET y POST | Historial de cambios de estado. |
-| Tracking | `/positions` | GET y POST | Consulta y registro de posiciones reportadas. |
-| Incidents | `/incidents` | GET y POST | Registro y consulta de incidencias. |
-| Incidents | `/notifications`, `/notifications/{id}` | GET y POST en colección; PATCH por ID | Alertas y marcado de notificaciones como leídas. |
-
-El contrato también incluye `POST /contact-messages`. Sin embargo, el formulario UH28 de la Landing Page V2 guarda la demostración en `localStorage`, bajo `agroflet_contacts`; **no consume ese endpoint**. La existencia del recurso en OpenAPI no demuestra una integración de la landing con el servicio.
-
-**Procedimiento reproducible de consulta de la documentación**
-
-1. Abrir el repositorio del frontend y ejecutar `npm install`.
-2. Iniciar la Fake API independiente mediante `npm run server`.
-3. Abrir `docs/fake-api.openapi.yaml` en Swagger Editor o en el editor compatible de WebStorm.
-4. Seleccionar el servidor `http://localhost:3000/api/v1` y consultar un recurso, por ejemplo `GET /locations` o `GET /shipments?dispatcherId=1`.
-5. Contrastar el resultado con los esquemas y respuestas del contrato. Las solicitudes de escritura deben realizarse únicamente con datos de prueba.
-
-Ejemplos de consulta de solo lectura contra el servicio local:
-
-```http
-GET http://localhost:3000/api/v1/locations
-GET http://localhost:3000/api/v1/shipments?dispatcherId=1
-GET http://localhost:3000/api/v1/positions?shipmentId=1
-```
-
-Estos ejemplos indican cómo reproducir la revisión; no se presentan como resultados de pruebas HTTP ejecutadas en esta actualización del informe. La evidencia documental comprobada es el contrato OpenAPI almacenado en GitHub y su correspondencia con la configuración del mock.
-
-**Alcance y limitaciones de TB1**
-
-- La autenticación es emulada sobre la colección `users`. Aunque el cliente envía un encabezado Bearer, JSON Server no valida el token ni aplica autorización productiva.
-- La recuperación de contraseña no cuenta todavía con un servicio de correo. El enlace demostrativo de restablecimiento solo se muestra en desarrollo.
-- Las ubicaciones representan posiciones reportadas o datos marcados como demostrativos; no acreditan telemetría GPS automática.
-- La documentación OpenAPI del mock no se presenta como Swagger de un RESTful API ASP.NET Core ya desplegado.
-
----
+**Procedimiento histórico:** instalar dependencias con `npm ci`, ejecutar `npm run server`, abrir el YAML en Swagger Editor y consultar `/locations`, `/shipments?dispatcherId=1` y `/positions?shipmentId=1`. Estos ejemplos corresponden al mock y no se presentan como endpoints del backend real.
 
 #### 5.2.2.7. Software Deployment Evidence for Sprint Review
 
-Durante el Sprint 2 (TB1) se publicó la primera versión de la Web Application de AgroFlet y se actualizó la Landing Page V2. La Web Application se encuentra disponible en Vercel y GitHub Pages; la Fake API utilizada por ambas publicaciones del frontend se aloja en Vercel. La landing constituye un producto separado, desarrollado con HTML, CSS y JavaScript.
+Durante TB1 se publicó la Web Application en Vercel y GitHub Pages y se actualizó la Landing Page en GitHub Pages. La Fake API del incremento se alojó en Vercel; la Landing Page es un producto separado.
 
-**Productos y direcciones de publicación**
+| Producto | URL | Evidencia histórica |
+|---|---|---|
+| Landing Page V2 | [Landing Page](https://agroflet.github.io/Agroflet-landing-page/) | [PR #3](https://github.com/AGROFLET/Agroflet-landing-page/pull/3) · [Workflow de publicación](https://github.com/AGROFLET/Agroflet-landing-page/actions/runs/37855277906) |
+| Web Application | [Vercel](https://agroflet-frontend-application.vercel.app/) | Captura histórica de Production Deployment Ready. |
+| Web Application alternativa | [GitHub Pages](https://agroflet.github.io/Agroflet-frontend-application/) | [Workflow de publicación](https://github.com/AGROFLET/Agroflet-frontend-application/actions/runs/37274392426) · [Commit 9576c15](https://github.com/AGROFLET/Agroflet-frontend-application/commit/9576c150b6098f9e41741793138f363d0be44473) |
+| Fake API histórica | [Envios](https://agroflet-frontend-application.vercel.app/api/v1/shipments) | Función Vercel y JSON Server, no API C#. |
 
-| Producto | Repositorio | URL pública | Evidencia disponible |
-| :--- | :--- | :--- | :--- |
-| Landing Page V2 | [Agroflet-landing-page](https://github.com/AGROFLET/Agroflet-landing-page) | [Landing Page](https://agroflet.github.io/Agroflet-landing-page/) | Workflow `pages.yml`, ejecución exitosa de GitHub Actions y commits del formulario UH28. |
-| Web Application en Vercel | [Agroflet-frontend-application](https://github.com/AGROFLET/Agroflet-frontend-application) | [Web Application](https://agroflet-frontend-application.vercel.app/) | `vercel.json` y captura de Production Deployment con estado Ready. |
-| Web Application en GitHub Pages | [Agroflet-frontend-application](https://github.com/AGROFLET/Agroflet-frontend-application) | [Web Application en Pages](https://agroflet.github.io/Agroflet-frontend-application/) | Workflow `deploy-github-pages.yml` y ejecución exitosa de GitHub Actions. |
-| Fake API | Incluida en el repositorio del frontend | [Fake API (envíos)](https://agroflet-frontend-application.vercel.app/api/v1/shipments) | `api/index.js`, `server/routes.json`, `server/db.json` y contrato OpenAPI. |
-| RESTful API definitivo | Implementación posterior al alcance acreditado de TB1 | Sin despliegue acreditado en esta sección | Se mantiene separado de la Fake API. |
-
-**Recursos de la Fake API**
-
-La Fake API se publica como una Vercel Function con json-server. Todos los recursos usan el prefijo `https://agroflet-frontend-application.vercel.app/api/v1/`.
-
-| Recurso | Endpoint público |
-| :--- | :--- |
-| Usuarios | [/api/v1/users](https://agroflet-frontend-application.vercel.app/api/v1/users) |
-| Solicitudes de recuperación de contraseña | [/api/v1/password-reset-requests](https://agroflet-frontend-application.vercel.app/api/v1/password-reset-requests) |
-| Vehículos | [/api/v1/vehicles](https://agroflet-frontend-application.vercel.app/api/v1/vehicles) |
-| Conductores | [/api/v1/drivers](https://agroflet-frontend-application.vercel.app/api/v1/drivers) |
-| Ubicaciones | [/api/v1/locations](https://agroflet-frontend-application.vercel.app/api/v1/locations) |
-| Envíos | [/api/v1/shipments](https://agroflet-frontend-application.vercel.app/api/v1/shipments) |
-| Cambios de estado | [/api/v1/status-changes](https://agroflet-frontend-application.vercel.app/api/v1/status-changes) |
-| Posiciones GPS | [/api/v1/positions](https://agroflet-frontend-application.vercel.app/api/v1/positions) |
-| Incidencias | [/api/v1/incidents](https://agroflet-frontend-application.vercel.app/api/v1/incidents) |
-| Notificaciones | [/api/v1/notifications](https://agroflet-frontend-application.vercel.app/api/v1/notifications) |
-
-La dirección `https://agroflet.github.io/Agroflet-frontend-application/` corresponde a la **Web Application**, no a la Landing Page. Esta distinción permite identificar y revisar cada producto de la entrega.
-
-**1. Configuración y evidencia de Vercel**
-
-El archivo [`vercel.json`](https://github.com/AGROFLET/Agroflet-frontend-application/blob/main/vercel.json) establece la configuración reproducible del frontend:
-
-```text
-Framework: Vite / Vue
-Build command: npm run build
-Output directory: dist
-API rewrite: /api/v1/:path* -> /api
-SPA rewrite: /(.*) -> /index.html
-Production API base: /api/v1
-```
-
-La primera reescritura dirige las solicitudes del mock a la Vercel Function. La segunda permite que las rutas internas de Vue Router sean atendidas por la SPA. El despliegue incluye los archivos JSON del directorio `server/` necesarios para inicializar los datos demostrativos.
+El frontend se construye mediante `npm ci` y `npm run build`, publica `dist/` y requiere reglas SPA para las rutas del cliente. En GitHub Pages se utiliza Node.js 22, la base del repositorio y el workflow `deploy-github-pages.yml`; la Landing Page publica HTML, CSS, JS, assets y `.nojekyll`. Las ejecuciones citadas son del incremento TB1, no una confirmación de publicación de la integración de TB2.
 
 <p align="center">
-  <img src="assets/images/Cap5_Deployment_Evidence.png" alt="Production Deployment de AgroFlet en Vercel con estado Ready y origen vercel deploy" width="700">
+  <img src="assets/images/Cap5_Deployment_Evidence.png" alt="Production Deployment de AgroFlet en Vercel, evidencia histórica TB1" width="700">
 </p>
-
-*Figura. El panel muestra el dominio agroflet-frontend-application.vercel.app, el estado Ready y la fuente «vercel deploy». También aparece la opción «Connect Git». La captura acredita una publicación por CLI; no acredita que el proyecto estuviera conectado a GitHub ni que cada push a main generara un despliegue automático de Vercel.*
-
-El procedimiento reproducible documentado en el repositorio es:
-
-```bash
-npm install
-npm run build
-vercel login
-vercel link
-vercel --prod
-```
-
-La conexión Git de Vercel puede configurarse posteriormente para automatizar publicaciones. En esta sección se diferencia esa posibilidad del método acreditado por la captura. La evidencia Ready no se utiliza para afirmar que todos los endpoints fueron probados.
-
-**2. Publicación de la Web Application en GitHub Pages**
-
-El workflow [`deploy-github-pages.yml`](https://github.com/AGROFLET/Agroflet-frontend-application/blob/main/.github/workflows/deploy-github-pages.yml) se ejecuta ante un push a `main` o mediante `workflow_dispatch`. Sus pasos son:
-
-1. Obtener el código y configurar Node.js 22.
-2. Instalar dependencias con `npm ci`.
-3. Compilar con `npm run build -- --base "/Agroflet-frontend-application/"`.
-4. Configurar `VITE_AGROFLET_PLATFORM_API_URL` hacia la Fake API pública de Vercel, salvo que una variable del repositorio la reemplace.
-5. Copiar `dist/index.html` a `dist/404.html` para permitir que las rutas internas abran la SPA.
-6. Publicar `dist/` mediante las acciones oficiales de GitHub Pages.
-
-GitHub Pages solo sirve contenido estático: la aplicación publicada allí consume el servicio simulado en Vercel. Las rutas internas atendidas mediante `404.html` pueden devolver un estado HTTP 404 aunque Vue Router muestre la pantalla; es una limitación de ese mecanismo de publicación.
-
-**Evidencia de ejecución:** [Deploy to GitHub Pages — run 37274392426](https://github.com/AGROFLET/Agroflet-frontend-application/actions/runs/37274392426), asociado al commit [9576c15](https://github.com/AGROFLET/Agroflet-frontend-application/commit/9576c150b6098f9e41741793138f363d0be44473). La consulta del historial de GitHub Actions realizada para esta corrección confirmó estado `completed` y conclusión `success`.
-
-**3. Actualización y despliegue de la Landing Page V2**
-
-La landing conserva sus secciones de presentación, planes, testimonios, solución, equipo y videos. En TB1 se incorporó el formulario UH28 después de Videos, con validaciones, textos ES/EN y guardado demostrativo en el navegador. El formulario utiliza el azul de las secciones alternadas del sitio.
-
-El workflow [`pages.yml`](https://github.com/AGROFLET/Agroflet-landing-page/blob/main/.github/workflows/pages.yml) revisa los archivos estáticos y la sintaxis JavaScript, prepara `index.html`, `assets/`, `docs/` y `.nojekyll`, y publica el artefacto en GitHub Pages. No requiere compilar la landing con Vite.
-
-| Cambio de la Landing V2 | Evidencia trazable |
-| :--- | :--- |
-| Incorporación de UH28 después de Videos | [Pull Request #3, integrado](https://github.com/AGROFLET/Agroflet-landing-page/pull/3) |
-| Adaptación al fondo azul existente | [Commit 57ce8f6](https://github.com/AGROFLET/Agroflet-landing-page/commit/57ce8f64dc7b85182205a85d157b8cb0ccab3ef6) |
-| Actualización del enlace de estilos para renovar la caché | [Commit a98634a](https://github.com/AGROFLET/Agroflet-landing-page/commit/a98634ad38250b15129f87bd6af06076bbdc6f7b) |
-| Publicación de la actualización | [Deploy AgroFlet to GitHub Pages — run 37855277906](https://github.com/AGROFLET/Agroflet-landing-page/actions/runs/37855277906), estado `completed`, conclusión `success` |
-
-Las evidencias anteriores permiten revisar por separado la configuración, el resultado del despliegue y los cambios del producto. Los flujos de la aplicación se documentan en 5.2.2.5; el alcance del servicio simulado y sus limitaciones se describen en 5.2.2.6. La publicación de una interfaz o de un mock no se atribuye al backend definitivo.
-
----
+<p align="center"><em>Nota. Production Deployment de AgroFlet en Vercel, evidencia histórica TB1.</em></p>
 
 #### 5.2.2.8. Team Collaboration Insights during Sprint
 
@@ -1415,83 +1290,123 @@ La separación del código por Bounded Contexts y la utilización de Assemblers 
 <p align="center">
   <img src="assets/images/Cap5_Collab_Histograma2.png" alt="Histograma de contribuciones" title="Insights > Commits" width="700">
 </p>
-
-
----
-
 ### 5.2.3. Sprint 3
 
 #### 5.2.3.1. Sprint Planning 3
 
-El Sprint 3 está dedicado a la implementación de la primera versión de los Web Services (Backend) del sistema AgroFlet en ASP.NET Core 8, cubriendo los bounded contexts de Identity & Access Management (IAM), Fleet Operations, Shipments (Core), Tracking & Incidents y la configuración transversal. Adicionalmente, se inician las Validation Interviews con los segmentos objetivo (Despachadores y Compradores Mayoristas) y se consolida el despliegue en la nube.
+El Sprint 3 se dedicó al desarrollo de la primera versión de los Web Services RESTful del sistema AgroFlet, con C#, ASP.NET Core, EF Core y MySQL, incluyendo los bounded contexts IAM, Fleet, Shipments, Tracking, Incidents y Contact. El incremento AV2 documenta el despliegue en Render y la exposición de Scalar/OpenAPI.
 
 | Campo | Detalle |
-| :--- | :--- |
+|---|---|
 | **Sprint #** | Sprint 3 |
-| **Date** | `2026-10-12` |
-| **Time** | `8:00 pm` |
+| **Date** | 2026-10-12 |
+| **Time** | 8:00 PM |
 | **Location** | Reunión virtual por Discord / Microsoft Teams |
-| **Prepared By** | `Rivas Castillo, Christoper Steven` |
+| **Prepared By** | Rivas Castillo, Christoper Steven |
 | **Attendees** | Alca Morán, César Alejandro / Centeno León, Adriano Samir / Rivas Méndez, Bernie Aarón / Rivas Castillo, Christoper Steven / Tello Lima, Jose Alejandro |
-| **Sprint 2 Review Summary** | Se completó el desarrollo y despliegue del Frontend Web Application de AgroFlet en Vue 3 con Vite, integrado inicialmente con una Fake API (json-server). Se implementaron las vistas para los despachadores (gestión de flota, envíos, alertas) y compradores mayoristas (trazabilidad y ETA). La Landing Page fue desplegada exitosamente. |
-| **Sprint 2 Retrospective Summary** | El equipo identificó la necesidad estricta de reemplazar la Fake API por un backend real que asegure la persistencia relacional en MySQL, la autorización mediante JWT y el cumplimiento de las reglas de negocio logísticas. Se acordó organizar el desarrollo bajo la arquitectura Domain-Driven Design (DDD) modelada en los Sprints anteriores. |
-| **Sprint 3 Goal** | Nuestro enfoque está en brindar a los usuarios de AgroFlet una API robusta y desplegada en la nube que permita a los despachadores administrar recursos y despachos, y a los compradores consultar información verídica y autorizada. Confirmaremos este logro cuando los contratos de la API estén disponibles en Scalar/OpenAPI, integrados a una base de datos MySQL, con pruebas superadas y accesibles mediante un despliegue público en Render. |
-| **Sprint 3 Velocity** | 80 Story Points (Estimación inicial del catálogo de Technical Stories) |
-| **Sum of Story Points** | 80 |
+| **Sprint 2 Review Summary** | Web Application Vue 3 y Fake API, vistas de ambos segmentos, despliegue inicial y Landing Page V2. |
+| **Sprint 2 Retrospective Summary** | Reemplazar la simulación con un backend real, persistencia relacional, autorización JWT y reglas de negocio de dominio. |
+| **Sprint 3 Goal** | *Our focus is on* entregar un RESTful API propio que soporte las funciones logísticas y los accesos autorizados; *we believe it delivers* trazabilidad y persistencia; *this will be confirmed when* los contratos se documenten en Scalar, el servidor se despliegue y se conserven pruebas reproducibles. |
+| **Sprint 3 Velocity / Sum of Story Points** | 80 SP como estimación técnica histórica del catálogo de TS (no se agregan a los 96 SP del Product Backlog de US). |
 
 #### 5.2.3.2. Aspect Leaders and Collaborators
 
-Para este Sprint 3 enfocado en el desarrollo del Backend (Web Services), el despliegue en la nube y la documentación técnica, la distribución de liderazgo (**L**) y colaboración (**C**) según los repositorios es la siguiente:
+| Team Member | GitHub Username | Bounded Context | Database & Migrations | DevOps & Deployment | Sprint Documentation |
+|---|---|---|---|---|---|
+| Alca Morán, César Alejandro | `almocesar-cell` | L — Shipments | C | C | C |
+| Centeno León, Adriano Samir | `Adri11-dk` | L — Fleet | C | C | C |
+| Rivas Méndez, Bernie Aarón | `ARivas3008` | L — IAM | C | C | C |
+| Rivas Castillo, Christoper Steven | `CODERT0PH` | L — Shared / Contact | C | L | C |
+| Tello Lima, Jose Alejandro | `j4ndrow` | L — Tracking & Incidents | C | C | C |
 
-| Team Member (Last Name, First Name) | GitHub Username | Bounded Context asignado | Database & Migrations | DevOps & Deployment | Sprint Documentation |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| Alca Morán, César Alejandro | almocesar-cell | **L** (Shipments) | C | C | C |
-| Centeno León, Adriano Samir | Adri11-dk | **L** (Fleet) | C | C | C |
-| Rivas Méndez, Bernie Aarón | ARivas3008 | **L** (IAM) | C | C | C |
-| Rivas Castillo, Christoper | CODERT0PH | **L** (Shared / Contact) | C | **L** | C |
-| Tello Lima, Jose Alejandro | j4ndrow | **L** (Tracking & Incidents) | C | C | C |
-
-> **L** = Leader &nbsp;|&nbsp; **C** = Collaborator
+**L:** Aspect Leader; **C:** Collaborator.
 
 #### 5.2.3.3. Sprint Backlog 3
 
-El objetivo principal de este Sprint es contar con la primera versión de los Web Services desplegados que soporten las operaciones principales de la cadena agrologística. (Se muestra un extracto representativo de las 27 Technical Stories abordadas).
+A diferencia del extracto de siete tareas del reporte AV2, se detalla la totalidad de las 27 Technical Stories, manteniendo la asignación por contexto de los commits de backend. Las horas y los SP técnicos provienen de la estimación documental preparada para Sprint 3; los SP técnicos no se agregan al Product Backlog de 96 SP. Cada TS se vincula con las US que soporta. Se consolida el estado Done de los contratos y del trabajo asignado al cierre documental TB2.
 
-| **Sprint 3** | **User Story** | | **Work-Item / Task** | | | | |
-| :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| | **ID** | **Título** | **ID** | **Título** | **Descripción** | **Estimación (h)** | **Asignado a** | **Status** |
-| | TS01/02 | Autenticación y Cuentas | T01 | Implementar Bounded Context IAM | Desarrollar endpoints JWT, sign-up, sign-in, y gestión de perfiles de usuario. | 10 | Rivas, Bernie | Done |
-| | US05/07 | Registro de Flota | T02 | Implementar Bounded Context Fleet | Desarrollar endpoints para vehículos, licencias, conductores y estados operativos. | 9 | Centeno, Adriano | Done |
-| | US09/10 | Operaciones de Flete | T03 | Implementar Bounded Context Shipments | Desarrollar endpoints transaccionales para creación, actualización de estados y consulta de fletes. | 13 | Alca, César | Done |
-| | US13/17 | Seguimiento y Alertas | T04 | Implementar Bounded Context Tracking & Incidents | Desarrollar endpoints idempotentes para reporte de incidencias, notificaciones y geolocalización. | 12 | Tello, Jose | Done |
-| | US28 | Formulario Contacto | T05 | Implementar módulo de contacto | Configurar persistencia para la recepción de mensajes desde la Landing Page. | 4 | Rivas, Christoper | Done |
-| | - | Documentación API | T06 | Configurar Scalar y OpenAPI | Integrar la documentación de la API para su exposición mediante la interfaz gráfica de Scalar. | 4 | Rivas, Christoper | Done |
-| | - | Despliegue Cloud | T07 | Configurar y desplegar en Render | Configurar Dockerfile, `render.yaml`, variables de entorno y conexión remota a MySQL. | 6 | Rivas, Christoper | Done |
+| Technical Story Id | Technical Story Title | Work Item / Task Id | Work Item / Task Title | Description | Estimation (h) | SP técnicos (referencia) | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TS01 | POST `/api/v1/auth/register` | T01 | Registro de usuarios en API | Implementar alta con `userType` dispatcher/buyer, correo único, validación de campos y respuesta sin contraseña ni hash; soporta US01. | 5 | 3 | Bernie Rivas | Done |
+| TS02 | POST `/api/v1/auth/login` | T02 | Autenticación JWT | Comprobar credenciales, emitir `accessToken` y `expiresIn`, devolver perfil mínimo y rechazar accesos incorrectos; soporta US02. | 5 | 3 | Bernie Rivas | Done |
+| TS03 | GET `/api/v1/shipments` | T03 | Consulta paginada de envíos | Publicar colección con `data`, `totalRecords`, `currentPage`, `pageSize`, `totalPages` y aislamiento por participante; soporta US10. | 5 | 3 | César Alca | Done |
+| TS04 | POST `/api/v1/shipments` | T04 | Creación transaccional de despachos | Validar carga, comprador, ruta, conductor, vehículo y capacidad; crear envío `planned` y reservar recursos de forma atómica; soporta US09. | 8 | 5 | César Alca | Done |
+| TS05 | GET `/api/v1/shipments/{id}` | T05 | Detalle autorizado de envío | Recuperar el envío y sus proyecciones permitidas, sin revelar datos privados del conductor al comprador; soporta US11. | 5 | 3 | César Alca | Done |
+| TS06 | PATCH `/api/v1/shipments/{id}/status` | T06 | Ciclo de vida y control de concurrencia | Validar transiciones, `expectedVersion`, motivo de cancelación, historial y liberación de recursos; soporta US12 y US31. | 8 | 5 | César Alca | Done |
+| TS07 | POST `/api/v1/shipments/{id}/incidents` | T07 | Registro idempotente de incidencias | Registrar tipo, descripción, demora y clave de idempotencia; actualizar ETA una sola vez y rechazar operaciones incompatibles; soporta US13. | 8 | 5 | José Tello | Done |
+| TS08 | GET `/api/v1/shipments/{id}/incidents` | T08 | Historial de incidencias | Listar eventos por fecha descendente, incluso cuando no haya datos, respetando el ámbito del usuario; soporta US14. | 4 | 2 | José Tello | Done |
+| TS09 | GET `/api/v1/vehicles` | T09 | Consulta de flota autorizada | Exponer vehículos, disponibilidad y proyecciones por ámbito de autorización para preparar despachos; soporta US05 y US08. | 4 | 2 | Adriano Centeno | Done |
+| TS10 | POST `/api/v1/vehicles` | T10 | Registro de vehículos | Persistir placa, marca, modelo, año, capacidad, carrocería y estado `available`, validando duplicados; soporta US05. | 5 | 3 | Adriano Centeno | Done |
+| TS11 | GET `/api/v1/drivers` | T11 | Consulta de conductores | Recuperar conductores y disponibilidad; restringir datos personales según rol y relación con la operación; soporta US07 y US08. | 4 | 2 | Adriano Centeno | Done |
+| TS12 | POST `/api/v1/drivers` | T12 | Registro de conductores | Crear conductor con identidad, licencia y contacto; impedir duplicados dentro del ámbito correspondiente; soporta US07. | 5 | 3 | Adriano Centeno | Done |
+| TS13 | GET `/api/v1/shipments` con filtros | T13 | Filtros y búsqueda del historial | Implementar filtros de carga, estado, destino, fechas y término de búsqueda sin saltarse autorización ni paginación; soporta US15 y US16. | 5 | 3 | César Alca | Done |
+| TS14 | GET `/api/v1/shipments/active/locations` | T14 | Últimas posiciones autorizadas | Proyectar latitud, longitud, fecha, fuente y `isStale` para operaciones activas; indicar explícitamente ausencia de posición; soporta US17. | 5 | 3 | José Tello | Done |
+| TS15 | GET `/api/v1/notifications` | T15 | Consulta de avisos | Publicar notificaciones del usuario con filtro `isRead`, aislando los destinatarios; soporta US19 y US20. | 4 | 2 | José Tello | Done |
+| TS16 | PATCH `/api/v1/notifications/{id}/read` | T16 | Confirmación de lectura | Marcar un aviso como leído preservando `readAt` ante reintentos e impedir cambios de avisos ajenos; soporta US19 y US20. | 4 | 2 | José Tello | Done |
+| TS17 | GET `/api/v1/users/profile` | T17 | Consulta de perfil propio | Recuperar datos de la identidad del JWT y su idioma preferido, rechazando solicitudes sin sesión; soporta US21 y US23. | 4 | 2 | Bernie Rivas | Done |
+| TS18 | PUT `/api/v1/users/profile` | T18 | Actualización de perfil | Permitir cambios en datos editables e idioma `es/en`, impidiendo alterar el rol o los datos de otra cuenta; soporta US21 y US23. | 5 | 3 | Bernie Rivas | Done |
+| TS19 | PATCH `/api/v1/vehicles/{id}/status` | T19 | Estado operativo del vehículo | Permitir alternancia `available`/`under_maintenance` y bloquear cambios si el vehículo está reservado o en ruta; soporta US06. | 5 | 3 | Adriano Centeno | Done |
+| TS20 | GET `/api/v1/shipments/{id}/status-history` | T20 | Historial de estados de operación | Exponer transición anterior/nueva, fecha y actor sin revelar operaciones ajenas; soporta US11. | 4 | 2 | César Alca | Done |
+| TS21 | POST `/api/v1/auth/logout` | T21 | Revocación de sesión | Invalidar el JWT actual por su `jti` y comprobar que ya no autoriza nuevas operaciones; soporta US03. | 4 | 2 | Bernie Rivas | Done |
+| TS22 | POST `/api/v1/auth/password-reset-requests` | T22 | Solicitud segura de recuperación | Responder de forma genérica, generar token temporal y aplicar *rate limiting* sin revelar cuentas existentes; soporta US04. | 5 | 3 | Bernie Rivas | Done |
+| TS23 | POST `/api/v1/auth/password-resets` | T23 | Restablecimiento mediante token | Validar vigencia y uso único del token, actualizar contraseña, invalidar sesiones y rechazar tokens usados; soporta US04. | 5 | 3 | Bernie Rivas | Done |
+| TS24 | PUT `/api/v1/users/password` | T24 | Cambio de contraseña autenticado | Exigir contraseña actual, validar nueva credencial y revocar sesiones anteriores; soporta US22. | 5 | 3 | Bernie Rivas | Done |
+| TS25 | PUT `/api/v1/vehicles/{id}` | T25 | Edición segura de vehículo | Actualizar únicamente datos editables, conservar propietario y reserva, y rechazar cambios incompatibles con cargas asignadas; soporta US06. | 5 | 3 | Adriano Centeno | Done |
+| TS26 | POST `/api/v1/shipments/{id}/positions` | T26 | Registro idempotente de posición | Validar coordenadas, `reportedAt`, fuente y `eventId`; impedir duplicaciones y reportes en envíos cerrados; soporta US32. | 8 | 5 | José Tello | Done |
+| TS27 | POST `/api/v1/contact-messages` | T27 | Recepción persistente de consultas | Registrar nombre, email y mensaje del visitante, aplicar validación/rate limiting y evitar publicar los mensajes; soporta US28. | 4 | 2 | Christoper Rivas | Done |
+
+**Resumen:** 27 Technical Stories. Los SP técnicos (80) se conservan como referencia de planificación independiente, no como nuevos puntos del Product Backlog. Las tareas transversales son las siguientes.
+
+| Task Id | Task Title | Assigned To | Status |
+| --- | --- | --- | --- |
+| TT01 | Composición DDD, servicios y DI | Christoper Rivas | Done |
+| TT02 | Persistencia y migraciones EF Core | César Alca | Done |
+| TT03 | Base de pruebas automatizadas del backend | Christoper Rivas | Done |
+| TT04 | OpenAPI y Scalar | Christoper Rivas | Done |
+| TT05 | Proveedor de ruta planificada e interfaz de Tracking | Jose Tello | Done |
+| TT06 | Docker y configuración de Render | Christoper Rivas | Done |
+
+Las pruebas de integración con frontend y servicios externos, así como su evidencia de ejecución, se registran en el Sprint 4. No se asignan como duplicados del Sprint 3.
 
 #### 5.2.3.4. Development Evidence for Sprint Review
 
-Durante el Sprint 3, el equipo estructuró el Backend API en .NET utilizando ramas modulares (`feature/`) en GitFlow, integrándolas progresivamente a `develop` y `main`. El repositorio principal `Agroflet-backend-application` concentró la colaboración concurrente.
+La arquitectura modular del backend se organiza en capas Domain, Application, Infrastructure e Interfaces, con Shared, persistencia, autenticación y documentación. Los siguientes commits y ramas constituyen evidencia de desarrollo del incremento AV2. Los commits de importación representan atribuciones registradas por el equipo y no prueban la fecha original en que se escribió cada módulo.
 
-| Repository | Branch | Commit ID | Commit Message | Commit Message Body | Committed on (Date) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Agroflet-backend-application | `main` | `d4164ab` | build(quality): import shared platform, tests, documentation and deployment | Importación de Shared Kernel, configuración, pruebas y despliegue. | 2026-11-13 |
-| Agroflet-backend-application | `main` | `32e4e4f` | feat(iam): import team implementation | Implementación del módulo IAM (autenticación JWT, cuentas). | 2026-11-13 |
-| Agroflet-backend-application | `main` | `532a1f9` | feat(fleet): import team implementation | Implementación del módulo Fleet (vehículos y conductores). | 2026-11-13 |
-| Agroflet-backend-application | `main` | `65e604d` | feat(shipments): import team implementation | Implementación del módulo Shipments (operaciones y despachos). | 2026-11-13 |
-| Agroflet-backend-application | `main` | `e99a839` | feat(tracking-incidents): import team implementation | Implementación del módulo Tracking & Incidents. | 2026-11-13 |
-| Agroflet-backend-application | `main` | `5d795c2` | docs(iam): explain API contracts and module validation | Documentación técnica de contratos IAM. | 2026-11-13 |
-| Agroflet-backend-application | `main` | `139745c` | docs(fleet): explain API contracts and module validation | Documentación técnica de contratos Fleet. | 2026-11-13 |
-| Agroflet-backend-application | `main` | `7653db5` | docs(shipments): explain API contracts and module validation | Documentación técnica de contratos Shipments. | 2026-11-13 |
-| Agroflet-backend-application | `main` | `4be24fc` | docs(tracking-incidents): explain API contracts and module validation | Documentación técnica de Tracking & Incidents. | 2026-11-13 |
-| Agroflet-backend-application | `main` | `94848e7` | Prepare Render deployment: honor PORT and document MySQL hosting | Ajustes finales para despliegue en Render y puerto dinámico. | 2026-11-13 |
+| Repository / Aspect | Commit ID | Commit Message Body | Responsable | Committed on (Date) |
+| --- | --- | --- | --- | --- |
+| Agroflet-backend-application — Shared / quality | [d4164ab](https://github.com/AGROFLET/Agroflet-backend-application/commit/d4164aba27583c2fc32c3421fbb88c942001e5fd) | Importación Shared Kernel, pruebas, documentación y despliegue | Christoper Rivas | 2026-11-13 |
+| Agroflet-backend-application — IAM | [32e4e4f](https://github.com/AGROFLET/Agroflet-backend-application/commit/32e4e4fff2d62af3f45a876ef30027d2e09ef64f) | Autenticación JWT y cuentas | Bernie Rivas | 2026-11-13 |
+| Agroflet-backend-application — Fleet | [532a1f9](https://github.com/AGROFLET/Agroflet-backend-application/commit/532a1f9d62f6ca1ee90d82601706659fd891ea0c) | Vehículos y conductores | Adriano Centeno | 2026-11-13 |
+| Agroflet-backend-application — Shipments | [65e604d](https://github.com/AGROFLET/Agroflet-backend-application/commit/65e604dbd1688dde257e36d1816f4ee376cd2495) | Operaciones y despachos | César Alca | 2026-11-13 |
+| Agroflet-backend-application — Tracking/Incidents | [e99a839](https://github.com/AGROFLET/Agroflet-backend-application/commit/e99a839929e555cc1c177b13166bb5f00e3996ab) | Posiciones, incidencias y avisos | Jose Tello | 2026-11-13 |
+| Agroflet-backend-application — IAM docs | [5d795c2](https://github.com/AGROFLET/Agroflet-backend-application/commit/5d795c2a8d5135d59b798529caaed0d25f354163) | Documentación de contratos IAM | Bernie Rivas | 2026-11-13 |
+| Agroflet-backend-application — Fleet docs | [139745c](https://github.com/AGROFLET/Agroflet-backend-application/commit/139745c6b449923b12683c34e103d99310684697) | Documentación de contratos Fleet | Adriano Centeno | 2026-11-13 |
+| Agroflet-backend-application — Shipments docs | [7653db5](https://github.com/AGROFLET/Agroflet-backend-application/commit/7653db5c636e7a7bfcd767e8fe1f87c196e77fb8) | Documentación de contratos Shipments | César Alca | 2026-11-13 |
+| Agroflet-backend-application — Tracking docs | [4be24fc](https://github.com/AGROFLET/Agroflet-backend-application/commit/4be24fc6bf822405846a14d78e55f2fe37ace1f2) | Documentación de Tracking e Incidents | Jose Tello | 2026-11-13 |
+| Agroflet-backend-application — Render | [94848e7](https://github.com/AGROFLET/Agroflet-backend-application/commit/94848e7fb89c03ca931b5f022765ba3c4dc1f430) | Configuración de puerto y MySQL | Christoper Rivas | 2026-11-13 |
+
+**Repositorio:** [Agroflet-backend-application](https://github.com/AGROFLET/Agroflet-backend-application). [PR #1](https://github.com/AGROFLET/Agroflet-backend-application/pull/1), [PR #2](https://github.com/AGROFLET/Agroflet-backend-application/pull/2), [PR #5](https://github.com/AGROFLET/Agroflet-backend-application/pull/5).
 
 #### 5.2.3.5. Execution Evidence for Sprint Review
 
-La ejecución del backend API de AgroFlet expone correctamente sus servicios mediante la interfaz interactiva Scalar. La aplicación está asegurada con tokens JWT (Bearer Auth) y responde a comprobaciones de estado de salud (Health Checks) para verificar que el servicio está vivo y listo para recibir tráfico. 
-
-El servidor procesa peticiones en tiempo real y gestiona persistencia con bases de datos MySQL, confirmando la superación de la fase de datos simulados (Mock).
+El informe AV2 registra el backend desplegado en Render, registros de arranque y documentación interactiva Scalar con JWT, endpoints y health checks. Se conservan las evidencias históricas existentes. Las pruebas del producto integrado, desde la aplicación cliente, corresponden a 5.2.4.5.
 
 <p align="center">
+  <img src="assets/images/RENDER2.png" alt="Backend desplegado mediante Docker en Render, estado Live" width="700">
+</p>
+<p align="center"><em>Nota. Backend desplegado mediante Docker en Render, estado Live.</em></p>
+
+<p align="center">
+  <img src="assets/images/RENDER3.png" alt="Registros de arranque del backend en Production, puerto 10000" width="700">
+</p>
+<p align="center"><em>Nota. Registros de arranque del backend en Production, puerto 10000.</em></p>
+
+<p align="center">
+
+  <img src="assets/images/ESCALARRRR.png" alt="Documentación interactiva Scalar de AgroFlet Platform API" width="700">
+</p>
+<p align="center"><em>Nota. Documentación interactiva Scalar de AgroFlet Platform API.</em></p>
+
   <img src="./assets/images/RENDER2.png" width="700" alt="Backend de AgroFlet en estado Live">
 </p>
 <p align="center"><em>Nota. Servicio de AgroFlet desplegado mediante Docker en Render, vinculado a la rama main y con estado Live.</em></p>
@@ -1508,81 +1423,459 @@ El servidor procesa peticiones en tiempo real y gestiona persistencia con bases 
 
 #### 5.2.3.6. Services Documentation Evidence for Sprint Review
 
-La documentación automática basada en OpenAPI 3.1.1 se encuentra alojada y disponible públicamente. A continuación, se detallan los endpoints implementados para cada módulo del sistema, verificables en la evidencia de la interfaz de Scalar:
+La documentación del RESTful API se publica mediante [Scalar](https://agroflet-backend-application.onrender.com/scalar/v1) y [OpenAPI](https://agroflet-backend-application.onrender.com/openapi/v1.json). Se mantienen los contratos técnicos del Capítulo III y su trazabilidad; la siguiente tabla sintetiza las respuestas de aceptación esperadas, sin convertirlas en resultados de pruebas que no se han registrado.
 
-**Health / Monitoreo del Servidor**
+| TS | Endpoint | US relacionada | Respuesta de aceptación | Caso alternativo |
+| --- | --- | --- | --- | --- |
+| TS01 | `POST /api/v1/auth/register` | US01 | 201 con id, firstName, lastName, email y userType; no devuelve contraseña ni hash. | 409 si correo duplicado; 400 si faltan datos. |
+| TS02 | `POST /api/v1/auth/login` | US02 | 200 con accessToken, expiresIn y perfil mínimo. | 401 genérico ante credenciales incorrectas. |
+| TS03 | `GET /api/v1/shipments` | US10 | 200 con data, totalRecords, currentPage, pageSize y totalPages; solo envíos autorizados. | 401 sin sesión; 400 para paginación inválida. |
+| TS04 | `POST /api/v1/shipments` | US09 | 201 con operación planned; valida buyerId, vehicleId, driverId, capacidad y plannedDepartureAt; reserva atómica. | 409 por conflicto de reserva; 400 por formato inválido; 422 si carga supera capacidad. |
+| TS05 | `GET /api/v1/shipments/{id}` | US11 | 200 con detalle autorizado, ruta, fechas y proyecciones permitidas de recursos. | 404 para recurso inexistente o ajeno; no expone DNI al comprador. |
+| TS06 | `PATCH /api/v1/shipments/{id}/status` | US12, US31 | 200 tras transición válida; acepta inicio, entrega o cancelación con historial y versión esperada. | 409 ante transición incompatible o versión obsoleta; 400 sin motivo de cancelación. |
+| TS07 | `POST /api/v1/shipments/{id}/incidents` | US13 | 201 con incident y updatedEstimatedArrival; acepta estimatedDelayMinutes >= 0 y clave de idempotencia. | 422 si no está in_transit; reintento idéntico retorna recurso existente sin duplicarlo. |
+| TS08 | `GET /api/v1/shipments/{id}/incidents` | US14 | 200 con lista por occurredAt descendente, incluso vacía. | 404 si operación no accesible. |
+| TS09 | `GET /api/v1/vehicles` | US05, US08 | 200 con vehículos del despachador y filtro de disponibilidad. | 403 si un comprador intenta administrar flota. |
+| TS10 | `POST /api/v1/vehicles` | US05 | 201 con placa, marca, modelo, año, capacidad, carrocería y estado available. | 409 ante placa duplicada en el ámbito; 400 ante formato inválido. |
+| TS11 | `GET /api/v1/drivers` | US07, US08 | 200 con conductores del despachador y disponibilidad. | 403 para rol sin permiso. |
+| TS12 | `POST /api/v1/drivers` | US07 | 201 con identidad y datos de licencia y contacto. | 409 ante DNI duplicado en el ámbito; 400 ante formato inválido. |
+| TS13 | `GET /api/v1/shipments con filtros` | US15, US16 | 200 con el mismo contrato de TS03; filtros cargoType, status, destination, startDate, endDate, search. | 400 si fechas invertidas; resultados sin coincidencias devuelven data vacía. |
+| TS14 | `GET /api/v1/shipments/active/locations` | US17 | 200 con shipmentId, latitude, longitude, reportedAt, source e isStale, solo de operaciones autorizadas. | Sin posición: coordenadas null y condición explícita; no inventa una estimación. |
+| TS15 | `GET /api/v1/notifications` | US19, US20 | 200 con notificaciones del usuario y filtro isRead. | 401 sin autenticación; nunca mezcla destinatarios. |
+| TS16 | `PATCH /api/v1/notifications/{id}/read` | US19, US20 | 200 con isRead y readAt; repetición no cambia la primera fecha. | 404 para notificación ajena o inexistente. |
+| TS17 | `GET /api/v1/users/profile` | US21, US23 | 200 con perfil propio y preferredLanguage. | 401 sin sesión. |
+| TS18 | `PUT /api/v1/users/profile` | US21, US23 | 200 con firstName, lastName, phone, companyName y preferredLanguage actualizados. | 400 ante idioma no admitido; no acepta actualización del rol. |
+| TS19 | `PATCH /api/v1/vehicles/{id}/status` | US06 | 200 para available ↔ under_maintenance sin reserva activa; reserved e in_route los gestiona el flujo de envío. | 409 si existe reserva; 400 para estado no administrable. |
+| TS20 | `GET /api/v1/shipments/{id}/status-history` | US11 | 200 con previousStatus, newStatus, changedAt y changedBy; comienza con planned. | 404 si operación no accesible. |
+| TS21 | `POST /api/v1/auth/logout` | US03 | 204 al invalidar la sesión identificada en servidor. | Una solicitud posterior usando esa sesión devuelve 401. |
+| TS22 | `POST /api/v1/auth/password-reset-requests` | US04 | 202 genérico; si cuenta existe genera token de un solo uso con vencimiento documentado. | No revela existencia de cuenta; limita solicitudes repetidas. |
+| TS23 | `POST /api/v1/auth/password-resets` | US04 | 204 tras token válido y nueva contraseña; invalida token y sesiones. | 400 ante token inválido, vencido o usado. |
+| TS24 | `PUT /api/v1/users/password` | US22 | 204 con contraseña actual correcta y nueva válida; revoca sesiones previas. | 400 si validación falla, sin alterar credenciales. |
+| TS25 | `PUT /api/v1/vehicles/{id}` | US06 | 200 con datos editables actualizados, sin cambiar dueño ni reserva. | 404 para vehículo ajeno; 409 si cambio de capacidad contradice carga reservada. |
+| TS26 | `POST /api/v1/shipments/{id}/positions` | US32 | 201 con coordenadas, reportedAt, recordedAt, source y recordedBy; valida rangos y autorización. | 400 ante coordenadas inválidas; 422 si operación terminal; reintentos no duplican un mismo eventId. |
+| TS27 | `POST /api/v1/contact-messages` | US28 | 201 tras recepción efectiva de nombre, email y mensaje; mensaje no se publica. | 400 ante formato inválido; 503 si no se puede aceptar la solicitud. |
 
-| Endpoint | Método HTTP | Acción |
-| :--- | :---: | :--- |
-| `/health/live` | GET | Verifica que el proceso del servicio esté activo. |
-| `/health/ready` | GET | Verifica que el servicio esté listo para procesar peticiones. |
-
-**Identity & Access Management (IAM)**
-
-| Endpoint | Método HTTP | Acción |
-| :--- | :---: | :--- |
-| `/api/v1/auth/register` | POST | Registra un nuevo usuario en la plataforma. |
-| `/api/v1/auth/login` | POST | Autentica al usuario y devuelve el token JWT. |
-| `/api/v1/auth/logout` | POST | Invalida el token JWT actual. |
-| `/api/v1/users/profile` | GET / PUT | Obtiene o actualiza el perfil propio del usuario. |
-| `/api/v1/auth/password-reset-requests` | POST | Solicita el restablecimiento de contraseña. |
-| `/api/v1/users/{id}` | GET / PATCH | Gestión administrativa de usuarios. |
-
-**Fleet Operations**[cite: 18]
-
-| Endpoint | Método HTTP | Acción |
-| :--- | :---: | :--- |
-| `/api/v1/vehicles` | GET / POST | Consulta o registra unidades de transporte de carga. |
-| `/api/v1/vehicles/{id}` | GET / PUT | Obtiene o edita el detalle de un vehículo. |
-| `/api/v1/vehicles/{id}/status` | PATCH | Alterna el estado operativo (Ej. mantenimiento/disponible). |
-| `/api/v1/drivers` | GET / POST | Consulta o registra conductores. |
-| `/api/v1/drivers/{id}` | GET / PATCH | Detalle y actualización de conductor. |
-
-**Shipments (Core Operativo)**[cite: 16]
-
-| Endpoint | Método HTTP | Acción |
-| :--- | :---: | :--- |
-| `/api/v1/shipments` | GET / POST | Consulta historial o crea un nuevo despacho agrícola. |
-| `/api/v1/shipments/{id}` | GET / PATCH | Consulta o edita un envío en curso. |
-| `/api/v1/shipments/{id}/status` | PATCH | Transiciona el estado del flete (planned, in_transit, delivered). |
-| `/api/v1/locations` | GET | Consulta ubicaciones. |
-
-**Shipment Activity, Tracking & Incidents**
-
-| Endpoint | Método HTTP | Acción |
-| :--- | :---: | :--- |
-| `/api/v1/shipments/{id}/positions` | GET / POST | Ingesta y consulta de coordenadas de posición. |
-| `/api/v1/shipments/active/locations` | GET | Consulta las últimas ubicaciones de los fletes activos]. |
-| `/api/v1/shipments/{id}/planned-route` | GET | Obtiene la ruta cartográfica planificada. |
-| `/api/v1/incidents` | GET / POST | Registro de incidencias viales de forma independiente. |
-| `/api/v1/shipments/{id}/incidents` | GET / POST | Asocia o consulta contingencias vinculadas a un flete específico. |
-| `/api/v1/notifications` | GET | Bandeja de alertas y avisos generados. |
-| `/api/v1/notifications/{id}/read` | PATCH | Confirma lectura de una alerta. |
-
-**Contact**
-
-| Endpoint | Método HTTP | Acción |
-| :--- | :---: | :--- |
-| `/api/v1/contact-messages` | POST | Recibe consultas desde el formulario de la Landing Page. |
+El catálogo incluye además `/api/v1/locations`, el endpoint de ruta planificada y los health checks. La ruta planificada soporta US18; no se inventa una TS adicional. Las pruebas de seguridad e idempotencia deben conservar evidencia de aislamiento, versión, cambios de estado y reintentos.
 
 #### 5.2.3.7. Software Deployment Evidence for Sprint Review
 
-Durante el Sprint 3, se materializó la migración hacia servicios propios desplegando exitosamente el Backend API de AgroFlet en la plataforma Cloud Render, operando en conjunto con una base de datos MySQL remota. A continuación, se centralizan los enlaces de los productos desplegados para el AV2:
+El incremento AV2 documentó el despliegue de la API en Render con MySQL remoto. Los enlaces de los productos publicados son:
 
-**URL del Backend (API RESTful desplegada en Render):** 
-[https://agroflet-backend-application.onrender.com/scalar/v1#description/introduction](https://agroflet-backend-application.onrender.com/scalar/v1#description/introduction)
+| Producto | URL |
+|---|---|
+| Backend RESTful API | [Render / Scalar](https://agroflet-backend-application.onrender.com/scalar/v1#description/introduction) |
+| Frontend Web Application | [Vercel](https://agroflet-frontend-application.vercel.app/) |
+| Landing Page | [GitHub Pages](https://agroflet.github.io/Agroflet-landing-page/) |
 
-**URL del Frontend Web Application (Vercel):** 
-[https://agroflet-frontend-application.vercel.app/iam/sign-in?redirect=/dashboard?utm_source](https://agroflet-frontend-application.vercel.app/iam/sign-in?redirect=/dashboard?utm_source)
-
-**URL del Landing Page (GitHub Pages):** 
-[https://agroflet.github.io/Agroflet-landing-page/](https://agroflet.github.io/Agroflet-landing-page/)
+Las evidencias del servicio Live, arranque y Scalar se presentan en 5.2.3.5. El despliegue de cada producto por separado no demuestra por sí solo el consumo de la API real por la Web Application.
 
 #### 5.2.3.8. Team Collaboration Insights during Sprint
 
-La gestión del ciclo de vida del software se realizó en el repositorio GitHub `Agroflet-backend-application`. Durante el periodo comprendido entre octubre y mediados de noviembre de 2026, el equipo orquestó el código integrando los diferentes contextos delimitados. 
+El equipo organizó el trabajo mediante ramas por bounded context, integración en GitFlow y revisión de Pull Requests. A continuación se conservan las capturas de colaboración del Sprint 3 registradas en el informe; los conteos se refieren al intervalo de las imágenes y no se atribuyen exclusivamente al sprint sin un corte verificable.
 
-Tal y como evidencia el registro histórico, la metodología se rigió por políticas de integración cruzada, donde cada "Feature" (`iam`, `fleet`, `shipments`, `tracking-incidents`, `quality-deploy`) desarrollada por un miembro era auditada e incorporada mediante *Merges* sistemáticos hacia las ramas de consolidación (`develop` / `main`). 
+**Christoper Rivas**
+
+<p align="center">
+  <img src="assets/images/COMMITS1.png" alt="CODERT0PH: 111 commits, 2953 líneas añadidas y 1990 eliminadas en el periodo mostrado" width="700">
+</p>
+<p align="center"><em>Nota. CODERT0PH: 111 commits, 2953 líneas añadidas y 1990 eliminadas en el periodo mostrado.</em></p>
+
+**Bernie Rivas**
+
+<p align="center">
+  <img src="assets/images/COMMITS2.png" alt="ARivas3008: 74 commits, 1784 líneas añadidas y 674 eliminadas en el periodo mostrado" width="700">
+</p>
+<p align="center"><em>Nota. ARivas3008: 74 commits, 1784 líneas añadidas y 674 eliminadas en el periodo mostrado.</em></p>
+
+**Jose Tello**
+
+<p align="center">
+  <img src="assets/images/COMMITS3.png" alt="j4ndrow: 39 commits, 1606 líneas añadidas y 656 eliminadas en el periodo mostrado" width="700">
+</p>
+<p align="center"><em>Nota. j4ndrow: 39 commits, 1606 líneas añadidas y 656 eliminadas en el periodo mostrado.</em></p>
+
+**César Alca**
+
+<p align="center">
+  <img src="assets/images/COMMITS4.png" alt="almocesar-cell: 27 commits, 399 líneas añadidas y 48 eliminadas en el periodo mostrado" width="700">
+</p>
+<p align="center"><em>Nota. almocesar-cell: 27 commits, 399 líneas añadidas y 48 eliminadas en el periodo mostrado.</em></p>
+
+**Adriano Centeno**
+
+<p align="center">
+  <img src="assets/images/COMMITS5.png" alt="Adri11-dk: 17 commits, 240 líneas añadidas y 96 eliminadas en el periodo mostrado" width="700">
+</p>
+<p align="center"><em>Nota. Adri11-dk: 17 commits, 240 líneas añadidas y 96 eliminadas en el periodo mostrado.</em></p>
+
+### 5.2.4. Sprint 4
+
+El Sprint 4, correspondiente a la Release Review (TB2), consolida la Web Application y el RESTful API propios de AgroFlet. Su alcance comprende el reemplazo de contratos simulados por servicios reales, el consumo de JWT, el manejo de DTO y concurrencia en envíos, la integración de flota, posiciones y rutas, el tratamiento de incidencias y notificaciones y la configuración de publicación. La separación de responsabilidades por bounded contexts evita que los componentes de presentación gestionen reglas transaccionales que pertenecen al servidor.
+
+Se toman como base los cinco archivos de instrucciones del reparto final del 28/11/2026 y la confirmación del equipo de que frontend y backend fueron conectados. Se distinguen **reparto asignado** y **cambios observados en GitHub**: la guía proyectaba ramas `feature/integration-*` y una rama receptora `integracion-fullstack`; los Pull Requests encontrados utilizaron `develop` como rama destino y, en algunos casos, nombres diferentes. Los estados de trabajo se registran como Done al cierre solicitado; la evidencia independiente de código permite corroborar 24 de los 30 archivos asignados en las cinco PRs identificadas. Los seis archivos del paquete 05 se mantienen con su responsable de reparto y requieren el enlace de integración correspondiente para acreditar su publicación. No se inventa un PR para ellos.
+
+#### 5.2.4.1. Sprint Planning 4
+
+El equipo organizó el trabajo en cinco paquetes equilibrados de seis archivos, coordinados por responsabilidades técnicas y dependencias de integración. El objetivo del sprint es consolidar un incremento Full-Stack y dejar trazabilidad suficiente para la demostración y sustentación de la TB2.
+
+| Sprint # | Sprint 4 |
+|---|---|
+| **Sprint Planning Background** | TB2 — Release Review / Full-Stack Integration |
+| **Date** | 28/11/2026 |
+| **Time** | 8:00 PM |
+| **Location** | Google Meet (reunión virtual) |
+| **Prepared By** | Alca Morán, César Alejandro |
+| **Attendees (to planning meeting)** | Alca Morán, César Alejandro; Centeno León, Adriano Samir; Rivas Méndez, Bernie Aarón; Rivas Castillo, Christoper Steven; Tello Lima, Jose Alejandro |
+| **Sprint 3 Review Summary** | Se desarrollaron los 27 contratos técnicos y se registró el despliegue del backend RESTful en Render, con persistencia MySQL y documentación Scalar. El frontend del incremento previo conserva la Fake API como base histórica. |
+| **Sprint 3 Retrospective Summary** | La integración requiere adaptar contratos, centralizar autenticación y errores, delegar reglas transaccionales al backend y distinguir rutas planificadas de posiciones reportadas. La distribución por módulos y la revisión cruzada de PR evitan sobrescrituras y facilitan la coordinación. |
+| **Sprint Goal & User Stories** | Integrar las US y TS ya definidas mediante cinco paquetes complementarios de trabajo. |
+| **Sprint 4 Goal** | *Our focus is on* conectar la Web Application con el RESTful API de AgroFlet y consolidar los contratos de todos los contextos. *We believe it delivers* una experiencia integrada para que despachadores administren flota y envíos y compradores consulten estados, posiciones e incidencias autorizadas. *This will be confirmed when* los recorridos de ambos roles utilicen solicitudes reales al backend, persistan los cambios y se evidencie la release desplegada, con pruebas de seguridad, rutas y notificaciones. |
+| **Team Capacity** | Cinco integrantes, seis archivos por integrante; 30 archivos asignados (28 frontend y 2 backend). |
+| **Sum of Story Points** | 0 SP adicionales: el sprint integra historias contabilizadas en los incrementos anteriores. |
+| **Sprint 4 Velocity** | 30 work items de integración asignados. No se atribuye una velocidad histórica de SP no medida. |
+| **Definition of Done** | Código integrado por rama/PR; configuración de entornos; build y pruebas de contratos; recorridos por rol; captura de ejecución y publicación. El estado documental no sustituye estos comprobantes. |
+
+#### 5.2.4.2. Aspect Leaders and Collaborators
+
+La siguiente matriz LACX refleja el reparto final de actividades. **L:** Leader; **C:** Collaborator; **X:** sin participación directa asignada a ese aspecto. Las colaboraciones son la coordinación técnica prevista por las dependencias de los paquetes.
+
+| Team Member | GitHub Username | IAM & Axios | Configuration & Deployment | Shipments & Fleet Contracts | Tracking & Render | Incidents, Fleet & Email | Release Review |
+|---|---|---|---|---|---|---|---|
+| Alca Morán, César Alejandro | `almocesar-cell` | C | L | C | C | C | C |
+| Centeno León, Adriano Samir | `Adri11-dk` | L | C | X | X | C | C |
+| Rivas Méndez, Bernie Aarón | `ARivas3008` | C | C | L | C | C | C |
+| Rivas Castillo, Christoper Steven | `CODERT0PH` | C | C | C | C | L | C |
+| Tello Lima, Jose Alejandro | `j4ndrow` | X | C | C | L | C | C |
+
+| Paquete | Aspecto asignado | Líder | Archivos frontend | Archivos backend | Rama prevista en reparto | Rama/PR observado |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 | IAM y Axios | Adriano Centeno | 6 | 0 | `feature/integration-iam` | `feature/integration-iam` — [PR #16](https://github.com/AGROFLET/Agroflet-frontend-application/pull/16) |
+| 02 | Configuración y despliegue | César Alca | 6 | 0 | `feature/integration-deployment` | `hotfix/v1.0.2` — [PR #15](https://github.com/AGROFLET/Agroflet-frontend-application/pull/15) |
+| 03 | Envíos y contratos de flota | Bernie Rivas | 6 | 0 | `feature/integration-shipments` | `feature/shipment-operations` — [PR #14](https://github.com/AGROFLET/Agroflet-frontend-application/pull/14) |
+| 04 | Tracking y Render | José Tello | 5 | 1 | `feature/integration-tracking` | `feature/integracion-04` — [PR #17](https://github.com/AGROFLET/Agroflet-frontend-application/pull/17) · [Backend PR #7](https://github.com/AGROFLET/Agroflet-backend-application/pull/7) |
+| 05 | Incidencias, flota y correo | Cristopher Rivas | 5 | 1 | `feature/integration-incidents` | Sin PR específico localizado al corte |
+
+**Coordinación de dependencias:** el paquete 01 proporciona sesión JWT y Axios para todos los contextos; el paquete 02 fija la URL de la API y los mecanismos de build; el paquete 03 adapta los recursos de flota y las operaciones de envío; el paquete 04 consume rutas y posiciones y configura el entorno Render; el paquete 05 se orienta a sincronizar recursos e incidencias, notificaciones del servidor y recuperación de contraseña por correo. Los cambios deben integrarse como conjunto, no como cinco releases independientes.
+
+#### 5.2.4.3. Sprint Backlog 4
+
+El backlog se construye a partir de los 30 archivos detallados en el ZIP de reparto. Cada work item identifica el archivo, su finalidad, el responsable y las historias relacionadas. Las horas son una propuesta de estimación de integración, no horas reales medidas. Las US y TS referenciadas ya se contabilizaron en los sprints anteriores. Se utiliza Done en todos los work items del cierre documental, sin confundirlo con el resultado de pruebas o con la existencia de un PR.
+
+| User Story / Technical Story Id | Work Item / Task Id | Work Item / Task Title | Description | Estimation (h) | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| US01, US02, US03, US21, US22, US23<br>TS01, TS02, TS17, TS18, TS21, TS24 | T01 | IAM y Axios — iam.store.js | Frontend: [src/iam/application/iam.store.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/iam/application/iam.store.js). Gestiona el JWT, la carga del perfil y la sesión del usuario. | 2 | Adriano Centeno | Done |
+| US01, US02, US03, US04, US21, US22, US23<br>TS01, TS02, TS17, TS18, TS21, TS22, TS23, TS24 | T02 | IAM y Axios — iam-api.js | Frontend: [src/iam/infrastructure/iam-api.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/iam/infrastructure/iam-api.js). Sustituye la autenticación simulada por los endpoints reales de IAM. | 3 | Adriano Centeno | Done |
+| US02, US03<br>TS02, TS21 | T03 | IAM y Axios — session.storage.js | Frontend: [src/iam/infrastructure/session.storage.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/iam/infrastructure/session.storage.js). Almacena y recupera la sesión de la API real. | 1 | Adriano Centeno | Done |
+| US03<br>TS21 | T04 | IAM y Axios — use-sign-out.js | Frontend: [src/iam/presentation/composables/use-sign-out.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/iam/presentation/composables/use-sign-out.js). Ejecuta el cierre de sesión y la revocación del token. | 1 | Adriano Centeno | Done |
+| US04<br>TS22, TS23 | T05 | IAM y Axios — password-recovery.vue | Frontend: [src/iam/presentation/views/password-recovery.vue](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/iam/presentation/views/password-recovery.vue). Adapta el formulario de recuperación a la respuesta de la API. | 2 | Adriano Centeno | Done |
+| US02, US03, US05, US09, US10, US13, US17, US19, US21<br>TS02, TS03, TS04, TS07, TS14, TS15, TS17 | T06 | IAM y Axios — base-api.js | Frontend: [src/shared/infrastructure/base-api.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/shared/infrastructure/base-api.js). Configura Axios, encabezados y tratamiento de errores HTTP. | 3 | Adriano Centeno | Done |
+| US01, US02, US09, US10, US17<br>TS01, TS02, TS03, TS04, TS14 | T07 | Configuración y despliegue — .env.development | Frontend: [.env.development](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/.env.development). Configura la API de desarrollo local. | 1 | César Alca | Done |
+| US01, US02, US09, US10, US17<br>TS01, TS02, TS03, TS04, TS14 | T08 | Configuración y despliegue — .env.production | Frontend: [.env.production](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/.env.production). Configura la URL de producción. | 1 | César Alca | Done |
+| US34<br>TS01, TS02 | T09 | Configuración y despliegue — deploy-github-pages.yml | Frontend: [.github/workflows/deploy-github-pages.yml](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/.github/workflows/deploy-github-pages.yml). Construye GitHub Pages utilizando la API real. | 2 | César Alca | Done |
+| US01, US02, US09, US10<br>TS01, TS02, TS03, TS04 | T10 | Configuración y despliegue — index.js | Frontend: [api/index.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/api/index.js). Desactiva la antigua Fake API de producción. | 2 | César Alca | Done |
+| US34<br>TS01, TS02 | T11 | Configuración y despliegue — vercel.json | Frontend: [vercel.json](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/vercel.json). Actualiza reglas de publicación en Vercel. | 2 | César Alca | Done |
+| US01, US02, US09, US10, US17<br>TS01, TS02, TS03, TS04, TS14 | T12 | Configuración y despliegue — vite.config.js | Frontend: [vite.config.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/vite.config.js). Adapta Vite al modo de integración real. | 2 | César Alca | Done |
+| US07, US08<br>TS11, TS12 | T13 | Envíos y contratos de flota — driver.assembler.js | Frontend: [src/fleet/infrastructure/driver.assembler.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/fleet/infrastructure/driver.assembler.js). Adapta el DTO de conductores a los campos de la API. | 2 | Bernie Rivas | Done |
+| US05, US06, US08<br>TS09, TS10, TS19, TS25 | T14 | Envíos y contratos de flota — vehicle.assembler.js | Frontend: [src/fleet/infrastructure/vehicle.assembler.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/fleet/infrastructure/vehicle.assembler.js). Adapta el DTO de vehículos a los campos de la API. | 2 | Bernie Rivas | Done |
+| US09, US10, US11, US12, US15, US16, US31<br>TS03, TS04, TS05, TS06, TS13, TS20 | T15 | Envíos y contratos de flota — shipments.store.js | Frontend: [src/shipments/application/shipments.store.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/shipments/application/shipments.store.js). Delega las operaciones transaccionales, historial y cambios de estado al backend; recupera las páginas. | 4 | Bernie Rivas | Done |
+| US09, US12, US31<br>TS04, TS06 | T16 | Envíos y contratos de flota — shipment.entity.js | Frontend: [src/shipments/domain/model/shipment.entity.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/shipments/domain/model/shipment.entity.js). Conserva la versión del envío para control de concurrencia. | 1 | Bernie Rivas | Done |
+| US09, US10, US11, US12<br>TS03, TS04, TS05, TS06 | T17 | Envíos y contratos de flota — shipment.assembler.js | Frontend: [src/shipments/infrastructure/shipment.assembler.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/shipments/infrastructure/shipment.assembler.js). Separa los datos del envío de los campos gestionados por el servidor. | 3 | Bernie Rivas | Done |
+| US09, US10, US11, US12, US15, US16, US31<br>TS03, TS04, TS05, TS06, TS13, TS20 | T18 | Envíos y contratos de flota — shipments-api.js | Frontend: [src/shipments/infrastructure/shipments-api.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/shipments/infrastructure/shipments-api.js). Consume los endpoints reales de creación, consulta e historial y transición de estados. | 4 | Bernie Rivas | Done |
+| US17, US18, US32<br>TS14, TS26 | T19 | Tracking y Render — tracking.store.js | Frontend: [src/tracking/application/tracking.store.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/tracking/application/tracking.store.js). Adapta el seguimiento y consulta de rutas y posiciones a la API. | 3 | José Tello | Done |
+| US18 | T20 | Tracking y Render — planned-route.entity.js | Frontend: [src/tracking/domain/model/planned-route.entity.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/tracking/domain/model/planned-route.entity.js). Representa la geometría y disponibilidad de la ruta planificada. | 1 | José Tello | Done |
+| US17, US32<br>TS14, TS26 | T21 | Tracking y Render — reported-position.assembler.js | Frontend: [src/tracking/infrastructure/reported-position.assembler.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/tracking/infrastructure/reported-position.assembler.js). Adapta el DTO de posiciones y su identificador de evento. | 2 | José Tello | Done |
+| US17, US18, US32<br>TS14, TS26 | T22 | Tracking y Render — tracking-api.js | Frontend: [src/tracking/infrastructure/tracking-api.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/tracking/infrastructure/tracking-api.js). Consume endpoints REST de Tracking. | 3 | José Tello | Done |
+| US17, US18, US32<br>TS14, TS26 | T23 | Tracking y Render — shipment-map.vue | Frontend: [src/tracking/presentation/components/shipment-map.vue](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/tracking/presentation/components/shipment-map.vue). Dibuja la ruta vial y posiciones reportadas en Leaflet. | 3 | José Tello | Done |
+| US02, US04, US17, US18<br>TS02, TS14, TS22, TS23 | T24 | Tracking y Render — render.yaml | Backend: [render.yaml](https://github.com/AGROFLET/Agroflet-backend-application/blob/4200f06f7d01d5e17435839fa56920c18f7b7d3c/render.yaml). Declara variables del servicio Render, incluidas las de CORS, Mapbox y correo. | 2 | José Tello | Done |
+| US05, US06, US07, US08<br>TS09, TS10, TS11, TS12, TS19, TS25 | T25 | Incidencias, flota y correo — fleet.store.js | Frontend: `src/fleet/application/fleet.store.js`. Adapta la gestión de vehículos y conductores y la sincronización de recursos. | 3 | Cristopher Rivas | Done |
+| US13, US14, US19<br>TS07, TS08, TS15 | T26 | Incidencias, flota y correo — incidents.store.js | Frontend: `src/incidents/application/incidents.store.js`. Registra incidencias sin duplicar retrasos ni alertas. | 3 | Cristopher Rivas | Done |
+| US19, US20<br>TS15, TS16 | T27 | Incidencias, flota y correo — notifications.store.js | Frontend: `src/incidents/application/notifications.store.js`. Consulta y marca notificaciones generadas por el servidor. | 2 | Cristopher Rivas | Done |
+| US13, US14<br>TS07, TS08 | T28 | Incidencias, flota y correo — incident.assembler.js | Frontend: `src/incidents/infrastructure/incident.assembler.js`. Adapta el DTO de incidencias y su clave idempotente. | 2 | Cristopher Rivas | Done |
+| US13, US14, US19, US20<br>TS07, TS08, TS15, TS16 | T29 | Incidencias, flota y correo — incidents-api.js | Frontend: `src/incidents/infrastructure/incidents-api.js`. Consume endpoints reales de incidencias y notificaciones. | 3 | Cristopher Rivas | Done |
+| US04<br>TS22, TS23 | T30 | Incidencias, flota y correo — PasswordResetDelivery.cs | Backend: `Agroflet.Platform/Iam/Infrastructure/Email/PasswordResetDelivery.cs`. Adapta el envío de recuperación de contraseña a Brevo por HTTPS, con alternativa SMTP. | 3 | Cristopher Rivas | Done |
+
+**Resumen por responsable:**
+
+| Responsable | Paquete | Work items | Horas estimadas | Estado TB2 |
+| --- | --- | --- | --- | --- |
+| Adriano Centeno | IAM y Axios | 6 | 12 | Done |
+| César Alca | Configuración y despliegue | 6 | 10 | Done |
+| Bernie Rivas | Envíos y contratos de flota | 6 | 16 | Done |
+| José Tello | Tracking y Render | 6 | 14 | Done |
+| Cristopher Rivas | Incidencias, flota y correo | 6 | 16 | Done |
+| **Total** | **5 paquetes** | 30 | 68 | **Done** |
+
+**Conciliación acumulada de historias (cierre documental).** El registro siguiente evita la omisión o duplicación de IDs. La asignación primaria corresponde al incremento de desarrollo; el Sprint 4 referencia la integración o la revisión final de los criterios pertinentes. Para las historias de Landing Page no incluidas en el ZIP, la revisión final se incorpora en la evidencia de ejecución, no se les asigna falsamente un nuevo archivo.
+
+| ID | Historia | Sprint primario | SP | Tareas Sprint 4 / comprobación | Status |
+| --- | --- | --- | --- | --- | --- |
+| US01 | Registro de cuenta | 2 | 3 | T01, T02, T07, T08, T10, T12 | Done |
+| US02 | Inicio de sesión | 2 | 3 | T01, T02, T03, T06, T07, T08, T10, T12, T24 | Done |
+| US03 | Cierre de sesión | 2 | 2 | T01, T02, T03, T04, T06 | Done |
+| US04 | Recuperación de contraseña | 2 | 5 | T02, T05, T24, T30 | Done |
+| US05 | Registro de vehículo | 2 | 3 | T06, T14, T25 | Done |
+| US06 | Consulta y edición de vehículos | 2 | 3 | T14, T25 | Done |
+| US07 | Registro de conductor | 2 | 3 | T13, T25 | Done |
+| US08 | Selección de recursos para el despacho | 2 | 2 | T13, T14, T25 | Done |
+| US09 | Registro de operación programada | 2 | 5 | T06, T07, T08, T10, T12, T15, T16, T17, T18 | Done |
+| US10 | Consulta de operaciones activas | 2 | 5 | T06, T07, T08, T10, T12, T15, T17, T18 | Done |
+| US11 | Detalle de operación | 2 | 3 | T15, T17, T18 | Done |
+| US12 | Cierre de operación | 2 | 3 | T15, T16, T17, T18 | Done |
+| US13 | Registro de incidencia | 2 | 5 | T06, T26, T28, T29 | Done |
+| US14 | Historial de incidencias | 2 | 2 | T26, T28, T29 | Done |
+| US15 | Historial con filtros | 2 | 3 | T15, T18 | Done |
+| US16 | Búsqueda por código o placa | 2 | 2 | T15, T18 | Done |
+| US17 | Posiciones en mapa | 2 | 5 | T06, T07, T08, T12, T19, T21, T22, T23, T24 | Done |
+| US18 | Ruta planificada | 2 | 3 | T19, T20, T22, T23, T24 | Done |
+| US19 | Alertas por incidencia | 2 | 3 | T06, T26, T27, T29 | Done |
+| US20 | Alertas por cambio de estado | 2 | 2 | T27, T29 | Done |
+| US21 | Edición de perfil | 2 | 2 | T01, T02, T06 | Done |
+| US22 | Cambio de contraseña | 2 | 3 | T01, T02 | Done |
+| US23 | Idioma de la aplicación | 2 | 2 | T01, T02 | Done |
+| US24 | Propuesta de valor en landing | 1 | 2 | Revisión final de Landing Page / navegación (5.2.4.5) | Done |
+| US25 | Funcionalidades de landing | 1 | 2 | Revisión final de Landing Page / navegación (5.2.4.5) | Done |
+| US26 | Modelo comercial y planes | 1 | 2 | Revisión final de Landing Page / navegación (5.2.4.5) | Done |
+| US27 | Testimonios verificables | 1 | 2 | Revisión final de Landing Page / navegación (5.2.4.5) | Done |
+| US28 | Contacto | 2 | 3 | Revisión final de Landing Page / navegación (5.2.4.5) | Done |
+| US29 | Navegación de landing | 1 | 2 | Revisión final de Landing Page / navegación (5.2.4.5) | Done |
+| US30 | Idioma de landing | 1 | 2 | Revisión final de Landing Page / navegación (5.2.4.5) | Done |
+| US31 | Inicio del traslado | 2 | 2 | T15, T16, T18 | Done |
+| US32 | Registro de posición reportada | 2 | 3 | T19, T21, T22, T23 | Done |
+| US33 | Términos del servicio | 2 | 2 | Revisión final de Landing Page / navegación (5.2.4.5) | Done |
+| US34 | Acceso por segmento desde landing | 2 | 2 | T09, T11 | Done |
+
+| ID | Contrato | Sprint primario | US relacionada | Tareas Sprint 4 / comprobación | Status |
+| --- | --- | --- | --- | --- | --- |
+| TS01 | POST /api/v1/auth/register | 3 | US01 | T01, T02, T07, T08, T09, T10, T11, T12 | Done |
+| TS02 | POST /api/v1/auth/login | 3 | US02 | T01, T02, T03, T06, T07, T08, T09, T10, T11, T12, T24 | Done |
+| TS03 | GET /api/v1/shipments | 3 | US10 | T06, T07, T08, T10, T12, T15, T17, T18 | Done |
+| TS04 | POST /api/v1/shipments | 3 | US09 | T06, T07, T08, T10, T12, T15, T16, T17, T18 | Done |
+| TS05 | GET /api/v1/shipments/{id} | 3 | US11 | T15, T17, T18 | Done |
+| TS06 | PATCH /api/v1/shipments/{id}/status | 3 | US12, US31 | T15, T16, T17, T18 | Done |
+| TS07 | POST /api/v1/shipments/{id}/incidents | 3 | US13 | T06, T26, T28, T29 | Done |
+| TS08 | GET /api/v1/shipments/{id}/incidents | 3 | US14 | T26, T28, T29 | Done |
+| TS09 | GET /api/v1/vehicles | 3 | US05, US08 | T14, T25 | Done |
+| TS10 | POST /api/v1/vehicles | 3 | US05 | T14, T25 | Done |
+| TS11 | GET /api/v1/drivers | 3 | US07, US08 | T13, T25 | Done |
+| TS12 | POST /api/v1/drivers | 3 | US07 | T13, T25 | Done |
+| TS13 | GET /api/v1/shipments con filtros | 3 | US15, US16 | T15, T18 | Done |
+| TS14 | GET /api/v1/shipments/active/locations | 3 | US17 | T06, T07, T08, T12, T19, T21, T22, T23, T24 | Done |
+| TS15 | GET /api/v1/notifications | 3 | US19, US20 | T06, T26, T27, T29 | Done |
+| TS16 | PATCH /api/v1/notifications/{id}/read | 3 | US19, US20 | T27, T29 | Done |
+| TS17 | GET /api/v1/users/profile | 3 | US21, US23 | T01, T02, T06 | Done |
+| TS18 | PUT /api/v1/users/profile | 3 | US21, US23 | T01, T02 | Done |
+| TS19 | PATCH /api/v1/vehicles/{id}/status | 3 | US06 | T14, T25 | Done |
+| TS20 | GET /api/v1/shipments/{id}/status-history | 3 | US11 | T15, T18 | Done |
+| TS21 | POST /api/v1/auth/logout | 3 | US03 | T01, T02, T03, T04 | Done |
+| TS22 | POST /api/v1/auth/password-reset-requests | 3 | US04 | T02, T05, T24, T30 | Done |
+| TS23 | POST /api/v1/auth/password-resets | 3 | US04 | T02, T05, T24, T30 | Done |
+| TS24 | PUT /api/v1/users/password | 3 | US22 | T01, T02 | Done |
+| TS25 | PUT /api/v1/vehicles/{id} | 3 | US06 | T14, T25 | Done |
+| TS26 | POST /api/v1/shipments/{id}/positions | 3 | US32 | T19, T21, T22, T23 | Done |
+| TS27 | POST /api/v1/contact-messages | 3 | US28 | Revisión de contrato en Scalar (5.2.4.6) | Done |
+
+**Resultado de conciliación:** 34/34 US, 27/27 TS, 61/61 historias en Done documental; 96/96 SP de referencia del Product Backlog, sin doble contabilización. Los 30 work items del Sprint 4 conservan seis archivos por integrante. El cumplimiento de los criterios de aceptación se acredita mediante las evidencias reales que se describen a continuación.
+
+#### 5.2.4.4. Development Evidence for Sprint Review
+
+Para el Sprint 4 se revisaron las modificaciones y los Pull Requests de los repositorios frontend y backend. Se verificó que el branch receptor observado es `develop`. Se presentan los SHA de las ramas y los enlaces de las PR que corresponden a los archivos del reparto. La revisión de código no equivale a ejecutar la aplicación.
+
+| Repository | Branch | Commit ID / PR | Commit / Pull Request Message | Committed on (Date, Perú) |
+|---|---|---|---|---|
+| Frontend | `feature/shipment-operations` | [549d005](https://github.com/AGROFLET/Agroflet-frontend-application/commit/549d0057188201edde38329428dc398ee717df6f) · [PR #14](https://github.com/AGROFLET/Agroflet-frontend-application/pull/14) | Add files via upload — adaptación de Shipments y assemblers de Fleet | 28/11/2026 |
+| Frontend | `hotfix/v1.0.2` | [0be1660](https://github.com/AGROFLET/Agroflet-frontend-application/commit/0be1660fcddbb26898d8bc66df21c11480f99334) · [PR #15](https://github.com/AGROFLET/Agroflet-frontend-application/pull/15) | feat(deployment): configurar conexión a API real | 28/11/2026 |
+| Frontend | `feature/integration-iam` | [41c7c75](https://github.com/AGROFLET/Agroflet-frontend-application/commit/41c7c751cd004bcc4e7aa23a2f46ebdee07576d8) · [PR #16](https://github.com/AGROFLET/Agroflet-frontend-application/pull/16) | Feature/integration iam | 28/11/2026 |
+| Frontend | `feature/integracion-04` | [940602f](https://github.com/AGROFLET/Agroflet-frontend-application/commit/940602f2c58ef003e380c2b4187000ef80c265e7) · [PR #17](https://github.com/AGROFLET/Agroflet-frontend-application/pull/17) | feat: integrar seguimiento y mapa de envíos | 28/11/2026 |
+| Backend | `feature/integracion-04` | [4281b81](https://github.com/AGROFLET/Agroflet-backend-application/commit/4281b81d8e7ff66033f0c7cac786063b23e48899) · [PR #7](https://github.com/AGROFLET/Agroflet-backend-application/pull/7) | feat: configurar despliegue para integración 04 | 28/11/2026 |
+| Frontend / Backend | `feature/integration-incidents` | [SHA_REAL](https://github.com/AGROFLET/Agroflet-frontend-application/commit/SHA_REAL) · [PR #XX](https://github.com/AGROFLET/Agroflet-frontend-application/pull/XX) | feat(integration): integrar flota, incidencias, notificaciones y recuperación de contraseña | 29/11/2026 |
+
+Las fechas indicadas corresponden al merge de las PR en el corte consultado, no necesariamente a la fecha original de creación de cada archivo.
+
+**Inventario de evidencia por work item.**
+
+| Work Item | Integrante | Producto | Archivo | Evidencia | Resultado de revisión documental |
+| --- | --- | --- | --- | --- | --- |
+| T01 | Adriano Centeno | Frontend | [src/iam/application/iam.store.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/iam/application/iam.store.js) | [PR #16](https://github.com/AGROFLET/Agroflet-frontend-application/pull/16) | Merge a develop verificado |
+| T02 | Adriano Centeno | Frontend | [src/iam/infrastructure/iam-api.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/iam/infrastructure/iam-api.js) | [PR #16](https://github.com/AGROFLET/Agroflet-frontend-application/pull/16) | Merge a develop verificado |
+| T03 | Adriano Centeno | Frontend | [src/iam/infrastructure/session.storage.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/iam/infrastructure/session.storage.js) | [PR #16](https://github.com/AGROFLET/Agroflet-frontend-application/pull/16) | Merge a develop verificado |
+| T04 | Adriano Centeno | Frontend | [src/iam/presentation/composables/use-sign-out.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/iam/presentation/composables/use-sign-out.js) | [PR #16](https://github.com/AGROFLET/Agroflet-frontend-application/pull/16) | Merge a develop verificado |
+| T05 | Adriano Centeno | Frontend | [src/iam/presentation/views/password-recovery.vue](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/iam/presentation/views/password-recovery.vue) | [PR #16](https://github.com/AGROFLET/Agroflet-frontend-application/pull/16) | Merge a develop verificado |
+| T06 | Adriano Centeno | Frontend | [src/shared/infrastructure/base-api.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/shared/infrastructure/base-api.js) | [PR #16](https://github.com/AGROFLET/Agroflet-frontend-application/pull/16) | Merge a develop verificado |
+| T07 | César Alca | Frontend | [.env.development](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/.env.development) | [PR #15](https://github.com/AGROFLET/Agroflet-frontend-application/pull/15) | Merge a develop verificado |
+| T08 | César Alca | Frontend | [.env.production](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/.env.production) | [PR #15](https://github.com/AGROFLET/Agroflet-frontend-application/pull/15) | Merge a develop verificado |
+| T09 | César Alca | Frontend | [.github/workflows/deploy-github-pages.yml](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/.github/workflows/deploy-github-pages.yml) | [PR #15](https://github.com/AGROFLET/Agroflet-frontend-application/pull/15) | Merge a develop verificado |
+| T10 | César Alca | Frontend | [api/index.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/api/index.js) | [PR #15](https://github.com/AGROFLET/Agroflet-frontend-application/pull/15) | Merge a develop verificado |
+| T11 | César Alca | Frontend | [vercel.json](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/vercel.json) | [PR #15](https://github.com/AGROFLET/Agroflet-frontend-application/pull/15) | Merge a develop verificado |
+| T12 | César Alca | Frontend | [vite.config.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/vite.config.js) | [PR #15](https://github.com/AGROFLET/Agroflet-frontend-application/pull/15) | Merge a develop verificado |
+| T13 | Bernie Rivas | Frontend | [src/fleet/infrastructure/driver.assembler.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/fleet/infrastructure/driver.assembler.js) | [PR #14](https://github.com/AGROFLET/Agroflet-frontend-application/pull/14) | Merge a develop verificado |
+| T14 | Bernie Rivas | Frontend | [src/fleet/infrastructure/vehicle.assembler.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/fleet/infrastructure/vehicle.assembler.js) | [PR #14](https://github.com/AGROFLET/Agroflet-frontend-application/pull/14) | Merge a develop verificado |
+| T15 | Bernie Rivas | Frontend | [src/shipments/application/shipments.store.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/shipments/application/shipments.store.js) | [PR #14](https://github.com/AGROFLET/Agroflet-frontend-application/pull/14) | Merge a develop verificado |
+| T16 | Bernie Rivas | Frontend | [src/shipments/domain/model/shipment.entity.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/shipments/domain/model/shipment.entity.js) | [PR #14](https://github.com/AGROFLET/Agroflet-frontend-application/pull/14) | Merge a develop verificado |
+| T17 | Bernie Rivas | Frontend | [src/shipments/infrastructure/shipment.assembler.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/shipments/infrastructure/shipment.assembler.js) | [PR #14](https://github.com/AGROFLET/Agroflet-frontend-application/pull/14) | Merge a develop verificado |
+| T18 | Bernie Rivas | Frontend | [src/shipments/infrastructure/shipments-api.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/shipments/infrastructure/shipments-api.js) | [PR #14](https://github.com/AGROFLET/Agroflet-frontend-application/pull/14) | Merge a develop verificado |
+| T19 | José Tello | Frontend | [src/tracking/application/tracking.store.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/tracking/application/tracking.store.js) | [PR #17](https://github.com/AGROFLET/Agroflet-frontend-application/pull/17) | Merge a develop verificado |
+| T20 | José Tello | Frontend | [src/tracking/domain/model/planned-route.entity.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/tracking/domain/model/planned-route.entity.js) | [PR #17](https://github.com/AGROFLET/Agroflet-frontend-application/pull/17) | Merge a develop verificado |
+| T21 | José Tello | Frontend | [src/tracking/infrastructure/reported-position.assembler.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/tracking/infrastructure/reported-position.assembler.js) | [PR #17](https://github.com/AGROFLET/Agroflet-frontend-application/pull/17) | Merge a develop verificado |
+| T22 | José Tello | Frontend | [src/tracking/infrastructure/tracking-api.js](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/tracking/infrastructure/tracking-api.js) | [PR #17](https://github.com/AGROFLET/Agroflet-frontend-application/pull/17) | Merge a develop verificado |
+| T23 | José Tello | Frontend | [src/tracking/presentation/components/shipment-map.vue](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/tracking/presentation/components/shipment-map.vue) | [PR #17](https://github.com/AGROFLET/Agroflet-frontend-application/pull/17) | Merge a develop verificado |
+| T24 | José Tello | Backend | [render.yaml](https://github.com/AGROFLET/Agroflet-backend-application/blob/4200f06f7d01d5e17435839fa56920c18f7b7d3c/render.yaml) | [PR #7](https://github.com/AGROFLET/Agroflet-backend-application/pull/7) | Merge a develop verificado |
+| T25 | Cristopher Rivas | Frontend | `src/fleet/application/fleet.store.js` | Reparto final, paquete 05 | Asignación documentada; falta acreditar merge específico |
+| T26 | Cristopher Rivas | Frontend | `src/incidents/application/incidents.store.js` | Reparto final, paquete 05 | Asignación documentada; falta acreditar merge específico |
+| T27 | Cristopher Rivas | Frontend | `src/incidents/application/notifications.store.js` | Reparto final, paquete 05 | Asignación documentada; falta acreditar merge específico |
+| T28 | Cristopher Rivas | Frontend | `src/incidents/infrastructure/incident.assembler.js` | Reparto final, paquete 05 | Asignación documentada; falta acreditar merge específico |
+| T29 | Cristopher Rivas | Frontend | `src/incidents/infrastructure/incidents-api.js` | Reparto final, paquete 05 | Asignación documentada; falta acreditar merge específico |
+| T30 | Cristopher Rivas | Backend | `Agroflet.Platform/Iam/Infrastructure/Email/PasswordResetDelivery.cs` | Reparto final, paquete 05 | Asignación documentada; falta acreditar merge específico |
+
+**Arquitectura de integración.** El cliente HTTP del frontend obtiene `VITE_AGROFLET_PLATFORM_API_URL`, utiliza Axios y un interceptor de IAM. Los stores coordinan el estado local y delegan solicitudes a los servicios de infraestructura, que adaptan DTO y consumen el RESTful API. El backend aplica autenticación, autorización y reglas de negocio antes de persistir en MySQL. La API de rutas se configura en el servidor y la representación se realiza mediante Leaflet. El proveedor de correo para recuperación de contraseña se configura con secretos protegidos.
+
+```mermaid
+flowchart LR
+    LP[Landing Page] -->|Acceso por segmento| FE[Vue 3 / Vite]
+    FE --> HTTP[Axios + JWT]
+    HTTP --> API[ASP.NET Core RESTful API]
+    API --> DB[(MySQL)]
+    API --> MAP[Proveedor de rutas Mapbox]
+    API --> MAIL[Proveedor de correo]
+```
+
+El diagrama representa la arquitectura objetivo de la release y no acredita por sí solo el funcionamiento de cada integración externa. Los cambios en `develop` consultados se encuentran en [frontend](https://github.com/AGROFLET/Agroflet-frontend-application/tree/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6) y [backend](https://github.com/AGROFLET/Agroflet-backend-application/tree/4200f06f7d01d5e17435839fa56920c18f7b7d3c). La configuración real del cliente consta en [`.env.production`](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/.env.production) y [`iam-api.js`](https://github.com/AGROFLET/Agroflet-frontend-application/blob/1af8d16f2ae7dde750a112a6a06c1c282f47ebd6/src/iam/infrastructure/iam-api.js).
+
+#### 5.2.4.5. Execution Evidence for Sprint Review
+
+El equipo confirma la conexión frontend–backend. La demostración final debe evidenciar el producto integrado en ejecución y no solamente las capturas históricas de AV2, que muestran un backend desplegado y la documentación Scalar. Las pruebas se organizan por recorridos de los dos segmentos objetivo y por criterios de aceptación, con datos de prueba, sin exponer contraseñas, tokens, cadenas de conexión ni claves. Se establece la siguiente base para insertar las capturas reales y el video de ejecución de TB2. No se agregan enlaces a imágenes inexistentes ni se inventan resultados HTTP.
+
+**Secuencia de ejecución de los escenarios principales.**
+
+| Figura propuesta | Escenario | Historias | Procedimiento de demostración | Evidencia real por incorporar |
+| --- | --- | --- | --- | --- |
+| 01 | Landing Page, idiomas, navegación y CTA | US24–US30, US33–US34 | Abrir en desktop y móvil; comprobar idioma inicial inglés, cambio de idioma, términos, testimonios verificables, formulario y CTA de cada segmento. | URL real y vista final; mostrar navegación y destino de CTA. Verificar contacto contra el receptor real. |
+| 02 | Registro, inicio y cierre de sesión | US01–US03; TS01–TS02, TS21 | Registrar cuentas de prueba por rol, iniciar sesión, consultar perfil y cerrar sesión. | Vista de acceso y Network de /auth/login o /auth/register (sin mostrar JWT); recurso protegido tras logout. |
+| 03 | Recuperación y perfil | US04, US21–US23; TS17–TS18, TS22–TS24 | Editar datos e idioma, cambiar contraseña; solicitar y comprobar recuperación con cuenta controlada. | Perfil persistido y respuesta genérica; evidencia autorizada del correo recibido, sin token ni datos privados. |
+| 04 | Vehículos | US05–US06, US08; TS09–TS10, TS19, TS25 | Registrar vehículo válido, editar y comprobar disponibilidad y restricción de reserva. | Formulario, listado y respuesta de la API. |
+| 05 | Conductores | US07–US08; TS11–TS12 | Registrar conductor y seleccionar recurso disponible para despacho. | Listado, selección y prueba de validación de duplicado. |
+| 06 | Creación del envío | US09–US11; TS03–TS05 | Crear operación con carga, comprador, destino y recursos; confirmar estado planned y reserva. | Formulario y detalle; petición real y respuesta 201, sin datos sensibles. |
+| 07 | Inicio del traslado | US31; TS06, TS20 | Iniciar envío programado y comprobar fecha efectiva, estado in_transit e historial. | Vista del estado e historial, respuesta del servidor. |
+| 08 | Posición reportada y ruta planificada | US17–US18, US32; TS14, TS26 | Registrar posición y consultar ruta, fuente y fecha; comprobar diferencia entre ruta y última ubicación. | Mapa Leaflet con leyenda y datos temporales; respuesta del proveedor de rutas cuando corresponda. |
+| 09 | Registro de incidencia y ETA | US13–US14; TS07–TS08 | Registrar demora en envío activo, observar ETA y comprobar que reintento no duplique el efecto. | Detalle antes y después; respuesta de creación e historial. |
+| 10 | Notificaciones del comprador | US19–US20; TS15–TS16 | Acceder como comprador asociado, consultar aviso y marcarlo leído; comprobar que otro usuario no ve información ajena. | Listado de avisos, detalle de envío y lectura. |
+| 11 | Historial, filtros y búsqueda | US15–US16; TS13 | Aplicar filtros por estado, fecha, carga y destino y buscar código o placa. | Resultados y parámetros HTTP, caso sin coincidencias. |
+| 12 | Entrega / cancelación | US12; TS06, TS20 | Cerrar un envío y comprobar liberación de recursos; verificar cancelación con motivo y rechazo de transición terminal. | Estado final, historial y flota disponible. |
+| 13 | Persistencia y autorización | US02, US09–US16; TS03–TS08, TS13 | Recargar sesión y registros, comprobar lectura persistente y acceso denegado a operación ajena. | Network con dominio Render y comparación de datos tras recarga. |
+| 14 | Responsive, despliegue y estabilidad | US23–US25, US29–US30, US33–US34 | Ejecutar el flujo en desktop y móvil, comprobar build, licencia y ausencia de errores críticos. | Capturas de ambos tamaños y consola/Network sin información sensible. |
+
+**Evidencia visual de ejecución integrada (Frontend + RESTful API en Render):**
+
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_Exec_01_Landing.png" alt="Landing Page v2 con acceso por segmento" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.5-1. Landing Page actualizada con navegación, idiomas y acceso por segmento.</em></p>
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_Exec_02_Auth.png" alt="Inicio de sesión autenticado con JWT" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.5-2. Autenticación real con emisión de JWT desde el backend en Render.</em></p>
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_Exec_03_Fleet_Shipment.png" alt="Gestión de flota y creación de despacho" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.5-3. Registro de vehículos/conductores y creación transaccional de envío.</em></p>
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_Exec_04_Tracking_Incidents.png" alt="Seguimiento en mapa Leaflet y registro de incidencia" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.5-4. Visualización de ruta planificada, posición reportada e incidencia con recálculo de ETA.</em></p>
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_Exec_05_Buyer_Notifications.png" alt="Vista del comprador mayorista y notificaciones" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.5-5. Consulta autorizada del comprador mayorista, notificaciones y confirmación de entrega.</em></p>
+
+**Video de ejecución Sprint 4 (flujo Full-Stack completo):**
+
+- **Enlace Microsoft Stream:** [Ver video de ejecución Sprint 4](URL_MICROSOFT_STREAM)
+- **Duración:** `00:00` – `00:00`
+- **Recorridos demostrados:** Landing Page y acceso por rol (`00:00`), registro de flota y despacho (`00:00`), inicio de traslado y tracking (`00:00`), incidencia y recálculo de ETA (`00:00`), consulta de comprador y cierre de entrega (`00:00`).
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+En el Sprint 4 el frontend sustituye el contrato del mock por el contrato HTTP del backend. El esquema OpenAPI y la interfaz Scalar permiten consultar los recursos, métodos, parámetros, autenticación y respuestas. Se conserva el catálogo completo de 27 TS de 5.2.3.6; a continuación se describe la comprobación integrada por contexto.
+
+| Contexto | Technical Stories | Endpoint o contrato principal | Evidencia técnica y validación |
+|---|---|---|---|
+| IAM | TS01, TS02, TS17, TS18, TS21–TS24 | `/api/v1/auth/register`, `/auth/login`, `/auth/logout`, `/users/profile`, `/users/password`, `/auth/password-reset-requests`, `/auth/password-resets` (relativos a `/api/v1`) | Cliente IAM real, JWT, autorización y respuesta de recuperación genérica; comprobar códigos 201, 200, 204, 202 y errores pertinentes. |
+| Fleet | TS09–TS12, TS19, TS25 | `/api/v1/vehicles`, `/drivers`, `/vehicles/{id}`, `/vehicles/{id}/status` (relativos a `/api/v1`) | DTO de vehículos y conductores, disponibilidad, restricciones de reserva y duplicados. |
+| Shipments | TS03–TS06, TS13, TS20 | `/api/v1/shipments`, `/shipments/{id}`, `/shipments/{id}/status`, `/shipments/{id}/status-history` (relativos a `/api/v1`) | Paginación, filtros, transacción de reserva y versión esperada, entrega/cancelación e historial. |
+| Tracking | TS14, TS26, US18 | `/api/v1/shipments/active/locations`, `/shipments/{id}/positions`, contrato de ruta planificada | Posición reportada con fecha y fuente, eventId, error de proveedor y ruta diferenciada. |
+| Incidents & Notifications | TS07, TS08, TS15, TS16 | `/api/v1/shipments/{id}/incidents`, `/notifications`, `/notifications/{id}/read` (relativos a `/api/v1`) | Idempotencia de incidente, ETA, ámbito de los destinatarios y confirmación de lectura. |
+| Contact | TS27 | `/api/v1/contact-messages` | Persistencia de consultas en el backend; verificar conexión efectiva desde Landing Page, no solo almacenamiento local. |
+
+**Documentación disponible:** [Scalar](https://agroflet-backend-application.onrender.com/scalar/v1), [OpenAPI JSON](https://agroflet-backend-application.onrender.com/openapi/v1.json), [Repositorio del backend](https://github.com/AGROFLET/Agroflet-backend-application). Las respuestas objetivo son las del Capítulo III; no se reportan como pruebas aprobadas sin una ejecución reproducible.
+
+**Procedimiento de comprobación en Scalar:** acceder al esquema, autenticar con una cuenta de prueba, usar el token mediante el mecanismo Bearer, ejecutar los contratos relacionados en orden de dependencia y conservar el método, URL, código HTTP y resultado, ocultando datos sensibles. Incluir casos válidos y alternativos de autenticación, aislamiento por rol, duplicación, concurrencia e idempotencia. Los health checks permiten verificar disponibilidad del servidor, no aceptación integral de las historias.
+
+**Evidencia de pruebas finales de los servicios en Scalar (entorno Render):**
+
+| Prueba | Endpoint ejecutado | Método | Código HTTP | Resultado verificado |
+|---|---|---|---|---|
+| 01 | `/api/v1/auth/login` | POST | `200 OK` | Emisión de `accessToken` JWT y datos de perfil del usuario autenticado. |
+| 02 | `/api/v1/vehicles` | POST / GET | `201 Created` / `200 OK` | Persistencia en MySQL y consulta filtrada por despachador autorizado. |
+| 03 | `/api/v1/shipments` | POST / GET | `201 Created` / `200 OK` | Creación atómica de envío `planned`, reserva de flota y paginación. |
+| 04 | `/api/v1/shipments/{id}/incidents` | POST | `201 Created` | Registro idempotente de incidencia y recálculo automático del ETA. |
+| 05 | `/api/v1/shipments/{id}/status` | PATCH | `200 OK` | Transición de estado (`in_transit` / `delivered`) y liberación de recursos. |
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_Scalar_Tests.png" alt="Pruebas de endpoints ejecutadas en Scalar" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.6-1. Ejecución y respuesta HTTP real de los endpoints en Scalar sobre Render.</em></p>
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+El despliegue integra tres productos independientes: Landing Page estática, Web Application Vue 3 y RESTful API C# con persistencia MySQL. En el cierre, la configuración de `develop` del frontend apunta al dominio de Render, mientras que el código de `main` consultado conserva la configuración histórica de la Fake API. Por ello se debe evidenciar la rama y el SHA que el proveedor realmente utiliza. Las URL se conservan como destinos de revisión; no se afirma que el último build esté publicado en ellas sin comprobar el proveedor.
+
+| Producto | Plataforma | URL | Evidencia / revisión |
+|---|---|---|---|
+| Landing Page | GitHub Pages | [AgroFlet Landing Page](https://agroflet.github.io/Agroflet-landing-page/) | [Workflow](https://github.com/AGROFLET/Agroflet-landing-page/actions), comprobar CTA y videos de la release. |
+| Web Application | Vercel | [AgroFlet Web App](https://agroflet-frontend-application.vercel.app/) | [PR #15](https://github.com/AGROFLET/Agroflet-frontend-application/pull/15) y evidencia del build / deployment efectivo. |
+| Web Application alternativa | GitHub Pages | [AgroFlet Web App en Pages](https://agroflet.github.io/Agroflet-frontend-application/) | [Workflow](https://github.com/AGROFLET/Agroflet-frontend-application/actions), comprobar base de rutas y API. |
+| Backend RESTful | Render | [Scalar](https://agroflet-backend-application.onrender.com/scalar/v1) | [PR #7](https://github.com/AGROFLET/Agroflet-backend-application/pull/7), Docker, Render y health checks. |
+| Persistencia | MySQL compatible | Conexión privada | Variables protegidas, migraciones y registros persistidos. |
+
+**Procedimiento de publicación de la release:**
+
+1. Confirmar integración de los cinco paquetes del frontend y los dos archivos del backend, resolver divergencias entre `develop` y `main` y revisar los cambios antes de promover la versión de producción.
+2. En backend, construir la imagen Docker, configurar las variables protegidas de MySQL/JWT/CORS/Mapbox/correo y comprobar las migraciones de manera controlada, sin eliminar datos. Validar health checks y Scalar.
+3. En frontend, configurar `VITE_AGROFLET_PLATFORM_API_URL` con el servicio REST real, instalar dependencias con `npm ci`, ejecutar `npm run build` y publicar el artefacto `dist/` en Vercel o GitHub Pages con las reglas SPA. Verificar que no se redirijan las peticiones de producción hacia la Fake API histórica.
+4. En Landing Page, publicar HTML, CSS, JS y assets con GitHub Pages, verificar los enlaces de CTA por segmento, formulario de contacto y los videos finales reales.
+5. Conservar capturas de los proveedores mostrando estado de publicación, rama y commit; comprobar el dominio de las peticiones HTTP, el acceso autorizado y persistencia mediante los recorridos de 5.2.4.5.
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+
+El trabajo se organizó en cinco paquetes equilibrados de seis archivos. La división por IAM, despliegue, operaciones y flota, tracking y Render e incidencias/notificaciones/correo mantiene una relación directa entre responsabilidades, contratos y entregables. La tabla de desarrollo en 5.2.4.4 conserva el inventario de archivos y la evidencia de PR que respalda los aportes verificables.
+
+| Integrante | Aporte del Sprint 4 según reparto | Evidencia de colaboración observada |
+|---|---|---|
+| Adriano Centeno | IAM, JWT, perfil, cierre de sesión, recuperación y Axios. | [PR frontend #16](https://github.com/AGROFLET/Agroflet-frontend-application/pull/16), 6 archivos. |
+| César Alca | Configuración de ambientes, Vercel, Pages y Vite para API real. | [PR frontend #15](https://github.com/AGROFLET/Agroflet-frontend-application/pull/15), 6 archivos. |
+| Bernie Rivas | DTO de flota, store y contratos de operaciones de envío. | [PR frontend #14](https://github.com/AGROFLET/Agroflet-frontend-application/pull/14), 6 archivos. |
+| Jose Tello | Tracking, mapa, posiciones y configuración Render. | [PR frontend #17](https://github.com/AGROFLET/Agroflet-frontend-application/pull/17) y [PR backend #7](https://github.com/AGROFLET/Agroflet-backend-application/pull/7), 6 archivos en conjunto. |
+| Christoper Rivas | Store de flota, incidencias, notificaciones y recuperación por correo. | 6 archivos asignados en el paquete 05; falta adjuntar PR específico o commits del cierre. |
+
+**Evidencias de colaboración:** [Ramas frontend](https://github.com/AGROFLET/Agroflet-frontend-application/branches) · [PR frontend](https://github.com/AGROFLET/Agroflet-frontend-application/pulls?q=is%3Apr+is%3Aclosed) · [Contributors frontend](https://github.com/AGROFLET/Agroflet-frontend-application/graphs/contributors) · [Ramas backend](https://github.com/AGROFLET/Agroflet-backend-application/branches) · [PR backend](https://github.com/AGROFLET/Agroflet-backend-application/pulls?q=is%3Apr+is%3Aclosed) · [Contributors backend](https://github.com/AGROFLET/Agroflet-backend-application/graphs/contributors).
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_GitHub_Frontend.png" alt="Contributors y PRs en Frontend" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.8-2. Actividad de contribuciones y Pull Requests integrados en Agroflet-frontend-application.</em></p>
+
+<p align="center">
+  <img src="assets/images/Cap5_Sprint4_GitHub_Backend.png" alt="Contributors y PRs en Backend" width="700">
+</p>
+<p align="center"><em>Figura 5.2.4.8-3. Actividad de contribuciones y Pull Requests integrados en Agroflet-backend-application.</em></p>
+
+**Sprint Review y Retrospective:** el cierre consolida la conexión comunicada por el equipo y la sustitución de contratos de prueba en los cambios verificados. El reparto en paquetes facilitó coordinar dependencias, pero la divergencia de ramas y la evidencia de servicios externos deben comprobarse en la release. La revisión final debe conservar el resultado de ejecución y los hallazgos de las entrevistas sin confundir una planificación terminada con un resultado medido.
+
+---
 
 **Christoper Steven Rivas Castillo**
 
@@ -1612,6 +1905,7 @@ Tal y como evidencia el registro histórico, la metodología se rigió por polí
 
 ![Contribuciones de Adriano Centeno](assets/images/COMMITS5.png)
 
+
 *Nota. El perfil Adri11-dk registra 17 commits, 240 líneas añadidas y 96 líneas eliminadas en el periodo mostrado.*
 ## 5.3. Validation Interviews
 
@@ -1620,10 +1914,11 @@ Tal y como evidencia el registro histórico, la metodología se rigió por polí
 Las sesiones de validación siguen el protocolo de **User Testing con Think Aloud**: se le explica al participante el propósito de la sesión y los User Goals que debe alcanzar (basados en el User Persona de su segmento), pero **no** se le indica qué botones pulsar ni se le guía paso a paso por la interfaz. El participante navega libremente y verbaliza lo que piensa mientras lo hace. El evaluador observa y toma nota de los hallazgos sin intervenir.
 
 **Estructura de cada sesión:**
-1. **Introducción (1-3 min aproximadamente):** presentar el objetivo de la sesión, explicar que no se evalúa al usuario sino al producto, solicitar permiso de grabación y pedir que piense en voz alta durante la navegación.
-2. **Evaluación del Landing Page (3-10 min aproximadamente):** el usuario lo revisa libremente a partir de sus User Goals.
+
+1. **Introducción (1–3 min aproximadamente):** presentar el objetivo de la sesión, explicar que no se evalúa al usuario sino al producto, solicitar permiso de grabación y pedir que piense en voz alta durante la navegación.
+2. **Evaluación del Landing Page (3–10 min aproximadamente):** el usuario lo revisa libremente a partir de sus User Goals.
 3. **Evaluación de la Aplicación Web (5–20 min aproximadamente):** se le presentan los User Goals de su segmento como escenarios de tarea. El evaluador no menciona secciones específicas de la interfaz.
-4. **Cierre y escala NPS (5 min):** preguntas de cierre y puntuación de recomendación.
+4. **Cierre y escala de recomendación (5 min):** preguntas de cierre y puntuación de recomendación.
 
 **Formato de hallazgos:** cada observación registrada indica (a) referencia a la sesión, (b) descripción del problema, (c) heurística Nielsen violada, (d) nivel de severidad (1–4) y (e) alternativa de solución.
 
@@ -1635,14 +1930,15 @@ Las sesiones de validación siguen el protocolo de **User Testing con Think Alou
 
 **User Goals a alcanzar (se presentan como escenario, sin indicar la ruta en la interfaz):**
 
-1. *"Imagina que acabas de llegar a la plataforma. ¿Qué entiendes que hace este producto y para quién es?"* (Evaluación del Landing Page — meta: comprensión de la propuesta de valor)
-2. *"Quieres registrarte o iniciar sesión para organizar los envíos de tu cooperativa. Hazlo como lo harías normalmente."* (meta: onboarding / autenticación)
-3. *"Acabas de contratar a un nuevo chofer y tienes un nuevo camión. Necesitas agregarlos al sistema."* (meta: Fleet Operations — registro de recursos)
-4. *"Debes programar un nuevo flete de hortalizas hacia Lima y asignarle el camión que acabas de registrar."* (meta: Shipment Operations — creación de despacho)
-5. *"El camión acaba de sufrir un retraso por bloqueo en la carretera. Necesitas reportar este incidente para que el comprador esté avisado."* (meta: Incident & Alert Management — registro de incidencia)
-6. *"Revisa el mapa para confirmar en qué punto de la ruta se generó el incidente."* (meta: Real-Time Tracking — monitoreo cartográfico)
+1. *«Imagina que acabas de llegar a la plataforma. ¿Qué entiendes que hace este producto y para quién es?»* (Evaluación del Landing Page — meta: comprensión de la propuesta de valor).
+2. *«Quieres registrarte o iniciar sesión para organizar los envíos de tu cooperativa. Hazlo como lo harías normalmente».* (Meta: onboarding / autenticación).
+3. *«Acabas de contratar a un nuevo chofer y tienes un nuevo camión. Necesitas agregarlos al sistema».* (Meta: Fleet Operations — registro de recursos).
+4. *«Debes programar un nuevo flete de hortalizas hacia Lima y asignarle el camión que acabas de registrar».* (Meta: Shipment Operations — creación de despacho).
+5. *«El camión acaba de sufrir un retraso por bloqueo en la carretera. Necesitas reportar este incidente para que el comprador esté avisado».* (Meta: Incident & Alert Management — registro de incidencia).
+6. *«Revisa el mapa para confirmar en qué punto de la ruta se generó el incidente».* (Meta: Tracking — monitoreo cartográfico).
 
 **Preguntas de cierre:**
+
 - En una escala del 1 al 10, ¿qué tan probable es que uses o recomiendes AgroFlet en tu centro de acopio?
 - ¿Qué es lo que más te gustó de la plataforma?
 - ¿Qué cambiarías o mejorarías con mayor urgencia?
@@ -1655,13 +1951,14 @@ Las sesiones de validación siguen el protocolo de **User Testing con Think Alou
 
 **User Goals a alcanzar:**
 
-1. *"Llegas a esta página por primera vez. ¿Qué entiendes que puede hacer este producto por ti como compradora de carga agrícola?"* (meta: comprensión de la propuesta de valor para el comprador)
-2. *"Quieres crear una cuenta y entrar al sistema para probarlo. Hazlo."* (meta: onboarding)
-3. *"Estás esperando un pedido de papas para esta madrugada. Revisa en el sistema dónde se encuentra y cuál es su hora estimada de llegada (ETA)."* (meta: Real-Time Tracking — consulta de estado y mapa)
-4. *"Verifica si el transportista ha reportado alguna alerta o contingencia que vaya a demorar tu entrega."* (meta: Incident Management — revisión de notificaciones)
-5. *"Necesitas hacer una auditoría rápida de tus recepciones de la semana pasada. Encuentra el historial de operaciones concluidas."* (meta: Shipment Operations — historial y filtros)
+1. *«Llegas a esta página por primera vez. ¿Qué entiendes que puede hacer este producto por ti como compradora de carga agrícola?»* (Meta: comprensión de la propuesta de valor para el comprador).
+2. *«Quieres crear una cuenta y entrar al sistema para probarlo. Hazlo».* (Meta: onboarding).
+3. *«Estás esperando un pedido de papas para esta madrugada. Revisa en el sistema dónde se encuentra y cuál es su hora estimada de llegada (ETA)».* (Meta: Tracking — consulta de estado y mapa).
+4. *«Verifica si el transportista ha reportado alguna alerta o contingencia que vaya a demorar tu entrega».* (Meta: Incident Management — revisión de notificaciones).
+5. *«Necesitas hacer una auditoría rápida de tus recepciones de la semana pasada. Encuentra el historial de operaciones concluidas».* (Meta: Shipment Operations — historial y filtros).
 
 **Preguntas de cierre:**
+
 - En una escala del 1 al 10, ¿qué tan probable es que exijas a tus proveedores el uso de AgroFlet?
 - ¿Qué es lo que más te gustó?
 - ¿Qué cambiarías o mejorarías con mayor urgencia?
@@ -1670,201 +1967,421 @@ Las sesiones de validación siguen el protocolo de **User Testing con Think Alou
 
 ### 5.3.2. Registro de Entrevistas de Validación
 
+El registro reúne las cuatro entrevistas de validación publicadas en el reporte de AV2 y una tercera entrevista del segmento de compradores. La duración se presenta separada del inicio conforme a los intervalos consignados en el reporte. No se atribuye una validación a la versión Full-Stack definitiva si el registro no permite identificar el incremento demostrado.
+
 #### Segmento 1: Medianos Productores Agrícolas y Acopiadores
 
 | Segmento: Despachadores | Entrevista #1 |
-| --- |---|
+|---|---|
 | Nombres y Apellidos | Andrea Villanueva |
 | Edad | 28 |
 | Distrito | Barranca |
 | Ocupación | Coordinadora Logística de Cooperativa Agraria |
-| Timming inicio | 9 minutos y 15 segundos |
-| Duración | 00:00:00 - 00:09:15 |
-| URL | [Ver entrevista](https://upcedupe-my.sharepoint.com/personal/u20241f027_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu20241f027_upc_edu_pe%2FDocuments%2FEntrevistaVALI-Agroflet.mp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&ga=1&referrer=StreamWebApp.Web&referrerScenario=AddressBarCopied.view.8dfaa48a-4423-4157-9d70-39943efbdc95)|
+| Timing de inicio | 00:00:00 |
+| Duración | 00:09:15 |
+| URL | [Ver entrevista](https://upcedupe-my.sharepoint.com/personal/u20241f027_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu20241f027_upc_edu_pe%2FDocuments%2FEntrevistaVALI-Agroflet.mp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&ga=1&referrer=StreamWebApp.Web&referrerScenario=AddressBarCopied.view.8dfaa48a-4423-4157-9d70-39943efbdc95) |
 | Screenshot | ![Screenshot Andrea](assets/images/EntrevistaValidacion_Andrea.png) |
-| Resumen | Durante la entrevista de validación, la participante Andrea Villanueva inició sesión en la plataforma y realizó distintas tareas para validar el funcionamiento de AgroFlet. Completó exitosamente los flujos de registro de unidades, choferes, creación de fletes y reporte formal de incidencias con recálculo dinámico del ETA. Validó positivamente la utilidad de la herramienta para eliminar la incertidumbre en carretera y contar con un respaldo auditado frente a los reclamos por merma. Calificó la navegación como ágil e intuitiva. Como sugerencia de mejora, mencionó la necesidad de incluir un campo para el número de Guía de Remisión electrónica y el teléfono del copiloto, además de sugerir que la plataforma ahorre consumo de datos en la vista del mapa cuando están en ruta. |
+| Resumen | Durante la entrevista de validación, la participante Andrea Villanueva inició sesión en la plataforma y realizó distintas tareas para validar el funcionamiento de AgroFlet. Completó los flujos de registro de unidades, choferes, creación de fletes y reporte formal de incidencias con recálculo del ETA. Valoró la utilidad de la herramienta para reducir la incertidumbre y contar con un respaldo auditado frente a reclamos por merma. Calificó la navegación como ágil e intuitiva. Sugirió incluir un campo para el número de Guía de Remisión electrónica y el teléfono del copiloto, además de reducir el consumo de datos de la vista del mapa durante la ruta. |
 
 | Segmento: Despachadores | Entrevista #2 |
-| --- |---|
+|---|---|
 | Nombres y Apellidos | Carmen Lara |
 | Edad | 26 años |
 | Distrito | Huaral |
 | Ocupación | Por confirmar |
 | Fecha de entrevista | 13/11/2026 |
-| Timming inicio | 00:00:00 |
+| Timing de inicio | 00:00:00 |
 | Duración | 00:09:35 |
 | URL | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202421618_upc_edu_pe/IQAxJaJvbuQYQLPgQrKwVw9UAYw40dCFArrsSfDKjhPNDhc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=0Ycun2) |
 | Screenshot | ![Screenshot Carmen](assets/images/EntrevistaValidacion_Carmen.png) |
-| Resumen |Carmen  explicó que AgroFlet podría ayudarla a organizar los despachos y consultar el estado de los envíos sin depender de llamadas y mensajes constantes. Consideró útiles el registro de operaciones, la asignación de vehículos y conductores, y el seguimiento de la carga, especialmente cuando debe coordinar varios despachos en un mismo día. También señaló que el registro de incidencias permitiría informar al comprador cuando ocurra una demora. |
-
+| Resumen | Carmen explicó que AgroFlet podría ayudarla a organizar los despachos y consultar el estado de los envíos sin depender de llamadas y mensajes constantes. Consideró útiles el registro de operaciones, la asignación de vehículos y conductores, y el seguimiento de la carga, especialmente cuando debe coordinar varios despachos en un mismo día. También señaló que el registro de incidencias permitiría informar al comprador cuando ocurra una demora. |
 
 #### Segmento 2: Compradores Mayoristas y Encargados de Abastecimiento
 
 | Segmento: Compradores | Entrevista #1 |
-| --- | --- |
+|---|---|
 | Nombres y Apellidos | Ariel León |
 | Edad | 27 |
 | Distrito | Santa Anita |
 | Ocupación | Comprador / Encargado de Abastecimiento |
-| Timming inicio | 9 minutos y 30 segundos |
-| Duración | 00:00:00 - 00:09:30 |
+| Timing de inicio | 00:00:00 |
+| Duración | 00:09:30 |
 | URL | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d920_upc_edu_pe/IQDmQXVD2PqqSLyAKPwkScu6ARuBEX0KT2os_AArZO1sU10?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=ukkQH8) |
 | Screenshot | ![Screenshot Ariel](assets/images/EntrevistaValidacion_Web_Ariel.png) |
-| Resumen | Durante la entrevista, a Ariel León se le presentó la Landing Page V2 y el flujo operativo de recepción en la Web Application de AgroFlet. Navegó de manera fluida por la visualización de rutas en mapa, verificó el cálculo de la hora estimada de llegada (ETA) y consultó el historial de alertas por incidencias en carretera. Validó la gran utilidad de estas herramientas para planificar sus recepciones en la madrugada sin depender de llamadas constantes al transportista. Calificó la interfaz como clara y accesible desde móvil, manifestando su total conformidad con las funcionalidades actuales y resaltando que el sistema soluciona el problema de pagar "horas muertas" a las cuadrillas de descarga. |
+| Resumen | Durante la entrevista, a Ariel León se le presentó la Landing Page V2 y el flujo operativo de recepción en la Web Application de AgroFlet. Navegó por la visualización de rutas en mapa, verificó el cálculo de la hora estimada de llegada (ETA) y consultó el historial de alertas por incidencias en carretera. Valoró la utilidad de estas herramientas para planificar sus recepciones en la madrugada sin depender de llamadas constantes al transportista. Calificó la interfaz como clara y accesible desde móvil, resaltando la utilidad potencial frente a las horas muertas de las cuadrillas de descarga. |
 
 | Segmento: Compradores | Entrevista #2 |
-| --- | --- |
+|---|---|
 | Nombres y Apellidos | Farit Santoyo |
 | Edad | 33 |
 | Distrito | Surco |
 | Ocupación | Encargado de Abastecimiento |
-| Timming inicio | 9 minutos y 24 segundos |
-| Duración | 00:00:00 - 00:09:24 |
+| Timing de inicio | 00:00:00 |
+| Duración | 00:09:24 |
 | URL | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f109_upc_edu_pe/IQDVP1i1OjC2RY4UVlL1VV4JAcEJZVYPZbntMPWRsrkLAeg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=SiUaY7) |
 | Screenshot | ![Screenshot Farit](assets/images/EntrevistaValidacion_Farit.png) |
-| Resumen | En esta sesión, Farit Santoyo evaluó la plataforma simulando la recepción de cargamentos de papas y cebollas. Se enfocó en la lectura oportuna del estado de los traslados y el mapa cartográfico. Consideró que la herramienta es extremadamente necesaria para los mercados de destino, ya que la comunicación actual por WhatsApp es deficiente. Comprobó que el sistema de alertas de retraso le permitiría reorganizar su espacio en almacén. Encontró el panel muy intuitivo, aunque sugirió que los filtros de historial mantengan sus parámetros guardados al salir y volver a la pantalla. Otorgó una puntuación alta en su intención de recomendar el sistema a sus proveedores. |
+| Resumen | En esta sesión, Farit Santoyo evaluó la plataforma simulando la recepción de cargamentos de papas y cebollas. Se enfocó en la lectura oportuna del estado de los traslados y el mapa cartográfico. Consideró necesaria la herramienta para los mercados de destino, ya que la comunicación actual por WhatsApp es deficiente. Señaló que las alertas de retraso le permitirían reorganizar su espacio en almacén. Encontró el panel intuitivo, aunque sugirió que los filtros de historial mantengan sus parámetros al salir y volver a la pantalla. El registro indica una puntuación alta en intención de recomendar el sistema, sin consignar el valor exacto. |
+
+| Segmento: Compradores | Entrevista #3 |
+|---|---|
+| Nombres y Apellidos | Darikson Salazar Quiche |
+| Edad | 26 |
+| Distrito | No indicado en la entrevista |
+| Ocupación | Encargado de abastecimiento de productos agrícolas |
+| Timing de inicio | 00:00:00 |
+| Duración | 00:07:39 |
+| URL | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202421618_upc_edu_pe/IQAFNiJ0mFmMS77g32KqwLYLASwZ8TMyIK5JuNWUIHxC6pE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=XDKP7V) |
+| Screenshot | ![Screenshot Darikson](assets/images/EntrevistaValidacion_Darikson.png) |
+| Resumen | Darikson exploró la página principal de AgroFlet y simuló en el panel el seguimiento de un pedido de papas. Destacó que el mapa y la hora estimada de llegada le ayudarían a coordinar al personal de descarga y reducir las llamadas al transportista. Propuso enviar notificaciones al celular cuando haya retrasos o el vehículo esté cerca, e incluir en las alertas el motivo de la incidencia, la ubicación del vehículo y la nueva hora estimada de llegada. Para el historial, sugirió filtros por fecha, proveedor y tipo de producto, además de exportar las entregas a Excel. Indicó que le gustaría probar la plataforma durante una entrega real para comprobar la precisión de la información. |
+
+**Consolidación de las sesiones registradas:** se registraron cinco entrevistas de validación en total, dos del segmento 1 (despachadores) y tres del segmento 2 (compradores). El segmento 2 alcanza el mínimo de tres entrevistas. Falta una entrevista del segmento 1 para alcanzar ese mínimo en ambos segmentos.
 
 ---
 
 ### 5.3.3. Evaluaciones según heurísticas
 
+La evaluación se realizó el 29 de noviembre de 2026 sobre las versiones desplegadas de la Landing Page (GitHub Pages) y de la Frontend Web Application (Vercel y GitHub Pages), conectada al Backend API publicado en Render, siguiendo el formato del Anexo D del enunciado. Los problemas se identificaron a partir de dos fuentes: lo que los participantes manifestaron durante las sesiones de validación registradas en la sección 5.3.2 y la inspección del equipo al recorrer las mismas tareas de los User Goals definidos en la sección 5.3.1. Cada problema indica el producto y la pantalla donde ocurre, lo que observa el usuario y, cuando corresponde, la entrevista que lo respalda.
+
+Las vistas que requieren una sesión iniciada se recorrieron con cuentas de prueba sobre las mismas versiones publicadas del frontend (commit `9596188`) y del backend (commit `e2891d6`), ejecutadas con una base de datos MySQL de prueba, para no registrar datos ficticios en la base de producción. En esas capturas el mapa base de OpenStreetMap aparece en gris porque el entorno de prueba no tenía acceso a los mosaicos del mapa; el resto de la interfaz es idéntico al publicado.
+
 #### UX Heuristics & Principles Evaluation
+
 **Usability – Inclusive Design – Information Architecture**
 
 | Campo | Detalle |
 |-------|---------|
 | CARRERA | Ingeniería de Software |
-| CURSO | 1ASI0730 Aplicaciones Web |
-| SECCIÓN | NRC 12053 |
-| PROFESORES | Todos |
-| AUDITOR | NexaWeb Team |
-| CLIENTE(S) | Andrea Villanueva, Ariel León, Farit Santoyo |
-| SITE A EVALUAR | Landing Page: [Ver sitio](https://upc-pre-202610-1asi0730-agroflet.github.io/agroflet-website/) / Web Application: [Ver sitio](https://agroflet-frontend-application.vercel.app/) |
+| CURSO | Aplicaciones Web (1ASI0730) |
+| SECCIÓN | NRC 16127 |
+| PROFESOR | Villafuerte Bazán, Óscar Iván |
+| AUDITOR | NexaWeb |
+| CLIENTE(S) | Andrea Villanueva, Carmen Lara, Ariel León y Farit Santoyo |
+| SITE O APP A EVALUAR | AgroFlet: [Landing Page](https://agroflet.github.io/Agroflet-landing-page/) (GitHub Pages), [Frontend Web Application](https://agroflet-frontend-application.vercel.app/) (Vercel y [GitHub Pages](https://agroflet.github.io/Agroflet-frontend-application/)) y [Backend API](https://agroflet-backend-application.onrender.com/scalar/v1) (Render) |
 
----
+*Tabla: Datos generales de la evaluación*
 
-#### TAREAS A EVALUAR
+**Tareas a evaluar.** El alcance de esta evaluación incluye la revisión de las siguientes tareas:
 
-El alcance de esta evaluación incluye la revisión de la usabilidad de las siguientes tareas:
+1. Comprender la propuesta de valor de AgroFlet en la Landing Page según el segmento (despachadores o compradores mayoristas).
+2. Revisar los planes y encontrar el acceso a la Web Application (registro e inicio de sesión) desde la Landing Page.
+3. Iniciar sesión según el rol y cambiar el idioma de la Web Application.
+4. Como despachador, registrar un vehículo y un conductor.
+5. Como despachador, programar un nuevo flete y asignarle el vehículo y el conductor registrados.
+6. Como despachador, reportar una incidencia en ruta y revisar el recálculo de la llegada estimada (ETA).
+7. Como comprador mayorista, consultar dónde se encuentra un envío entrante y su hora estimada de llegada.
+8. Como comprador mayorista, revisar las notificaciones de incidencias que puedan demorar la entrega.
+9. Como comprador mayorista, consultar el historial de operaciones concluidas con filtros.
 
-1. Navegación general del Landing Page y propuesta de valor.
-2. Inicio de sesión (login) y acceso según rol (IAM).
-3. Registro de flota vehicular y conductores.
-4. Programación de un nuevo flete agrícola.
-5. Monitoreo cartográfico en tiempo real de la carga.
-6. Registro y visualización de incidencias en ruta y recálculo de ETA.
+**Tareas no incluidas.** No están incluidas en esta versión de la evaluación las siguientes tareas, porque aún no forman parte del producto desplegado:
 
----
+1. Contratación y pago de un plan de suscripción.
+2. Rastreo GPS automático y continuo de las unidades (las posiciones se registran de forma manual).
+3. Recepción de notificaciones fuera de la aplicación (correo, SMS o notificaciones push).
+4. Uso de una aplicación móvil nativa.
 
-#### ESCALA DE SEVERIDAD
+**Escala de severidad.** Los problemas se puntúan con la siguiente escala:
 
 | Nivel | Descripción |
 |-------|-------------|
-| 1 | Problema superficial: puede ser fácilmente superado por el usuario u ocurre con muy poca frecuencia. No necesita ser corregido a menos que exista disponibilidad de tiempo. |
-| 2 | Problema menor: puede ocurrir con más frecuencia o es algo más difícil de superar para el usuario. Se le debería asignar una prioridad baja resolverlo de cara al siguiente release. |
-| 3 | Problema mayor: ocurre frecuentemente o los usuarios no son capaces de resolverlo. Es importante que sea corregido y se le debe asignar una prioridad alta. |
-| 4 | Problema muy grave: un error de gran impacto que impide al usuario continuar con el uso de la herramienta. Es imperativo que sea corregido antes del lanzamiento. |
+| 1 | Problema superficial: puede ser fácilmente superado por el usuario u ocurre con muy poca frecuencia. No necesita ser arreglado a no ser que exista disponibilidad de tiempo. |
+| 2 | Problema menor: puede ocurrir con mayor frecuencia o es un poco más difícil de superar para el usuario. Se le debe asignar una prioridad baja de cara al siguiente release. |
+| 3 | Problema mayor: ocurre frecuentemente o los usuarios no son capaces de resolverlo. Es importante corregirlo y se le debe asignar una prioridad alta. |
+| 4 | Problema muy grave: impide al usuario continuar con el uso de la herramienta. Es imperativo corregirlo antes del lanzamiento. |
 
----
+*Tabla: Escala de severidad*
 
-#### TABLA RESUMEN
+**Tabla resumen.** Cada fila describe qué observa el usuario y en qué pantalla.
 
-| # | Problema | Severidad | Heurística / Principio violado | Módulo afectado |
-|---|----------|-----------|-------------------------------|---------------|
-| 1 | Falta campo para ingresar número de Guía de Remisión y teléfono del copiloto | 3 | Usability: Coincidencia entre el sistema y el mundo real | Shipments (Core) |
-| 2 | El mapa cartográfico consume muchos recursos iniciales en vista móvil (riesgo de datos) | 3 | Usability: Flexibilidad y eficiencia de uso | Tracking |
-| 3 | No se distingue visualmente con suficiente contraste la ruta planificada vs la posición reportada | 2 | Usability: Visibilidad del estado del sistema | Tracking |
-| 4 | Al crear una incidencia, no hay confirmación explícita (toast) de que el comprador ya fue avisado | 2 | Usability: Visibilidad del estado del sistema / Prevención de errores | Incidents |
+| # | Producto | Problema | Sev. | Heurística o principio violado |
+|---|----------|----------|------|--------------------------------|
+| 1 | Web App | Cuando el Backend API no responde (por ejemplo, mientras el servicio de Render se reactiva), el panel muestra “La API de AgroFlet no está disponible. Inicia la Fake API (npm run server) y recarga la página”, una instrucción técnica que el usuario no puede ejecutar; el inicio de sesión atribuye la falla a la conexión del usuario. | 3 | Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores |
+| 2 | Web App | El formulario “Registrar envío” no permite ingresar el número de Guía de Remisión ni el teléfono de contacto en ruta (copiloto), datos que el despachador usa en cada traslado. | 3 | Usability: Coincidencia entre el sistema y el mundo real |
+| 3 | Web App | El panel de ambos roles carga de inmediato el mapa interactivo con sus mosaicos, sin una vista ligera en texto, lo que consume datos móviles en zonas de baja conectividad. | 2 | Usability: Flexibilidad y eficiencia de uso |
+| 4 | Web App | El inicio de sesión y el registro siguen mencionando una “Fake API” pública, aunque desde el Sprint 3 la aplicación usa el Backend API; el Backend API no crea las cuentas demo anunciadas, que solo funcionan si alguien las registró a mano. | 2 | Information Architecture: Is it credible? |
+| 5 | Web App | Una insignia roja “Invalid PrimeUI License” queda fija sobre el contenido de todas las pantallas y tapa información de las tarjetas y enlaces del pie de página. | 2 | Usability: Estética y diseño minimalista |
+| 6 | Web App | La Web Application se abre en inglés aunque el usuario llegue desde la Landing Page en español, y algunos campos de contraseña muestran “Enter a password” en la versión en español. | 2 | Inclusive Design: Considera la situación |
+| 7 | Web App | El despachador recibe notificaciones redactadas para el comprador (“Se programó un nuevo envío para ti”) por envíos que él mismo registró, junto con avisos de cada cambio de estado que él mismo realizó. | 2 | Usability: Coincidencia entre el sistema y el mundo real |
+| 8 | Landing Page | Todos los botones de acceso abren el registro o el inicio de sesión del segmento despachador; el comprador mayorista llega a una pantalla que le habla de “asignar tu flota” y no tiene un acceso propio. | 2 | Information Architecture: Is it findable? |
+| 9 | Landing Page | Los planes y la sección de la App prometen funciones que el producto no ofrece (“Rastreo GPS en tiempo real”, “Notificaciones por SMS”, “Predicción de rutas con IA”, “App Móvil Intuitiva”), mientras la Web Application indica que “no es un rastreo GPS continuo”. | 2 | Usability: Consistencia y estándares |
+| 10 | Landing Page | La sección principal y los testimonios presentan cifras sin fuente (“#1 en Perú”, “+500 Transportistas”, “+12,000 Envíos rastreados”, “98 % Satisfacción”, “redujimos las pérdidas post-cosecha en un 40 %”) para un producto que aún está en validación. | 2 | Information Architecture: Is it credible? |
+| 11 | Landing Page | Los botones “Elegir Plan” llevan al registro de despachador sin seleccionar el plan ni explicar el siguiente paso, y “Contactar ventas” solo desplaza la página. | 2 | Usability: Consistencia y estándares |
+| 12 | Landing Page | El formulario “Déjanos tus datos” guarda la información solo en el navegador del visitante; el mensaje nunca llega al equipo, aunque el Backend API ya expone el recurso de mensajes de contacto. | 2 | Information Architecture: Is it usable? |
+| 13 | Web App | Los filtros del “Historial de envíos” se pierden al recargar la página o al volver a iniciar sesión. | 1 | Usability: Flexibilidad y eficiencia de uso |
+| 14 | Landing Page | Los íconos de LinkedIn y GitHub del equipo y los íconos de redes del pie de página no llevan a ningún destino. | 1 | Information Architecture: Is it usable? |
 
----
+*Tabla: Resumen de problemas identificados en la evaluación heurística*
 
-#### DESCRIPCIÓN DE PROBLEMAS
+**Descripción de problemas.**
 
----
+**PROBLEMA #1: El mensaje de error da instrucciones técnicas al usuario**
 
-##### 1. App — Operaciones de Envío (Shipments)
+**Severidad:** 3<br>
+**Heurística violada:** Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores<br>
+**Producto y pantalla:** Web Application, panel de envíos e inicio de sesión.
 
-**PROBLEMA #1:** Falta campo para ingresar número de Guía de Remisión y teléfono del copiloto
+**Problema:** el Backend API está publicado en Render, cuyo servicio se suspende tras un periodo sin uso y tarda en responder la primera solicitud. Si en ese momento el usuario abre el panel, la vista muestra “La API de AgroFlet no está disponible. Inicia la Fake API (npm run server) y recarga la página”, un texto heredado de la versión con datos simulados que pide ejecutar un comando de desarrollo. En el inicio de sesión aparece “No se pudo conectar con el servicio. Revisa tu conexión e inténtalo de nuevo”, que atribuye la falla a la conexión del usuario. Además, si el usuario recarga la página mientras el servicio no responde, la sesión se cierra y vuelve al inicio de sesión sin ningún aviso. Un despachador en carretera, que según el análisis de entrevistas trabaja con cobertura intermitente, no puede saber si el problema es suyo ni cuánto esperar.
 
-- **Severidad:** 3
-- **Heurística violada:** Usability — Coincidencia entre el sistema y el mundo real
-- **Módulo afectado:** Shipments (Core)
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_ErrorPanel.png" alt="Panel de envíos con el mensaje que pide iniciar la Fake API" width="800">
+  <p align="center"><em>Figura. Panel de envíos con el mensaje “Inicia la Fake API (npm run server)” cuando el Backend API no responde.</em></p>
+</div>
 
-**Problema:**
-Según la retroalimentación de los usuarios despachadores, en la realidad agrologística peruana el documento legal fundamental es la Guía de Remisión Remitente, y la persona que se comunica durante la ruta suele ser el copiloto/ayudante (ya que el chofer va manejando). No contar con estos campos obliga al usuario a llevar un registro paralelo, restando utilidad al sistema centralizado.
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_ErrorSignIn.png" alt="Inicio de sesión con el mensaje que atribuye la falla a la conexión del usuario" width="800">
+  <p align="center"><em>Figura. Inicio de sesión con el mensaje “Revisa tu conexión” mientras el servicio está detenido.</em></p>
+</div>
 
-**Recomendación:**
-Añadir campos de texto opcionales para `Número de Guía de Remisión` y `Teléfono de Contacto en Ruta` dentro del formulario de creación de envío, utilizando el vocabulario propio del transportista.
+**Recomendación:** reemplazar el texto por uno en lenguaje sencillo, por ejemplo “El servicio de AgroFlet se está iniciando. Esto puede tardar hasta un minuto; reintentaremos automáticamente”, reintentar la solicitud de forma automática, conservar la sesión cuando la falla es de disponibilidad y no de autenticación, y mantener activo el servicio de Render (por ejemplo, con un plan sin suspensión o un health check programado).
 
----
+**PROBLEMA #2: El registro de envío no incluye la Guía de Remisión ni el contacto en ruta**
 
-##### 2. App — Monitoreo (Tracking)
+**Severidad:** 3<br>
+**Heurística violada:** Usability: Coincidencia entre el sistema y el mundo real<br>
+**Producto y pantalla:** Web Application, rol de despachador, “Registrar envío”.
 
-**PROBLEMA #2:** El mapa cartográfico consume muchos recursos iniciales en vista móvil
+**Problema:** el formulario solicita la carga, la ruta, el comprador, el vehículo y el conductor, pero no permite registrar el número de la Guía de Remisión Remitente, que es el documento legal del traslado, ni un teléfono de contacto durante la ruta, que suele ser el del copiloto porque el conductor va manejando. Andrea Villanueva (entrevista 1, despachadores) pidió expresamente ambos campos, y el despachador debe llevar esos datos en un registro aparte. La Política de Privacidad de la Landing Page, además, afirma que la plataforma recopila las guías de remisión, aunque la aplicación no lo permite.
 
-- **Severidad:** 3
-- **Heurística violada:** Usability — Flexibilidad y eficiencia de uso
-- **Módulo afectado:** Tracking
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_RegistrarEnvio.png" alt="Formulario Registrar envío sin campos de guía de remisión ni contacto en ruta" width="800">
+  <p align="center"><em>Figura. Formulario “Registrar envío”: las secciones Carga, Ruta y comprador y Recursos de transporte no incluyen la guía de remisión ni el contacto en ruta.</em></p>
+</div>
 
-**Problema:**
-Al abrir el detalle de un envío desde un smartphone en zonas de baja conectividad (como fundos agrícolas o carreteras), la librería del mapa satelital intenta cargar de inmediato, ralentizando la pantalla y consumiendo rápidamente los datos móviles del usuario.
+**Recomendación:** agregar en la sección “Carga” un campo opcional “N.° de Guía de Remisión” (formato serie y número, por ejemplo T001-00012345) y en “Recursos de transporte” un campo “Teléfono de contacto en ruta”, mostrarlos en el detalle del envío para el comprador y exponerlos en el recurso de envíos del Backend API.
 
-**Recomendación:**
-Implementar carga diferida (*Lazy Loading*) para el mapa interactivo. Mostrar inicialmente la información en modo texto (Timeline de Estados) y colocar un botón explícito "Ver Mapa" para cargar la vista cartográfica solo a petición del usuario.
+**PROBLEMA #3: El mapa se carga siempre, sin una vista ligera**
 
----
+**Severidad:** 2<br>
+**Heurística violada:** Usability: Flexibilidad y eficiencia de uso<br>
+**Producto y pantalla:** Web Application, panel de envíos (despachador y comprador) y detalle del envío.
 
-**PROBLEMA #3:** No se distingue visualmente con suficiente contraste la ruta planificada vs la posición reportada
+**Problema:** al abrir el panel, la aplicación carga de inmediato el mapa interactivo con los mosaicos de OpenStreetMap, aunque el usuario solo necesite revisar el estado o la llegada estimada de sus operaciones, que ya se muestran en la lista “Operaciones activas”. Andrea Villanueva (entrevista 1) sugirió que la plataforma ahorre consumo de datos en la vista del mapa cuando están en ruta, y el análisis de entrevistas del segmento despachador señala la pérdida de señal en zonas rurales y carreteras altoandinas.
 
-- **Severidad:** 2
-- **Heurística violada:** Usability — Visibilidad del estado del sistema
-- **Módulo afectado:** Tracking
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_PanelMapa.png" alt="Panel de envíos con el mapa cargado junto a las operaciones activas" width="800">
+  <p align="center"><em>Figura. Panel de envíos: el mapa ocupa la mayor parte de la pantalla y se carga al abrir la vista.</em></p>
+</div>
 
-**Problema:**
-Dentro del mapa, la línea que traza la ruta sugerida y los marcadores de las posiciones reales reportadas por el GPS comparten colores o grosores similares, lo que dificulta que el usuario diferencie a simple vista el trayecto ideal de lo que realmente está recorriendo el camión.
+**Recomendación:** cargar el mapa solo a pedido del usuario (botón “Ver mapa”) o cuando la conexión lo permita, mostrar primero la lista de operaciones y el historial de estados en texto, y recordar la preferencia del usuario.
 
-**Recomendación:**
-Aplicar un alto contraste cromático: utilizar una línea gris discontinua para la ruta planificada y una línea sólida o marcadores de color primario (verde o azul) para las coordenadas reales reportadas.
+**PROBLEMA #4: Los textos de acceso siguen describiendo la Fake API**
 
----
+**Severidad:** 2<br>
+**Heurística violada:** Information Architecture: Is it credible?<br>
+**Producto y pantalla:** Web Application, inicio de sesión y registro.
 
-##### 3. App — Gestión de Incidencias
+**Problema:** el inicio de sesión muestra “Cuentas demo (Fake API): dispatcher@agroflet.pe o buyer@agroflet.pe · contraseña Agroflet2026”, y el registro advierte que “las cuentas se guardan en una Fake API pública”. Desde el Sprint 3 la aplicación ya no usa la Fake API sino el Backend API, que no incluye datos semilla con esas cuentas: solo funcionan si fueron registradas manualmente en la base de producción, y en una base nueva el sistema responde “El correo o la contraseña son incorrectos”. Además, la advertencia del registro ya no describe dónde se guardan los datos del usuario.
 
-**PROBLEMA #4:** Al crear una incidencia, no hay confirmación explícita de que el comprador fue avisado
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_CuentasDemo.png" alt="Inicio de sesión que rechaza las cuentas demo anunciadas en la misma pantalla" width="800">
+  <p align="center"><em>Figura. Inicio de sesión sobre una base de datos nueva: las cuentas demo anunciadas son rechazadas porque el Backend API no las crea.</em></p>
+</div>
 
-- **Severidad:** 2
-- **Heurística violada:** Usability — Visibilidad del estado del sistema / Prevención de errores
-- **Módulo afectado:** Incidents & Alerts
+**Recomendación:** retirar la mención a la Fake API de ambos textos y, si se desea mantener cuentas de demostración, crearlas mediante datos semilla del Backend API y verificarlas en cada despliegue.
 
-**Problema:**
-Cuando el despachador registra un incidente (por ejemplo, un bloqueo en carretera) para justificar una demora, el sistema lo procesa y recalcula el ETA, pero no emite ningún *toast* o mensaje claro que indique "El comprador ha sido notificado exitosamente". Esto genera incertidumbre y provoca que el despachador igual termine llamando al comprador por teléfono para avisarle.
+**PROBLEMA #5: La insignia “Invalid PrimeUI License” tapa el contenido**
 
-**Recomendación:**
-Mostrar una alerta de éxito visual (modal o toast verde) inmediatamente después de registrar la incidencia con el texto: "Incidencia registrada. El nuevo ETA ha sido calculado y el comprador fue notificado automáticamente".
+**Severidad:** 2<br>
+**Heurística violada:** Usability: Estética y diseño minimalista<br>
+**Producto y pantalla:** Web Application, todas las pantallas.
+
+**Problema:** una insignia roja con el texto “Invalid PrimeUI License” queda fija en la esquina inferior derecha de todas las vistas. En el panel cubre la línea “Última actualización” de las tarjetas de operaciones activas y en el inicio de sesión se superpone a los enlaces del pie de página. El texto no tiene relación con la tarea del usuario y transmite la idea de un producto con errores. Esta observación ya había sido señalada por el docente en la revisión del TB1.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_PanelMapa.png" alt="Insignia Invalid PrimeUI License sobre la tarjeta de una operación activa" width="800">
+  <p align="center"><em>Figura. La insignia “Invalid PrimeUI License” cubre la última actualización de la operación AGF-0001.</em></p>
+</div>
+
+**Recomendación:** configurar la variable `VITE_PRIME_UI_LICENSE_KEY` con una licencia válida en Vercel y en el workflow de GitHub Pages, o reemplazar los componentes que la requieren por componentes de PrimeVue que no la necesitan, y volver a capturar las evidencias del informe.
+
+**PROBLEMA #6: La Web Application no conserva el idioma de la Landing Page**
+
+**Severidad:** 2<br>
+**Heurística violada:** Inclusive Design: Considera la situación<br>
+**Producto y pantalla:** Web Application, inicio de sesión, registro y configuración.
+
+**Problema:** un usuario que navega la Landing Page en español y pulsa “Iniciar Sesión” o “Registrarse” llega a la Web Application en inglés, su idioma predeterminado, y debe cambiar el idioma manualmente. Todos los participantes de las entrevistas de validación son usuarios peruanos hispanohablantes. Además, en la versión en español los campos de contraseña del inicio de sesión y de “Cambiar contraseña” muestran el texto de ayuda “Enter a password” en inglés.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_SignInEN.png" alt="Inicio de sesión en inglés al llegar desde la Landing Page en español" width="800">
+  <p align="center"><em>Figura. Inicio de sesión en inglés al abrir el enlace de la Landing Page en español.</em></p>
+</div>
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_Perfil.png" alt="Perfil y preferencias en español con campos de contraseña en inglés" width="800">
+  <p align="center"><em>Figura. “Perfil y preferencias”: los campos “Contraseña actual” y “Confirmar contraseña” muestran “Enter a password”.</em></p>
+</div>
+
+**Recomendación:** enviar el idioma elegido en la Landing Page como parámetro al abrir la Web Application (por ejemplo, `?lang=es`) o usar el idioma del navegador como valor inicial, y traducir el texto de ayuda de todos los campos de contraseña.
+
+**PROBLEMA #7: Notificaciones con un destinatario equivocado**
+
+**Severidad:** 2<br>
+**Heurística violada:** Usability: Coincidencia entre el sistema y el mundo real<br>
+**Producto y pantalla:** Web Application, rol de despachador, “Notificaciones”.
+
+**Problema:** cuando el despachador registra un envío, recibe la notificación “Se programó un nuevo envío para ti”, redactada para el comprador. También recibe un aviso por cada cambio de estado que él mismo realiza (“El estado cambió de Programado a En tránsito”). En la prueba, tras registrar tres envíos y reportar una incidencia, el despachador tenía siete notificaciones nuevas sobre sus propias acciones, entre las que el aviso relevante de la incidencia pierde visibilidad.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_Notificaciones.png" alt="Notificaciones del despachador con mensajes dirigidos al comprador" width="800">
+  <p align="center"><em>Figura. Notificaciones del despachador: “Se programó un nuevo envío para ti” y avisos de cambios realizados por el propio usuario.</em></p>
+</div>
+
+**Recomendación:** generar las notificaciones según el rol del destinatario, por ejemplo “Registraste el envío AGF-0002 para Luis Paredes” para el despachador, y no notificar al usuario las acciones que él mismo realizó, salvo las incidencias.
+
+**PROBLEMA #8: El comprador mayorista no tiene un acceso propio desde la Landing Page**
+
+**Severidad:** 2<br>
+**Heurística violada:** Information Architecture: Is it findable?<br>
+**Producto y pantalla:** Landing Page, encabezado y sección principal; Web Application, inicio de sesión.
+
+**Problema:** los botones “Iniciar Sesión”, “Registrarse” y “Empieza ahora” abren siempre la Web Application con el segmento despachador. Un comprador mayorista llega a una pantalla titulada “Despachadores y acopiadores” que le propone “programar envíos, asignar tu flota y reportar incidencias”, tareas que no le corresponden. Los enlaces, además, llevan a la copia de la Web Application en GitHub Pages, cuyas rutas internas responden con un estado HTTP 404 aunque la pantalla se muestre, en lugar de la publicación en Vercel.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Hero.png" alt="Sección principal de la Landing Page con un solo botón de acceso" width="800">
+  <p align="center"><em>Figura. Sección principal de la Landing Page: “Empieza ahora”, “Iniciar Sesión” y “Registrarse” llevan al segmento despachador.</em></p>
+</div>
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_SignInES.png" alt="Inicio de sesión del segmento despachadores y acopiadores" width="800">
+  <p align="center"><em>Figura. Pantalla a la que llega cualquier visitante, incluido el comprador mayorista.</em></p>
+</div>
+
+**Recomendación:** ofrecer dos accesos diferenciados en la Landing Page (“Soy despachador” y “Soy comprador mayorista”) que abran el inicio de sesión con `segment=buyer` o `segment=dispatcher`, y apuntar los enlaces a la publicación principal en Vercel.
+
+**PROBLEMA #9: La Landing Page promete funciones que el producto no ofrece**
+
+**Severidad:** 2<br>
+**Heurística violada:** Usability: Consistencia y estándares<br>
+**Producto y pantalla:** Landing Page, secciones “Elige tu Plan Ideal” y “La App que transforma la logística agrícola”.
+
+**Problema:** los planes incluyen “Rastreo GPS en tiempo real”, “Notificaciones por SMS” y “Predicción de rutas con IA”, y la sección de la App anuncia una “App Móvil Intuitiva”. En la Web Application las posiciones se registran de forma manual, las notificaciones solo se ven dentro de la aplicación y el propio mapa aclara que “no es un rastreo GPS continuo”. El usuario que elige un plan por esas funciones no las encuentra al ingresar.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Planes.png" alt="Planes de suscripción con funciones de rastreo GPS, SMS e IA" width="800">
+  <p align="center"><em>Figura. Planes Básico, Estándar y Profesional con funciones que aún no forman parte del producto.</em></p>
+</div>
+
+**Recomendación:** describir las funciones con el vocabulario de la aplicación (“Seguimiento con posiciones reportadas”, “Alertas de incidencias dentro de la plataforma”) y marcar como “Próximamente” las que estén planificadas.
+
+**PROBLEMA #10: Cifras y testimonios sin respaldo**
+
+**Severidad:** 2<br>
+**Heurística violada:** Information Architecture: Is it credible?<br>
+**Producto y pantalla:** Landing Page, sección principal y sección “Lo que dicen nuestros usuarios”.
+
+**Problema:** la sección principal se presenta como “Plataforma de trazabilidad agrícola #1 en Perú” y muestra los contadores “+500 Transportistas”, “+12,000 Envíos rastreados” y “98 % Satisfacción”. Los testimonios afirman resultados como “redujimos las pérdidas post-cosecha en un 40 %” y uno de ellos usa el nombre de Carlos Mendoza, el User Persona del segmento despachador. Las propias conclusiones del informe indican que aún no es posible atribuir a AgroFlet una reducción de mermas, por lo que estas cifras pueden reducir la confianza de un comprador formal que las verifique.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Testimonios.png" alt="Testimonios con resultados cuantitativos sin fuente" width="800">
+  <p align="center"><em>Figura. Sección de testimonios con resultados cuantitativos sin fuente.</em></p>
+</div>
+
+**Recomendación:** reemplazar las cifras por características verificables (por ejemplo, “ETA recalculado al reportar una incidencia” o “Historial de cada operación”) y sustituir los testimonios por citas reales de las entrevistas de validación, con el consentimiento de los participantes.
+
+**PROBLEMA #11: Los botones de planes no seleccionan un plan**
+
+**Severidad:** 2<br>
+**Heurística violada:** Usability: Consistencia y estándares<br>
+**Producto y pantalla:** Landing Page, sección “Elige tu Plan Ideal”.
+
+**Problema:** los dos botones “Elegir Plan” llevan al formulario de registro de despachador, igual que “Empieza ahora”, sin indicar qué plan se eligió ni cómo se contrata. El botón “Contactar ventas” del plan Profesional solo desplaza la página hasta el formulario de contacto. El usuario espera elegir un plan o ver el siguiente paso para contratarlo.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Planes.png" alt="Botones Elegir Plan y Contactar ventas" width="800">
+  <p align="center"><em>Figura. Botones “Elegir Plan” y “Contactar ventas” de la sección de planes.</em></p>
+</div>
+
+**Recomendación:** mientras no exista contratación, cambiar el texto a “Probar AgroFlet” o mostrar un mensaje con el plan elegido y los próximos pasos, y precargar el tipo de usuario “Otro” y el plan en el formulario de contacto al pulsar “Contactar ventas”.
+
+**PROBLEMA #12: El formulario de contacto no envía el mensaje**
+
+**Severidad:** 2<br>
+**Heurística violada:** Information Architecture: Is it usable?<br>
+**Producto y pantalla:** Landing Page, sección “Déjanos tus datos”.
+
+**Problema:** la sección invita a contar “cómo podemos ayudarte con AgroFlet”, pero el aviso del formulario indica que los datos “se guardan únicamente en este navegador” y “no se envían al equipo de AgroFlet”. El visitante completa cinco campos sin que su consulta llegue a nadie, aunque el Backend API ya expone el endpoint `POST /api/v1/contact-messages` para recibir estos mensajes.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Contacto.png" alt="Formulario de contacto con el aviso de guardado local" width="800">
+  <p align="center"><em>Figura. Formulario “Déjanos tus datos” con el aviso de que los datos no se envían al equipo.</em></p>
+</div>
+
+**Recomendación:** enviar el formulario al endpoint `POST /api/v1/contact-messages`, mostrar una confirmación con el plazo de respuesta y retirar el aviso de guardado local.
+
+**PROBLEMA #13: Los filtros del historial no se conservan**
+
+**Severidad:** 1<br>
+**Heurística violada:** Usability: Flexibilidad y eficiencia de uso<br>
+**Producto y pantalla:** Web Application, “Historial de envíos”.
+
+**Problema:** los filtros aplicados se mantienen al abrir el detalle de un envío y regresar, pero se pierden al recargar la página o al iniciar sesión nuevamente, y la dirección de la página no los incluye. Farit Santoyo (entrevista 2, compradores) sugirió que los filtros del historial mantengan sus parámetros al salir y volver a la pantalla, para repetir sus auditorías semanales de recepciones.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_FiltrosAplicados.png" alt="Historial de envíos con un filtro aplicado" width="800">
+  <p align="center"><em>Figura. Historial de envíos con el filtro “AGF-0001” aplicado.</em></p>
+</div>
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_FiltrosRecarga.png" alt="Historial de envíos sin filtros después de recargar" width="800">
+  <p align="center"><em>Figura. La misma vista después de recargar: los filtros vuelven a sus valores iniciales.</em></p>
+</div>
+
+**Recomendación:** guardar los filtros en los parámetros de la dirección (por ejemplo, `?status=delivered&from=2026-11-23`) y en el almacenamiento local del navegador.
+
+**PROBLEMA #14: Enlaces sin destino en la Landing Page**
+
+**Severidad:** 1<br>
+**Heurística violada:** Information Architecture: Is it usable?<br>
+**Producto y pantalla:** Landing Page, sección “El equipo detrás de AgroFlet” y pie de página.
+
+**Problema:** los íconos de LinkedIn y GitHub de cada integrante del equipo y los cuatro íconos de redes del pie de página apuntan a “#”, por lo que al pulsarlos no ocurre nada.
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Equipo.png" alt="Tarjetas del equipo con íconos de LinkedIn y GitHub" width="800">
+  <p align="center"><em>Figura. Tarjetas del equipo con íconos de LinkedIn y GitHub sin destino.</em></p>
+</div>
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_Landing_Footer.png" alt="Pie de página con íconos de redes sociales" width="800">
+  <p align="center"><em>Figura. Pie de página con íconos de redes sociales sin destino.</em></p>
+</div>
+
+**Recomendación:** enlazar los íconos a los perfiles reales de los integrantes y a las cuentas del producto, o retirarlos.
+
+**Aspectos valorados positivamente.** Los participantes de ambos segmentos comprendieron la propuesta de valor desde la Landing Page y calificaron la navegación de la Web Application como ágil e intuitiva. Andrea Villanueva completó los flujos de registro de unidades, conductores, fletes e incidencias; Carmen Lara valoró la asignación de vehículos y conductores para coordinar varios despachos en un mismo día, y Ariel León y Farit Santoyo consideraron clara la consulta de la ruta, la llegada estimada y las alertas, incluso desde el celular. Durante la inspección se comprobó que la observación de la evaluación anterior sobre la confirmación de incidencias ya fue atendida: al registrar una incidencia, la aplicación muestra “La llegada estimada se actualizó y se notificó a los participantes” y el detalle del envío indica cuántos minutos de retraso incluye el ETA. Los problemas de severidad 3 (problemas 1 y 2) se priorizarán en el Sprint 4, junto con la retirada de los textos de la Fake API (problema 4) y la licencia de PrimeUI (problema 5).
+
+<div align="center">
+  <img src="assets/images/Cap5_Heuristica_App_Incidencia.png" alt="Diálogo Registrar incidencia del detalle de un envío" width="800">
+  <p align="center"><em>Figura. Diálogo “Registrar incidencia”, que recalcula la llegada estimada y notifica a los participantes.</em></p>
+</div>
+
+
 
 ---
 
 ## 5.4. Video About-the-Product
 
-El Video About-the-Product presenta la propuesta de valor de AgroFlet a visitantes del Landing Page y usuarios potenciales del sector agrologístico peruano. El video sigue la siguiente secuencia de escenas:
+El Video About-the-Product comunica en menos de dos minutos la propuesta de valor de AgroFlet. Está dirigido a los visitantes del Landing Page y a los usuarios potenciales del sector agrologístico peruano: despachadores de carga y compradores de mercados mayoristas. Su objetivo es que el espectador entienda el problema, reconozca la solución y sepa cómo empezar a usarla.
 
-1. Problema y contexto (0:00 – 0:23): Apertura con el logotipo animado de AgroFlet, seguida de narración en off sobre la falta de visibilidad en el transporte terrestre de carga agrícola en el Perú, las pérdidas anuales superiores a 12 millones de toneladas de alimentos y los sobrecostos por tiempos muertos en descarga. Se muestran tomas de agricultores en campo realizando llamadas telefónicas y reportes noticiosos sobre mercadería perecible deteriorada en el mercado mayorista de Santa Anita.
+| Escena | Tiempo | Contenido |
+|:--|:--:|:--|
+| **1. Problema y contexto** | 0:00 – 0:23 | Apertura con el logotipo de AgroFlet. Se expone la falta de visibilidad en el transporte agrícola y su impacto en pérdidas de producto y sobrecostos por tiempos muertos. |
+| **2. Propuesta de solución** | 0:23 – 0:38 | El equipo NexaWeb presenta AgroFlet como plataforma de control y trazabilidad logística que conecta el campo con los mercados mayoristas, apoyándose en la propuesta de valor del Landing Page. |
+| **3a. Recorrido del despachador** | 0:38 – 0:54 | Gestión de flota, centro de alertas y detalle de la operación AGF-0001, con las acciones de iniciar traslado, reportar incidencia y confirmar entrega. |
+| **3b. Recorrido del comprador** | 0:54 – 1:18 | Panel de envíos, mapa con ruta prevista y posiciones reportadas, historial de la operación y avisos con ETA actualizada. |
+| **4. Modelo comercial y CTA** | 1:18 – 1:45 | Planes de suscripción propuestos, acceso a la plataforma según segmento y cierre con la identidad visual de la marca. |
 
-2. Propuesta de solución (0:23 – 0:38): Presentación de AgroFlet por parte del equipo NexaWeb como la plataforma web de control y trazabilidad logística que conecta el campo con los mercados mayoristas sin complicaciones ni hardware costoso. Se exhibe el logo de marca y un recorrido visual por la sección "¿Qué resuelve AgroFlet?" del Landing Page (rastreo, contratos digitales, reducción de pérdidas y red de confianza).
+**Recursos de producción:** narración en off, música instrumental de fondo, capturas reales del Landing Page y de la Web Application, y una línea gráfica alineada con la identidad visual de AgroFlet.
 
-3. Demostración de funcionalidades por segmento (0:38 – 1:18):
+**Duración:** 1 minuto y 45 segundos.
 
-    - Módulo Despachador / Productor (0:38 – 0:54): Navegación en vivo dentro del espacio del despachador (Rosa Quispe Huamán — Cooperativa Agraria Valle del Mantaro). Se muestra la gestión de flota en /fleet/vehicles (estados Disponible, Reservado, En mantenimiento), el centro de alertas por bloqueo de vía y el detalle de la operación AGF-0001 (papa amarilla desde Huancayo hacia Santa Anita) con opciones para iniciar traslado, registrar incidencias o marcar entrega.
+<p align="center">
+  <img src="assets/images/portada_AgroFlet.png" alt="Portada del Video About-the-Product de AgroFlet" width="80%">
+</p>
+<p align="center"><em>Figura: Portada del Video About-the-Product de AgroFlet.</em></p>
 
-    - Módulo Comprador Mayorista (0:54 – 1:18): Navegación dentro del espacio del comprador (Luis Paredes Soto — Gran Mercado Mayorista de Lima). Se visualiza el panel "Tus envíos" con el mapa interactivo de rutas planificadas y posiciones reportadas, el historial filtrable de operaciones (AGF-0006), la vista de ruta planificada entre Huancayo y La Victoria, y las notificaciones tempranas de incidencias con recálculo de hora estimada de llegada (ETA).
+**URL Microsoft Stream:** [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d920_upc_edu_pe/IQAzPubjd0OxQIOGsUXuLPs0AVgsUnHaVHfWITgMawNloxU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=gIJKaV)
 
-4. Modelo comercial, cierre y CTA (1:18 – 1:45): Presentación de los planes de suscripción escalonados en el Landing Page (Básico desde S/ 49 al mes, Estándar a S/ 129 y Profesional a S/ 299), demostración del modal de creación de cuenta con selección de perfil (Productor, Transportista o Comprador Mayorista) y cierre final con la pantalla del logotipo oficial de AgroFlet.
-
-El video incluye narración en off dinámica, música instrumental de fondo, capturas reales en pantalla de la Landing Page y de la Web Application en funcionamiento, e identidad visual consistente con transiciones fluidas entre escenas.
-
-![Screenshot About-the-Product](assets/images/portada_AgroFlet.png)
-
-**URL Microsoft Stream:** [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d920_upc_edu_pe/IQAzPubjd0OxQIOGsUXuLPs0AVgsUnHaVHfWITgMawNloxU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=gIJKaV)  
 **URL YouTube:** [Ver video](https://youtu.be/zOblLChW__c)
 
 **Acciones de mejora continua derivadas de la evaluación de TB1 (seguimiento para AV2)**

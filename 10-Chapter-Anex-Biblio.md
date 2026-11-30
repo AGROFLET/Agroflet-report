@@ -1,6 +1,33 @@
 # Anexos
 
-Repositorio de landing page:  https://agroflet.github.io/Agroflet-landing-page/
+### Anexo A. URLs de Despliegue del Producto
+
+| Producto | URL |
+|---|---|
+| Frontend Web Application desplegado | https://agroflet.github.io/Agroflet-frontend-application/ |
+| Landing Page | https://agroflet.github.io/Agroflet-landing-page/ |
+
+<!-- pagebreak -->
+
+### Anexo B. Credenciales de Prueba
+
+| Segmento | Email | Contraseña |
+|---|---|---|
+| Medianos productores | dispatcher@agroflet.pe | Agroflet2026 |
+| Compradores mayoristas | buyer@agroflet.pe | Agroflet2026 |
+
+<!-- pagebreak -->
+
+### Anexo C. Videos de Exposiciones
+
+| Entrega | Título del video | Enlace |
+|---|---|---|
+| AV1 | upc-pre-202620-1asi0730-16127-Agroflet-expo-av1 | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d920_upc_edu_pe/IQDigde3NcnsTKyIsX1Jrol1AcQpFctiUiz-wUkz7mFBT38?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=a4eDv5) |
+| AV2 | upc-pre-202620-1asi0730-16127-Agroflet-expo-av2 | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d920_upc_edu_pe/IQBgItH2uByATqi2e1wPa0K2Ad5K2p1-SQh_uMid9bf5_IU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=nPzyRk) |
+| TB1 | upc-pre-202620-1asi0730-16127-Agroflet-expo-tb1 | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f027_upc_edu_pe/IQCTKJ6M9pLERZPbIKbPafAzATU8g31fPgAdVP4xVT5EIBY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=LkYJIU) |
+| TB2 | upc-pre-202620-1asi0730-16127-Agroflet-expo-tb2 | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f027_upc_edu_pe/IQDKyJOcIsBrQ542looPhPRUAet8cgkYH0y7LWxEOlo9dIk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=hu3OLQ) |
+
+<!-- pagebreak -->
 
 # Bibliografía
 
