@@ -1402,9 +1402,24 @@ El informe AV2 registra el backend desplegado en Render, registros de arranque y
 <p align="center"><em>Nota. Registros de arranque del backend en Production, puerto 10000.</em></p>
 
 <p align="center">
+
   <img src="assets/images/ESCALARRRR.png" alt="Documentación interactiva Scalar de AgroFlet Platform API" width="700">
 </p>
 <p align="center"><em>Nota. Documentación interactiva Scalar de AgroFlet Platform API.</em></p>
+
+  <img src="./assets/images/RENDER2.png" width="700" alt="Backend de AgroFlet en estado Live">
+</p>
+<p align="center"><em>Nota. Servicio de AgroFlet desplegado mediante Docker en Render, vinculado a la rama main y con estado Live.</em></p>
+
+<p align="center">
+  <img src="./assets/images/RENDER3.png" width="700" alt="Registros de ejecución del backend">
+</p>
+<p align="center"><em>Nota. Registros del despliegue exitoso y arranque del backend en el entorno Production, escuchando en el puerto 10000.</em></p>
+
+<p align="center">
+  <img src="./assets/images/ESCALARRRR.png" width="700" alt="Documentación de AgroFlet Platform API en Scalar">
+</p>
+<p align="center"><em>Nota. Documentación interactiva en Scalar que muestra la dirección del servidor en Render, la autenticación Bearer JWT y los endpoints de seguimiento, envíos y Health Checks.</em></p>
 
 #### 5.2.3.6. Services Documentation Evidence for Sprint Review
 
@@ -1750,6 +1765,7 @@ El equipo confirma la conexión frontend–backend. La demostración final debe 
 
 **Evidencia visual de ejecución integrada (Frontend + RESTful API en Render):**
 
+
 <p align="center">
   <img src="assets/images/Cap5_Sprint4_Exec_01_Landing.png" alt="Landing Page v2 con acceso por segmento" width="700">
 </p>
@@ -1861,6 +1877,36 @@ El trabajo se organizó en cinco paquetes equilibrados de seis archivos. La divi
 
 ---
 
+**Christoper Steven Rivas Castillo**
+
+![Contribuciones de Christoper Rivas](assets/images/COMMITS1.png)
+
+*Nota. El perfil CODERT0PH registra 111 commits, 2953 líneas añadidas y 1990 líneas eliminadas en el periodo mostrado.*
+
+**Bernie Aarón Rivas Méndez**
+
+![Contribuciones de Bernie Rivas](assets/images/COMMITS2.png)
+
+*Nota. El perfil ARivas3008 registra 74 commits, 1784 líneas añadidas y 674 líneas eliminadas en el periodo mostrado.*
+
+**Jose Alejandro Tello Lima**
+
+![Contribuciones de Jose Tello](assets/images/COMMITS3.png)
+
+*Nota. El perfil j4ndrow registra 39 commits, 1606 líneas añadidas y 656 líneas eliminadas en el periodo mostrado.*
+
+**César Alejandro Alca Morán**
+
+![Contribuciones de César Alca](assets/images/COMMITS4.png)
+
+*Nota. El perfil almocesar-cell registra 27 commits, 399 líneas añadidas y 48 líneas eliminadas en el periodo mostrado.*
+
+**Adriano Samir Centeno León**
+
+![Contribuciones de Adriano Centeno](assets/images/COMMITS5.png)
+
+
+*Nota. El perfil Adri11-dk registra 17 commits, 240 líneas añadidas y 96 líneas eliminadas en el periodo mostrado.*
 ## 5.3. Validation Interviews
 
 ### 5.3.1. Diseño de Entrevistas de Validación
