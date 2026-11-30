@@ -1,21 +1,22 @@
 # Capítulo I: Introducción
 
-En el presente capítulo se introduce el perfil de la startup AgroFlet, detallando su identidad, propósito y visión estratégica dentro del ecosistema tecnológico y agroalimentario peruano.
+En el presente capítulo se introduce el perfil de la startup AgroFlet, detallando su identidad, propósito y visión estratégica dentro del ecosistema tecnológico y agroalimentario peruano. Asimismo, se delimita la problemática que motiva la solución, se establecen los objetivos y restricciones del proyecto y se caracterizan los segmentos de usuarios a los cuales se dirige la propuesta.
 
 ## 1.1. Startup Profile
 
-Esta sección tiene como objetivo presentar de manera estructurada la naturaleza del proyecto, su propuesta de valor, así como los principios que orientan su desarrollo. A continuación, se describe la startup, su misión, visión y el contexto del mercado en el que busca posicionarse como una solución innovadora para la trazabilidad logística de alimentos.
+Esta sección tiene como objetivo presentar de manera estructurada la naturaleza del proyecto, su propuesta de valor y los principios que orientan su desarrollo. A continuación, se describe la startup, su misión, visión y el contexto del mercado en el que busca posicionarse como una solución de coordinación y trazabilidad logística de alimentos.
 
 ### 1.1.1. Descripción de la Startup
-AgroFlet es una startup tecnológica peruana que está orientada a transformar la visibilidad, el control y la trazabilidad del transporte terrestre de alimentos a nivel nacional. Su propuesta de valor se centra en el monitoreo digital de productos agrícolas y alimentos perecibles como tubérculos, frutas, hortalizas, granos y otros productos que requieren seguimiento continuo durante su traslado desde las zonas de producción hasta los centros de distribución y comercialización.
 
-Nuestro país, Perú, cuenta con una gran diversidad agroproductiva de la región. Según el Instituto Nacional de Estadística e Informática (INEI, 2023), la actividad agropecuaria representa aproximadamente el 6 % del Producto Bruto Interno (PBI) nacional y ocupa a más del 28 % de la Población Económicamente Activa (PEA) en zonas rurales. Sin embargo, la cadena logística que conecta la producción con el consumo sigue siendo altamente informal, fragmentada y opaca. El Ministerio de Transportes y Comunicaciones (MTC, 2022) estima que más del 70 % del transporte de carga agrícola se realiza sin sistemas de seguimiento ni trazabilidad digital, lo que genera pérdidas económicas significativas, retrasos no reportados y baja capacidad de respuesta ante incidencias en ruta.
+AgroFlet es una iniciativa tecnológica peruana orientada a mejorar la visibilidad, el control y la trazabilidad del transporte terrestre de alimentos a nivel nacional. Su propuesta de valor se centra en la gestión digital de los envíos de productos agrícolas y alimentos perecibles, como tubérculos, frutas, hortalizas y granos, durante su traslado desde las zonas de producción hasta los centros de distribución y comercialización.
 
-Ante este escenario, AgroFlet propone una plataforma web de monitoreo y gestión logística que centraliza en tiempo casi real la información de cada operación de transporte: el tipo de alimento trasladado, el origen y destino del envío, la hora de salida, la fecha estimada de llegada, la ubicación actual de la unidad y las incidencias que puedan afectar el recorrido. De esta manera, los actores de la cadena —productores, empresas transportistas, compradores mayoristas y gestores logísticos— pueden tomar decisiones informadas, reducir pérdidas y mejorar la eficiencia operativa.
+El Perú cuenta con una diversidad agroproductiva que comprende unidades agrícolas de distinta escala, organizadas en contextos territoriales y comerciales heterogéneos. Los resultados de la Encuesta Nacional Agropecuaria recopilados por el Instituto Nacional de Estadística e Informática (INEI, 2023) permiten caracterizar a las pequeñas y medianas unidades agropecuarias en aspectos como el tamaño de sus explotaciones y sus condiciones productivas. Asimismo, el Anuario Estadístico 2022 del Ministerio de Transportes y Comunicaciones (MTC, 2023) proporciona información sobre el transporte terrestre y la infraestructura de comunicaciones. Estas publicaciones permiten contextualizar la actividad agrícola y el transporte nacional, aunque no cuantifican específicamente el uso de plataformas de seguimiento en los despachos agrícolas.
 
-La propuesta de AgroFlet tiene coherencia con las tendencias globales en *agri-tech* y *logistics-tech*. Según el informe de la Organización de las Naciones Unidas para la Alimentación y la Agricultura (FAO, 2022), la digitalización de las cadenas de valor agrícolas puede reducir hasta en un 15 % las pérdidas postcosecha asociadas a problemas logísticos, lo que en el contexto peruano representaría un ahorro económico de cientos de millones de soles anuales. Por su parte, Deloitte (2023) señala que las plataformas de trazabilidad logística en países en desarrollo están creciendo a una tasa anual compuesta (CAGR) superior al 18 %, impulsadas por la demanda de transparencia en la cadena de suministro.
+Ante este escenario, AgroFlet propone una plataforma web de monitoreo y gestión logística que centraliza la información de cada operación: tipo de alimento trasladado, origen y destino, fecha y hora de salida, llegada estimada, última posición reportada e incidencias que puedan afectar el recorrido. Los despachadores y compradores autorizados pueden consultar los registros correspondientes a sus operaciones, coordinar sus actividades y disponer de información para afrontar contingencias. La reducción de pérdidas y la mejora de la eficiencia operativa constituyen beneficios esperados que deberán medirse en condiciones reales de uso.
 
-AgroFlet se posiciona inicialmente en el mercado peruano con foco en las principales rutas agrícolas del país —Sierra-Costa y Costa-Lima Metropolitana—, con potencial de escalamiento a nivel regional en el mediano plazo. La plataforma está diseñada para ser accesible desde dispositivos de escritorio y móvil, con una interfaz adaptable que prioriza la simplicidad operativa para usuarios con distintos niveles de alfabetización digital.
+La propuesta se enmarca en la aplicación de tecnologías digitales a los sistemas agroalimentarios. La Organización de las Naciones Unidas para la Alimentación y la Agricultura (FAO, 2022) analiza el potencial de la automatización y de las tecnologías digitales para mejorar la actividad agrícola, así como las barreras que dificultan su adopción por los pequeños productores. Desde la perspectiva logística, el índice de desempeño logístico de Arvis et al. (2023) proporciona un marco de evaluación de factores como la infraestructura, el seguimiento de los envíos y la puntualidad. Estas contribuciones respaldan la pertinencia de estudiar soluciones de coordinación digital, sin demostrar por sí solas resultados económicos atribuibles a AgroFlet.
+
+AgroFlet se orienta inicialmente al mercado peruano, con énfasis en los corredores agrícolas que conectan las zonas productoras de la sierra y la costa con Lima Metropolitana y otros centros de distribución. La plataforma está concebida para su acceso desde navegadores de escritorio y dispositivos móviles, mediante una interfaz adaptable que prioriza la claridad y la simplicidad operativa para usuarios con diferentes niveles de familiaridad tecnológica. La ampliación a otros mercados se considera una posibilidad de crecimiento condicionada a la validación del producto y de su modelo de negocio.
 
 **Misión:** Facilitar la coordinación entre quienes despachan y reciben alimentos mediante información logística compartida y registros de las operaciones.
 
@@ -97,65 +98,61 @@ A continuación, se presenta al equipo de desarrollo responsable de la concepci�
   <em><strong>Nota:</strong> Información de los integrantes del equipo de desarrollo.</em>
 </p>
 
-
 ## 1.2. Solution Profile
 
-AgroFlet es una solución web distribuida compuesta por una landing page informativa, una aplicación frontend responsive y un RESTful API de elaboración interna. El producto propuesto permitirá registrar operaciones de transporte, identificar al despachador y comprador asociado, asignar recursos, consultar el avance e informar incidencias.
+AgroFlet es una solución web distribuida compuesta por una landing page informativa, una aplicación frontend responsive y un RESTful API de elaboración interna. La solución se orienta al registro de operaciones de transporte, la identificación del despachador y comprador asociado, la gestión de los recursos asignados, la consulta del avance de los envíos y la comunicación de incidencias.
 
-La visualización cartográfica distinguirá la ruta planificada de la última ubicación reportada. La plataforma mostrará la fecha de actualización y el origen del dato; la existencia de un mapa no implica rastreo GPS continuo. En TB1 se requiere una nueva versión de la landing page y la primera versión desplegada del frontend. Los servicios y las integraciones que aún no estén implementados se identificarán como pendientes.
+La visualización cartográfica distingue la ruta planificada de la última posición reportada. La fecha de actualización y la procedencia de cada dato permiten interpretar su vigencia; la existencia de un mapa no implica rastreo GPS continuo. Los incrementos de la solución y su integración Full-Stack se documentan en el Capítulo V, donde se distingue el alcance implementado de las comprobaciones y evidencias necesarias para acreditar el funcionamiento de la versión final.
 
 **Product Description**
 
-AgroFlet es una plataforma web de monitoreo y gestión logística orientada a transformar la visibilidad, el control y la trazabilidad del transporte terrestre de alimentos y productos agrícolas perecibles en el Perú. La herramienta permite centralizar y registrar en tiempo casi real la información clave de cada viaje, incluyendo la ubicación de la unidad de carga, el tipo de alimento trasladado, los puntos de origen y destino, las horas de salida, las fechas estimadas de llegada y las incidencias que afecten la ruta.
+AgroFlet es una plataforma web de monitoreo y gestión logística orientada a mejorar la visibilidad, el control y la trazabilidad del transporte terrestre de alimentos y productos agrícolas perecibles en el Perú. Centraliza la información operativa de los envíos mediante registros consultables por los participantes autorizados: carga transportada, origen, destino, fechas relevantes, estado, última ubicación reportada, incidencias y llegada estimada. El sistema busca facilitar la coordinación entre quienes despachan los productos y quienes los reciben, con información organizada y disponible durante el ciclo de vida de la operación.
 
 ### 1.2.1. Antecedentes y problemática
 
-El transporte de alimentos en el Perú constituye un eslabón crítico y frecuentemente subestimado dentro de la cadena de valor agroalimentaria. A diferencia de sectores como el minero o el manufacturero, donde la logística ha experimentado una digitalización progresiva, el transporte de productos agrícolas continúa operando bajo esquemas tradicionales basados en acuerdos verbales, registros en papel y comunicación telefónica informal (Ministerio de Agricultura y Riego [MIDAGRI], 2022).
+El transporte de alimentos constituye un eslabón fundamental de la cadena agroalimentaria peruana. La conservación de la calidad de los productos y la planificación de su comercialización dependen, entre otros factores, de la coordinación entre las zonas de producción, los operadores de transporte y los centros de recepción. La Política Nacional Agraria 2021–2030, aprobada por el Ministerio de Desarrollo Agrario y Riego (MIDAGRI, 2021), constituye el marco nacional de desarrollo agrario y permite situar el proyecto dentro de un contexto de mejora de la competitividad del sector. En el ámbito específico estudiado por el equipo, las entrevistas de needfinding del Capítulo II identifican dificultades de comunicación, coordinación y acceso a la información durante los despachos.
 
-La problemática tiene raíces estructurales. Según el Banco Mundial (2021), el Perú presenta un índice de desempeño logístico (*Logistics Performance Index* o LPI) de 2.95 sobre 5.0, ubicándose por debajo del promedio regional latinoamericano de 3.14. Esta brecha logística impacta directamente en la competitividad del sector agrícola, pues el agricultor no puede garantizar tiempos de entrega confiables ni el comprador puede anticiparse a posibles retrasos o mermas en el producto.
+La problemática también puede interpretarse desde la perspectiva del desempeño logístico. El *Logistics Performance Index* (LPI) de 2023 considera dimensiones vinculadas con la calidad de la infraestructura, los servicios logísticos, el seguimiento de los envíos y la puntualidad (Arvis et al., 2023). Si bien el indicador está orientado al desempeño de la logística comercial internacional, sus dimensiones aportan un marco de referencia para comprender la importancia de la visibilidad y de la confiabilidad de los procesos de distribución. No constituye una medición directa de los retrasos o de las pérdidas del transporte agrícola interno del Perú.
 
-Los datos del Instituto Nacional de Estadística e Informática (INEI, 2022) revelan que aproximadamente el 35 % de la producción agrícola peruana se pierde entre la cosecha y el punto de venta, y que una parte significativa de esas pérdidas ocurre durante el transporte, ya sea por demoras, condiciones inadecuadas de la unidad o falta de comunicación entre los actores de la cadena. En términos económicos, esto equivale a pérdidas anuales superiores a los S/ 2,000 millones, según estimaciones del Centro Nacional de Planeamiento Estratégico (CEPLAN, 2023).
+En cuanto a la magnitud de las pérdidas alimentarias, Bedoya-Perales y Dal’ Magro (2021) estimaron que, durante el periodo 2007–2017, en el Perú se generaron en promedio 12,8 millones de toneladas anuales de pérdidas y desperdicios de alimentos. La investigación considera las diferentes etapas de la cadena de suministro alimentaria. Por ello, este resultado permite dimensionar el problema general, pero no debe interpretarse como una cifra de pérdidas ocasionadas exclusivamente por el transporte terrestre, ni como una medida del volumen de alimentos que AgroFlet podría recuperar. Dentro del alcance del proyecto, las demoras no comunicadas y la falta de registros son factores que pueden dificultar la respuesta oportuna frente a situaciones que comprometan la calidad de la carga.
 
-A nivel internacional, experiencias como las de plataformas de trazabilidad logística en Brasil (Agrofy), Colombia (TigoUne Agro) o India (Arya.ag) demuestran que la digitalización del monitoreo del transporte agrícola puede reducir las pérdidas postcosecha en un rango del 10 % al 20 % y mejorar los ingresos de los pequeños agricultores hasta en un 25 %, según la Organización de las Naciones Unidas para la Alimentación y la Agricultura (FAO, 2022). Sin embargo, estas soluciones no se han adaptado al contexto peruano, el cual presenta características particulares: una geografía accidentada con tramos de sierra que dificultan la conectividad, una alta informalidad en el sector transporte y un ecosistema de pequeños y medianos transportistas que operan de manera independiente.
+La FAO (2022) reconoce las oportunidades que ofrecen las tecnologías digitales y la automatización para los sistemas agroalimentarios, junto con limitaciones de infraestructura, acceso, costos y adecuación tecnológica para los productores de menor escala. En el contexto peruano estudiado, estas consideraciones orientan la propuesta hacia una aplicación de uso sencillo, adaptable a navegadores móviles y centrada en información operativa compartida. Las entrevistas iniciales aportan evidencia cualitativa sobre los problemas de los segmentos seleccionados; la validación del Capítulo V permite examinar la utilidad percibida de la solución y sus oportunidades de mejora. Ninguna de estas evidencias, por sí sola, permite generalizar una tasa de pérdida, retraso o adopción digital a todo el sector nacional.
 
-
-Para estructurar de manera rigurosa la descripción de la problemática, el equipo aplicó la técnica de análisis 5W's + 2H's:
+Para estructurar de manera rigurosa la descripción de la problemática, el equipo aplicó la técnica de análisis 5W's + 2H's. La siguiente matriz distingue el contexto documentado por las fuentes de las situaciones operativas identificadas o planteadas para su validación en el proyecto:
 
 | Dimensión 5W2H | Análisis |
 |:---:|:---|
-| **Who**<br>*(¿Quiénes son los afectados?)* | Los principales actores afectados por la problemática son:<br><br>• **Productores agrícolas y cooperativas:** Agricultores individuales o asociados que despachan sus productos desde zonas de producción (Ayacucho, Junín, La Libertad, Puno, entre otras) hacia mercados mayoristas y minoristas, principalmente en Lima Metropolitana. Según el MIDAGRI (2022), el 78 % de las unidades agropecuarias en el Perú tienen menos de 5 hectáreas, lo que evidencia el perfil predominantemente pequeño y mediano del productor peruano.<br><br>• **Empresas y operadores de transporte terrestre:** Transportistas formales e informales que prestan el servicio de flete agrícola. Según el MTC (2022), existen más de 80,000 unidades de carga habilitadas para el transporte terrestre de mercancías en el Perú, de las cuales una proporción significativa opera sin herramientas digitales de gestión.<br><br>• **Compradores mayoristas y empresas distribuidoras:** Intermediarios que adquieren la producción agrícola para su distribución en mercados de abastos, supermercados y cadenas de restaurantes. La incertidumbre sobre los tiempos de llegada les impide planificar adecuadamente sus operaciones.<br><br>• **Gestores logísticos y coordinadores de flota:** Responsables de la coordinación de múltiples unidades de transporte que carecen de herramientas unificadas para el monitoreo simultáneo de operaciones. |
-| **What**<br>*(¿Cuál es el problema?)* | El problema central es la **ausencia de visibilidad en tiempo casi real** sobre el estado y la ubicación de las unidades de transporte de alimentos durante su recorrido. Esta opacidad informacional genera:<br><br>• Incapacidad de anticipar retrasos o incidencias en ruta.<br>• Dificultad para coordinar la recepción del producto en destino.<br>• Pérdida de control sobre las condiciones del transporte, lo que puede derivar en deterioro de la carga.<br>• Incapacidad de generar registros históricos confiables sobre las operaciones, impidiendo la mejora continua del proceso logístico. |
-| **Where**<br>*(¿Dónde ocurre el problema?)* | El problema ocurre en las rutas de transporte terrestre de alcance nacional, con especial incidencia en los corredores viales que conectan las principales regiones productoras de alimentos con los centros de distribución y consumo. Los corredores más críticos incluyen:<br><br>• Ayacucho → Lima (papa, quinua, maíz)<br>• Junín → Lima (café, cítricos, papa)<br>• La Libertad → Lima (espárragos, palta, arándanos)<br>• Puno → Arequipa y Lima (quinua, cañihua, papa nativa)<br>• Cusco → Lima y Arequipa (maíz, papa, kiwicha)<br><br>Estas rutas concentran un alto volumen de carga agrícola y presentan tramos de difícil acceso geográfico que incrementan el riesgo de incidencias durante el trayecto (MTC, 2022). |
-| **When**<br>*(¿Cuándo ocurre el problema?)* | El problema es **continuo y estructural**, presente durante las 24 horas del día y los 7 días de la semana en cada operación de transporte. Se agudiza en periodos de alta demanda logística, como las campañas agrícolas de cosecha (enero-marzo y julio-septiembre), en los que el volumen de transporte se incrementa significativamente y la coordinación se vuelve más crítica (MIDAGRI, 2022). |
-| **Why**<br>*(¿Por qué ocurre el problema?)* | Las causas raíz del problema pueden clasificarse en tres niveles:<br><br>**1. Causas tecnológicas:** La mayoría de los operadores de transporte agrícola no cuenta con sistemas de rastreo GPS integrados ni con plataformas digitales de gestión de flotas. La penetración de soluciones de gestión de flotas en el sector es inferior al 15 % (MTC, 2022).<br><br>**2. Causas organizacionales:** La alta informalidad del sector (se estima que más del 40 % de los transportistas de carga agrícola opera sin habilitación formal vigente) dificulta la adopción de estándares tecnológicos (MTPE, 2023).<br><br>**3. Causas económicas:** El costo percibido de las soluciones tecnológicas existentes es elevado para el perfil de pequeño y mediano transportista, que opera con márgenes ajustados. Las soluciones disponibles en el mercado (como los sistemas ERP logísticos de gran escala) no están diseñadas para este segmento. |
-| **How**<br>*(¿Cómo ocurre el problema?)* | En la práctica, el proceso logístico de transporte de alimentos funciona de la siguiente manera: el productor o acopiador contrata verbalmente a un transportista, acuerdan el precio del flete y la fecha de salida, y el seguimiento del envío se realiza exclusivamente mediante llamadas telefónicas al conductor. Si ocurre una incidencia —avería mecánica, bloqueo de vía, accidente— la comunicación depende de que el conductor tenga señal telefónica y decida informar a la contraparte. No existe registro formal de la operación, ni trazabilidad del recorrido, ni mecanismo de alerta temprana. El comprador en destino tampoco tiene visibilidad sobre el estado del envío y solo puede estimar tiempos de llegada con base en experiencias previas o comunicaciones informales. |
-| **How Much**<br>*(¿Cuánto impacta el problema?)* | El impacto económico de la problemática es considerable:<br><br>• Las pérdidas postcosecha asociadas a deficiencias logísticas en el Perú ascienden a más de S/ 2,000 millones anuales (CEPLAN, 2023).<br>• El tiempo promedio de retraso no gestionado en rutas de sierra-costa es de entre 4 y 8 horas por viaje, lo que equivale a una pérdida de frescura y calidad del producto (MIDAGRI, 2022).<br>• La incertidumbre en los tiempos de entrega obliga a los compradores a mantener inventarios de seguridad más elevados, incrementando sus costos operativos (Banco Mundial, 2021).<br>• Las empresas transportistas que no cuentan con registros de sus operaciones pierden oportunidades de negocio con clientes que exigen trazabilidad como condición de contratación (FAO, 2022). |
-
-Para delimitar con precisión el alcance y el impacto del desarrollo del producto de software, el equipo ha establecido los siguientes objetivos orientados al negocio, al proceso de ingeniería y a la experiencia del usuario:
+| **Who**<br>*(¿Quiénes son los afectados?)* | Los actores centrales son:<br><br>• **Productores agrícolas y cooperativas:** Agricultores y acopiadores que consolidan sus productos para enviarlos a mercados y centros de distribución. El INEI (2023) caracteriza a las pequeñas y medianas unidades agropecuarias del país y proporciona un marco para comprender su heterogeneidad.<br><br>• **Empresas y operadores de transporte terrestre:** Proveedores de servicios de flete que trasladan los alimentos y comunican el avance de los viajes.<br><br>• **Compradores mayoristas y empresas distribuidoras:** Encargados de abastecimiento que necesitan conocer con anticipación las condiciones de recepción y llegada de sus pedidos.<br><br>• **Gestores logísticos y coordinadores de flota:** Responsables de registrar los recursos, programar despachos y responder a incidencias. AgroFlet prioriza a los responsables del despacho y de la recepción, sin convertir al transportista en un tercer segmento independiente. |
+| **What**<br>*(¿Cuál es el problema?)* | El problema central es la **falta de visibilidad compartida y oportuna sobre el estado de los envíos agrícolas** en el contexto estudiado. La dispersión de información entre llamadas, mensajes y registros separados dificulta:<br><br>• Anticipar y comunicar incidencias o demoras.<br>• Coordinar la recepción del producto en destino.<br>• Identificar el estado, la llegada estimada y la última ubicación reportada de cada operación.<br>• Conservar registros históricos que permitan revisar los antecedentes de los envíos y mejorar su coordinación. |
+| **Where**<br>*(¿Dónde ocurre el problema?)* | El ámbito de aplicación comprende el transporte terrestre de alimentos dentro del Perú, especialmente entre regiones productoras y centros de consumo. Se consideran, como ejemplos de escenarios operativos y no como un ranking de rutas críticas:<br><br>• Ayacucho → Lima: papa, quinua y maíz.<br>• Junín → Lima: café, cítricos y papa.<br>• La Libertad → Lima: espárragos, palta y arándanos.<br>• Puno → Arequipa y Lima: quinua, cañihua y papa nativa.<br>• Cusco → Lima y Arequipa: maíz, papa y kiwicha.<br><br>El MTC (2023) proporciona información de referencia sobre la infraestructura y los servicios de transporte terrestre. La exposición concreta a demoras, incidencias o problemas de conectividad debe evaluarse por corredor y operación. |
+| **When**<br>*(¿Cuándo ocurre el problema?)* | El problema puede presentarse durante todo el ciclo de vida de un envío: programación, salida, tránsito y entrega. Adquiere especial relevancia cuando surgen cambios de estado, incidencias, modificaciones de la llegada estimada o variaciones en la disponibilidad de personal de recepción. La presión operativa puede aumentar durante campañas agrícolas o periodos de mayor demanda; su intensidad y estacionalidad requieren mediciones específicas. |
+| **Why**<br>*(¿Por qué ocurre el problema?)* | El análisis del equipo distingue tres grupos de posibles causas:<br><br>**1. Tecnológicas:** Información distribuida en herramientas que no comparten un registro operativo común; acceso variable a conectividad y equipos digitales.<br><br>**2. Organizacionales:** Diferencias en los procedimientos de comunicación y registro entre productores, transportistas y compradores, así como ausencia de información estandarizada sobre incidencias.<br><br>**3. Económicas:** Costos percibidos de adopción, capacitación y adaptación de herramientas empresariales a la escala de cada operador. Estas causas se consideran hipótesis del proyecto coherentes con las barreras de adopción tecnológica analizadas por la FAO (2022). |
+| **How**<br>*(¿Cómo ocurre el problema?)* | En el escenario operativo explorado, el productor o acopiador coordina el despacho con el transportista y comunica sus condiciones al comprador. Durante el recorrido, la información sobre el envío puede transmitirse mediante llamadas, mensajería y registros independientes. Cuando ocurre una contingencia, la actualización depende de la disponibilidad de información y de su comunicación a las personas interesadas. Si el registro no se comparte, el comprador dispone de menos elementos para reorganizar la recepción, mientras que el despachador debe conciliar manualmente la información. AgroFlet busca centralizar los registros y facilitar estas comunicaciones, sin asumir que todos los operadores del país trabajan del mismo modo. |
+| **How Much**<br>*(¿Cuánto impacta el problema?)* | Bedoya-Perales y Dal’ Magro (2021) estimaron una pérdida y desperdicio promedio anual de 12,8 millones de toneladas de alimentos en el Perú durante 2007–2017, para toda la cadena alimentaria. No se dispone de una estimación específica y verificada de las pérdidas atribuibles a los problemas de coordinación de las rutas objetivo de AgroFlet.<br><br>Para cuantificar el impacto de la solución se propone establecer, durante un piloto, una línea base de tiempos de gestión de incidencias, tiempos de espera en recepción, cumplimiento de llegada estimada y registros de mermas cuando estén disponibles. Los indicadores de adopción, retención y satisfacción se medirán por separado. La reducción del 20 % del tiempo de gestión de incidencias constituye una meta del negocio, no una estadística nacional ni un resultado ya alcanzado. |
 
 #### 1.2.1.1. Objetivos del Proyecto
-Para delimitar con precisión el alcance y el impacto del desarrollo del producto de software, el equipo ha establecido los siguientes objetivos orientados al negocio, al proceso de ingeniería y a la experiencia del usuario:
 
-*   **Objetivo General:**
-    *   Diseñar, desarrollar e implementar un sistema web distribuido (compuesto por una aplicación de interfaz cliente responsive y un RESTful API de desarrollo interno) para la startup AgroFlet, que permita centralizar, monitorear y gestionar de forma transparente el transporte terrestre de alimentos en el Perú, contribuyendo de manera directa a la reducción de mermas postcosecha y a la eficiencia logística.
-*   **Objetivos Específicos:**
-    *   Desarrollar una aplicación frontend responsive que proporcione una experiencia de usuario altamente intuitiva e inclusiva, optimizada para los segmentos de medianos productores/acopiadores y compradores mayoristas.
-    *   Construir un RESTful API del lado del servidor robusto y de alto rendimiento que garantice la persistencia segura, la lógica de negocio y la consistencia en el procesamiento de operaciones y alertas logísticas.
-    *   Garantizar la cobertura del diseño inclusivo implementando atributos de accesibilidad ARIA e internacionalización (i18n) para soportar fluidamente los idiomas inglés y español latinoamericano.
-    *   Integrar de manera fluida un servicio geográfico de terceros que brinde soporte visual e interactivo al trayecto físico de las unidades de transporte sobre mapas digitales.
-    *   Alcanzar los criterios de éxito planteados en la visión de negocio: registrar al menos 200 usuarios activos en la plataforma en los primeros 8 meses, reducir en un 20 % los tiempos de gestión de incidencias en ruta, asegurar una tasa de retención superior al 70 % a partir del tercer mes de operación, y registrar un nivel de satisfacción (NPS) superior a los 40 puntos a los 3 meses de uso de la aplicación.
+Para delimitar el alcance y el impacto esperado del producto de software, el equipo ha establecido los siguientes objetivos orientados al negocio, al proceso de ingeniería y a la experiencia del usuario:
+
+* **Objetivo General:**
+  * Diseñar, desarrollar e implementar un sistema web distribuido, compuesto por una landing page, una aplicación cliente responsive y un RESTful API de desarrollo interno, para la startup AgroFlet. El sistema deberá facilitar la centralización, consulta y gestión de la información del transporte terrestre de alimentos en el Perú, con el propósito de contribuir a la eficiencia logística y, previa validación en campo, a la reducción de mermas asociadas a deficiencias de coordinación.
+* **Objetivos Específicos:**
+  * Desarrollar una aplicación frontend responsive que proporcione una experiencia de usuario clara, inclusiva y orientada a los segmentos de medianos productores/acopiadores y compradores mayoristas.
+  * Construir un RESTful API del lado del servidor que gestione la persistencia de datos, la autenticación, las reglas del negocio y la consistencia de las operaciones e incidencias logísticas.
+  * Aplicar criterios de diseño inclusivo, atributos de accesibilidad ARIA cuando correspondan e internacionalización (i18n) para ofrecer soporte en inglés y español latinoamericano.
+  * Integrar un servicio geográfico externo que facilite la consulta de rutas planificadas y la representación de posiciones reportadas, distinguiendo ambos tipos de información.
+  * Alcanzar los criterios de éxito planteados en la visión de negocio: registrar al menos 200 usuarios activos mensuales durante los primeros 8 meses, reducir en un 20 % el tiempo de gestión de incidencias durante un piloto, obtener una tasa de retención mensual superior al 70 % a partir del tercer mes de operación y alcanzar un NPS superior a 40 puntos después de tres meses de uso. Estos indicadores son metas sujetas a validación y no resultados de la entrega académica.
 
 #### 1.2.1.2. Restricciones del Proyecto
-El ciclo de vida de desarrollo de AgroFlet está sujeto a un conjunto de limitaciones tecnológicas, metodológicas y operativas impuestas para asegurar la calidad y los estándares de la ingeniería de software:
 
-*   **Restricciones Tecnológicas del Servidor:** El RESTful API del lado del servidor debe ser construido estrictamente con tecnologías open-source basadas en el lenguaje de programación C#, utilizando el framework ASP.NET Core y Entity Framework Core como mapeador objeto-relacional (ORM), persistiendo los datos obligatoriamente en un sistema de gestión de bases de datos relacionales (RDBMS) MySQL Server o PostgreSQL.
-*   **Restricciones Tecnológicas del Cliente:** La aplicación web frontend debe implementarse con el framework progresivo Vue, empleando JavaScript como lenguaje de programación. El diseño visual debe ceñirse al lenguaje de diseño Material Design utilizando PrimeVue como biblioteca de componentes de interfaz de usuario.
-*   **Restricciones de Integración y Documentación:** El sistema web distribuido debe consumir de manera obligatoria un servicio externo de mapas e integrarse mediante llamadas API RESTful documentadas técnicamente con OpenAPI Specification a través de Swagger.
-*   **Restricciones de Proceso y Calidad de Código:** El proyecto debe ser gestionado bajo el marco de trabajo ágil Scrum. El código fuente debe ser almacenado y administrado en repositorios dentro de una organización pública en GitHub, aplicando estrictamente el flujo de ramas GitFlow, la nomenclatura estandarizada en inglés para el código, mensajes de commit bajo la convención de Conventional Commits, y el versionamiento formal bajo Semantic Versioning (SemVer 2.0.0).
-*   **Restricciones de Idioma y Accesibilidad:** AgroFlet está diseñado y dirigido de manera prioritaria para el entorno agrícola y logístico peruano, por lo cual la plataforma se concibe de forma nativa en **español** para asegurar una usabilidad óptima y libre de fricciones para los agricultores y transportistas locales. No obstante, para alinearse con las directrices de ingeniería globales y cumplir estrictamente con los requisitos de acreditación ABET del curso, el sistema web distribuido se desarrollará utilizando un marco de **internacionalización (i18n)**. Esto permitirá que la interfaz de usuario, los mensajes del sistema y la documentación del API cuenten con soporte técnico en **inglés** y **español**, configurando el idioma de manera fluida según la preferencia del usuario. Asimismo, se implementarán **atributos ARIA** para asegurar la accesibilidad web (**a11y**).
+El ciclo de vida de desarrollo de AgroFlet está sujeto a un conjunto de restricciones tecnológicas, metodológicas y operativas establecidas para orientar el trabajo de ingeniería de software:
 
-
-
+* **Restricciones Tecnológicas del Servidor:** El RESTful API debe desarrollarse con tecnologías de código abierto basadas en C#, utilizando ASP.NET Core y Entity Framework Core como mapeador objeto-relacional (ORM). La persistencia debe realizarse en un sistema de gestión de bases de datos relacional MySQL Server o PostgreSQL; AgroFlet adopta MySQL para su implementación.
+* **Restricciones Tecnológicas del Cliente:** La aplicación web frontend debe implementarse con Vue y JavaScript. El diseño visual debe considerar Material Design y utilizar PrimeVue como biblioteca de componentes de interfaz de usuario.
+* **Restricciones de Integración y Documentación:** El sistema web distribuido debe consumir un servicio geográfico externo y realizar la integración mediante llamadas RESTful documentadas con OpenAPI Specification. La documentación interactiva del backend de AgroFlet se presenta mediante Scalar, cuya evidencia se desarrolla en el Capítulo V.
+* **Restricciones de Proceso y Calidad de Código:** El proyecto se gestiona bajo el marco de trabajo Scrum. El código fuente debe almacenarse y administrarse en repositorios de una organización en GitHub, con un flujo de ramas basado en GitFlow, nomenclatura de código en inglés, mensajes de commit según Conventional Commits y versionamiento formal mediante Semantic Versioning (SemVer 2.0.0).
+* **Restricciones de Idioma y Accesibilidad:** El sistema debe admitir inglés y español latinoamericano mediante internacionalización (i18n), con inglés como idioma inicial requerido y posibilidad de cambio según la preferencia del usuario. El español constituye una opción fundamental para los segmentos objetivo peruanos. Se aplican criterios de accesibilidad web, incluidos atributos ARIA cuando correspondan. El cumplimiento de estas condiciones debe comprobarse en la versión publicada y no se presupone por su sola definición.
+* **Restricciones Operativas y de Validación:** La solución depende de la disponibilidad de los servicios externos, del acceso a Internet y de la actualización de la información por los participantes autorizados. Su alcance no implica seguimiento satelital continuo, entrega de alertas por canales externos no acreditados, pagos electrónicos ni operación autónoma sin conexión. La aceptación funcional y los beneficios comerciales deben evaluarse mediante evidencias técnicas, entrevistas de validación y, posteriormente, un piloto operativo.
 
 ### 1.2.2. Lean UX Process
 
@@ -173,113 +170,112 @@ El equipo aplicó la versión *Brand new initiative* del template de Lean UX Pro
 
 **We will know we are successful when we see** 200 monthly active users within eight months of launch, monthly retention above 70% from month three, a 20% reduction in incident response time during a pilot, and an NPS above 40 after three months of use. These are business hypotheses, not achieved results.
 
-
 #### 1.2.2.2. Lean UX Assumptions
 
-En concordancia con el proceso Lean UX, el equipo identificó los siguientes supuestos (*assumptions*) agrupados por tipo:
+En concordancia con el proceso Lean UX, el equipo identificó los siguientes supuestos (*assumptions*) agrupados por tipo. Se mantienen como hipótesis de diseño y de negocio, sujetas a contrastación con los usuarios; no representan estimaciones poblacionales ni resultados ya medidos.
 
 **Business Assumptions**
 
-- Creemos que existe un mercado suficientemente grande de empresas de transporte agrícola y compradores mayoristas en el Perú que están dispuestos a adoptar una plataforma digital de monitoreo logístico, dado el impacto económico de la falta de visibilidad en sus operaciones.
-- Creemos que un modelo de negocio basado en suscripción mensual por rango de flota (número de unidades registradas) es viable y aceptable para el segmento de medianas empresas de transporte agrícola en el Perú.
-- Creemos que AgroFlet puede diferenciarse de las soluciones ERP logísticas existentes por su enfoque sectorial, su accesibilidad de precio y su diseño orientado a usuarios con distintos niveles de alfabetización digital.
-- Creemos que la integración con un servicio externo de geolocalización (como Google Maps Platform o HERE Maps) es técnicamente factible dentro del alcance del proyecto y agrega valor significativo a la experiencia del usuario.
+- Creemos que existe un mercado suficientemente grande de productores, acopiadores, coordinadores de transporte agrícola y compradores mayoristas en el Perú dispuestos a adoptar una plataforma digital de monitoreo logístico, dado el impacto que la falta de visibilidad puede tener en sus operaciones.
+- Creemos que un modelo de negocio basado en suscripción mensual por rango de flota (número de unidades registradas) puede ser viable y aceptable para los responsables de coordinación de transporte agrícola de mediana escala.
+- Creemos que AgroFlet puede diferenciarse de las soluciones ERP logísticas existentes por su enfoque sectorial, la accesibilidad de su propuesta comercial y su diseño orientado a usuarios con distintos niveles de alfabetización digital.
+- Creemos que la integración con un servicio geográfico externo es técnicamente factible dentro del alcance del proyecto y agrega valor a la experiencia del usuario al representar rutas planificadas y posiciones reportadas.
 - Creemos que el equipo de desarrollo cuenta con las competencias técnicas para desarrollar, desplegar y mantener la plataforma utilizando Vue.js (frontend), ASP.NET Core (backend) y MySQL (base de datos relacional) dentro del ciclo académico.
 
 **Business Outcome Assumptions**
 
-- Creemos que, al cabo de 8 meses desde el lanzamiento, AgroFlet habrá registrado al menos 200 empresas o usuarios activos en la plataforma.
-- Creemos que la tasa de retención mensual de usuarios activos superará el 70 % a partir del tercer mes de operación, como indicador de la generación de valor percibido.
-- Creemos que la plataforma contribuirá a reducir el tiempo promedio de respuesta ante incidencias en ruta en al menos un 20 % para los usuarios que la adopten.
-- Creemos que la generación de historial de operaciones dentro de la plataforma se convertirá en un activo de valor para los usuarios, incentivando la renovación de la suscripción.
-- Creemos que la publicación de reseñas y recomendaciones de usuarios tempranos (*early adopters*) contribuirá a un crecimiento orgánico de la base de usuarios a través de referencias en el sector.
+- Creemos que, al cabo de 8 meses desde el lanzamiento, AgroFlet alcanzará al menos 200 usuarios activos mensuales.
+- Creemos que la tasa de retención mensual de usuarios activos superará el 70 % a partir del tercer mes de operación, como indicador del valor percibido.
+- Creemos que la plataforma contribuirá a reducir el tiempo promedio de gestión de incidencias en ruta en al menos un 20 % para los usuarios participantes en un piloto, frente a su línea base.
+- Creemos que la generación de un historial de operaciones dentro de la plataforma se convertirá en un activo de valor para los usuarios, incentivando la renovación de la suscripción.
+- Creemos que la publicación de reseñas y recomendaciones verificables de usuarios tempranos (*early adopters*) contribuirá a un crecimiento orgánico de la base de usuarios a través de referencias en el sector.
 
 **User Assumptions**
 
-- Creemos que nuestros usuarios principales son coordinadores logísticos y gestores de flota de empresas de transporte agrícola de mediano tamaño (entre 5 y 50 unidades de transporte), con edades entre 28 y 55 años, que operan desde oficinas en Lima o en capitales de región.
+- Creemos que nuestros usuarios principales incluyen productores medianos, acopiadores y coordinadores logísticos responsables de la programación de despachos y de la coordinación de vehículos y conductores. El volumen de flota y la edad son características exploratorias, no requisitos de acceso a la plataforma.
 - Creemos que un segundo segmento relevante son los compradores mayoristas (jefes de compras o encargados de abastecimiento) de empresas distribuidoras, mercados de abastos o cadenas de supermercados, que reciben envíos agrícolas de forma regular.
-- Creemos que ambos segmentos utilizan principalmente smartphones Android de gama media y computadoras de escritorio con Windows para sus actividades laborales diarias.
-- Creemos que los usuarios del segmento transportista tienen experiencia básica con aplicaciones de mensajería (WhatsApp) y navegación web, pero no con plataformas de gestión empresarial (ERP o CRM).
-- Creemos que los usuarios del segmento comprador tienen mayor familiaridad con herramientas digitales de oficina (hojas de cálculo, correo electrónico) y están acostumbrados a la consulta de información en dashboards.
+- Creemos que ambos segmentos pueden utilizar teléfonos inteligentes y computadoras para sus actividades laborales, por lo que una aplicación web adaptable facilita el acceso desde distintos entornos.
+- Creemos que parte de los usuarios del segmento despachador tiene experiencia con aplicaciones de mensajería y navegación web, pero puede requerir una interfaz sencilla para gestionar operaciones mediante herramientas empresariales.
+- Creemos que parte de los usuarios del segmento comprador utiliza herramientas digitales de oficina (hojas de cálculo, correo electrónico) y valora la consulta estructurada de información en paneles. El grado de familiaridad tecnológica deberá contrastarse individualmente.
 
 **User Outcome and Benefit Assumptions**
 
-- Creemos que los coordinadores logísticos quieren reducir el tiempo que dedican a gestionar incidencias por teléfono y obtener visibilidad centralizada sobre el estado de sus flotas sin depender de llamadas frecuentes a los conductores.
-- Creemos que los gestores de flota quieren poder asignar y monitorear viajes de forma más ordenada, con un historial que les permita evaluar el desempeño de sus unidades y conductores.
+- Creemos que los coordinadores logísticos quieren reducir el tiempo que dedican a gestionar incidencias por teléfono y obtener visibilidad centralizada sobre sus operaciones sin depender de llamadas frecuentes a los conductores.
+- Creemos que los gestores de flota quieren poder asignar y monitorear viajes de forma ordenada, con un historial que les permita evaluar las operaciones asociadas a sus unidades y conductores.
 - Creemos que los compradores mayoristas quieren conocer con anticipación la hora estimada de llegada de sus envíos para coordinar la recepción del producto, optimizar el uso de sus espacios de almacenamiento y reducir el tiempo de espera de su personal.
-- Creemos que ambos segmentos valoran la posibilidad de registrar y consultar incidencias de ruta (bloqueos, averías, retrasos) como un mecanismo de *accountability* que les permite justificar retrasos ante sus clientes o proveedores.
-- Creemos que los usuarios del segmento transportista considerarán que la plataforma agrega valor diferencial si les permite demostrar a sus clientes un nivel de servicio más profesional y transparente, incrementando así su competitividad en el mercado.
+- Creemos que ambos segmentos valoran la posibilidad de registrar y consultar incidencias de ruta (bloqueos, averías, retrasos) como un mecanismo de *accountability* que les permita revisar y comunicar los antecedentes de los retrasos ante sus clientes o proveedores.
+- Creemos que los despachadores y gestores de transporte considerarán que la plataforma agrega valor si les permite comunicar a sus clientes información ordenada y trazable sobre sus operaciones.
 
 **Feature Assumptions**
 
-- Creemos que un dashboard de monitoreo en tiempo casi real que muestre la ubicación actual, el estado y los datos principales de cada operación de transporte activa es la funcionalidad de mayor valor percibido para ambos segmentos.
-- Creemos que el registro y visualización de incidencias en ruta (tipo, descripción, impacto estimado en el tiempo de entrega) es una funcionalidad crítica que diferencia a AgroFlet de soluciones genéricas de rastreo GPS.
-- Creemos que la gestión del historial de operaciones (filtrado por fecha, ruta, tipo de alimento, unidad de transporte y estado) es una funcionalidad de alto valor para los usuarios con necesidad de *reporting* y planificación.
-- Creemos que la visualización geográfica de rutas activas sobre un mapa interactivo, integrado con un servicio externo de mapas, incrementará significativamente la usabilidad y adopción de la plataforma.
-- Creemos que la gestión de flotas y conductores (registro de unidades, asignación de conductores, consulta de disponibilidad) es una funcionalidad necesaria para el segmento de coordinadores logísticos de empresas de transporte.
-- Creemos que el envío de alertas y notificaciones ante incidencias registradas o retrasos detectados incrementará el valor percibido de la plataforma y la frecuencia de uso diario.
-- Creemos que un sistema de filtros y búsqueda avanzada sobre el listado de operaciones facilita la consulta de información por parte de usuarios con alto volumen de operaciones registradas.
+- Creemos que un dashboard de monitoreo que muestre el estado, la última posición reportada y los datos principales de cada operación activa puede ser una funcionalidad de alto valor percibido para ambos segmentos.
+- Creemos que el registro y consulta de incidencias en ruta (tipo, descripción e impacto estimado en el tiempo de entrega) es una funcionalidad crítica que diferencia a AgroFlet de las soluciones centradas exclusivamente en rastreo GPS.
+- Creemos que la gestión del historial de operaciones, mediante filtros de fecha, estado, tipo de carga y destino, es una funcionalidad de valor para los usuarios con necesidades de consulta y planificación.
+- Creemos que la visualización diferenciada de rutas planificadas y posiciones reportadas en un mapa interactivo, integrado con un servicio externo, mejorará la comprensión del avance de un envío.
+- Creemos que la gestión de flotas y conductores (registro de unidades, asignación de conductores y consulta de disponibilidad) es una funcionalidad necesaria para el segmento encargado de coordinar despachos.
+- Creemos que las notificaciones dentro de la aplicación ante incidencias registradas y cambios de estado incrementarán el valor percibido de la plataforma y la frecuencia de consulta.
+- Creemos que un sistema de filtros y búsqueda por criterios de operación, como código de envío o placa, facilita la consulta de información por parte de los usuarios con un alto volumen de registros.
 
 #### 1.2.2.3. Lean UX Hypothesis Statements
 
-En concordancia con el proceso Lean UX, el equipo formuló los siguientes hypothesis statements, uno por cada feature assumption identificada:
+En concordancia con el proceso Lean UX, el equipo formuló los siguientes hypothesis statements, uno por cada feature assumption identificada. Las hipótesis conservan los indicadores de éxito establecidos por el proyecto y delimitan las funcionalidades a los objetivos de los dos segmentos de usuario:
 
 **Hypothesis Statement 1:**
 
-- **We believe we will achieve** an active adoption of at least 200 users within the first 8 months
-- **If** logistics coordinators and fleet managers
-- **Attain** centralized, near real-time visibility over active fleet locations and shipment status without depending on constant phone calls 
-- **With** a near real-time monitoring dashboard displaying live location, status, and shipment details of active transport operations.
+- **We believe we will achieve** an active adoption of at least 200 monthly active users within the first 8 months
+- **If** dispatch coordinators and fleet managers
+- **Attain** centralized visibility over reported shipment locations and shipment status without depending on constant phone calls
+- **With** a monitoring dashboard displaying the latest reported location, status, update time, and shipment details of active transport operations.
 
 **Hypothesis Statement 2:**
 
-- **We believe we will achieve** a 20% reduction in incident management times
-- **If** logistics coordinators and wholesale buyers
-- **Attain** the ability to immediately report and visualize road incidents (such as delays, breakdowns, or roadblocks) and estimate delivery impact 
-- **With** an incident reporting and visual tracking system directly integrated on the route details page.
+- **We believe we will achieve** a 20% reduction in incident management times during a pilot
+- **If** dispatch coordinators and wholesale buyers
+- **Attain** the ability to report or consult road incidents, according to their roles, and understand their estimated delivery impact
+- **With** an incident reporting and consultation system integrated into the shipment details view.
 
 **Hypothesis Statement 3:**
 
-- **We believe we will achieve** a monthly user retention rate above 70% starting from month 3 
-- **If** fleet managers 
-- **Attain** a reliable historical record of past shipments to audit performance, analyze recurring routes, and optimize logistics planning 
-- **With** an operation history management module with advanced search, filtering, and exportable logs.
+- **We believe we will achieve** a monthly user retention rate above 70% starting from month 3
+- **If** dispatch coordinators and wholesale buyers
+- **Attain** a reliable historical record of authorized past shipments to review performance, analyze previous operations and improve logistics planning
+- **With** an operation history management module with search and multi-criteria filtering.
 
 **Hypothesis Statement 4:**
 
-- **We believe we will achieve** a Net Promoter Score (NPS) exceeding 40 points after 3 months of platform usage 
-- **If** logistics coordinators and wholesale buyers 
-- **Attain** an intuitive and highly visual way to track shipment progress along national highway corridors 
-- **With** an interactive map interface integrated with an external geolocation service.
+- **We believe we will achieve** a Net Promoter Score (NPS) exceeding 40 points after 3 months of platform usage
+- **If** dispatch coordinators and wholesale buyers
+- **Attain** an intuitive and visual way to consult shipment progress along national highway corridors
+- **With** an interactive map interface integrated with an external route service, distinguishing planned routes from reported positions.
 
 **Hypothesis Statement 5:**
 
-- **We believe we will achieve** a monthly user retention rate above 70% starting from month 3 
-- **If** logistics coordinators 
-- **Attain** an orderly mechanism to register trucks, assign available drivers, and organize dispatch workflows 
+- **We believe we will achieve** a monthly user retention rate above 70% starting from month 3
+- **If** dispatch coordinators
+- **Attain** an orderly mechanism to register trucks, assign available drivers, and organize dispatch workflows
 - **With** a fleet and driver management module with status indicators and simplified registry forms.
 
 **Hypothesis Statement 6:**
 
-- **We believe we will achieve** a 20% reduction in incident management times 
-- **If** logistics coordinators and wholesale buyers 
-- **Attain** instant awareness of critical delays, breakdowns, or road blockages to execute contingency plans immediately 
-- **With** an automated system of push alerts and in-app notifications triggered upon incident registration.
+- **We believe we will achieve** a 20% reduction in incident management times during a pilot
+- **If** dispatch coordinators and wholesale buyers
+- **Attain** timely awareness of reported delays, breakdowns, or road blockages to coordinate contingency plans
+- **With** in-app notifications associated with incident registration and relevant shipment status changes.
 
 **Hypothesis Statement 7:**
 
-- **We believe we will achieve** a Net Promoter Score (NPS) exceeding 40 points after 3 months of platform usage 
-- **If** logistics coordinators with high daily operational volumes 
-- **Attain** the ability to find specific shipments, drivers, or routes within seconds, minimizing search fatigue 
-- **With** an advanced search bar and multi-criteria filters on the active shipments dashboard.
+- **We believe we will achieve** a Net Promoter Score (NPS) exceeding 40 points after 3 months of platform usage
+- **If** dispatch coordinators and wholesale buyers with a high volume of authorized operations
+- **Attain** the ability to find specific shipments efficiently, minimizing search effort
+- **With** a search bar for shipment codes or vehicle plates and multi-criteria filters on the corresponding operation listings.
 
+Las hipótesis se relacionan con las User Stories y Technical Stories del Capítulo III. La aceptación funcional de estas historias no equivale al cumplimiento de los resultados de negocio: estos requieren mediciones realizadas con usuarios y operaciones reales.
 
 #### 1.2.2.4. Lean UX Canvas
 
 El Lean UX Canvas es una herramienta ágil que sintetiza los elementos clave del proceso Lean UX en un único artefacto visual colaborativo. A continuación, se presenta el canvas desarrollado por el equipo para el diseño y concepción de AgroFlet:
 
 *Lean UX Canvas*
-
 
 <p align="center">
   <img src="assets/images/LEANUXCANVAS.png" alt="Lean UX Canvas" width="800"><br>
@@ -288,67 +284,89 @@ El Lean UX Canvas es una herramienta ágil que sintetiza los elementos clave del
 
 <p align="center"> Enlace público del Lean UX Canvas: https://miro.com/app/board/uXjVHpGUvnc=/?share_link_id=173737059179 </p>
 
+El artefacto visual conserva el planteamiento original del equipo. La delimitación de funcionalidades y la formulación de hipótesis expuestas en este capítulo precisan su alcance para la entrega final, sin atribuir al canvas resultados que aún no han sido medidos.
+
 ## 1.3. Segmentos objetivo
 
-La identificación de los segmentos objetivo de AgroFlet parte del análisis de la problemática de la cadena logística terrestre, la viabilidad de validación con actores reales y la revisión de fuentes estadísticas oficiales del sector. Se han definido dos segmentos clave que interactúan directamente en la cadena de suministro agroalimentaria:
+La identificación de los segmentos objetivo de AgroFlet parte del análisis de la problemática de la cadena logística terrestre, la viabilidad de validación con actores reales y la revisión del contexto agropecuario peruano. La selección se fundamenta en las responsabilidades de los usuarios dentro de la operación de transporte: quien organiza el despacho y quien coordina la recepción del producto. Se han definido dos segmentos complementarios que interactúan directamente en la cadena de suministro agroalimentaria. Las características demográficas y conductuales que se exponen a continuación constituyen perfiles de referencia del proyecto y no distribuciones estadísticas de toda la población; las entrevistas del Capítulo II permiten contrastarlas y refinarlas.
 
 ---
 
 ### Segmento 1: Medianos Productores Agrícolas y Acopiadores (Despachadores)
 
 **Descripción general:**  
-Este segmento está constituido por agricultores medianos independientes, representantes de cooperativas agrícolas y acopiadores locales que se encargan de consolidar la carga agrícola en las zonas de producción para despacharla hacia los principales mercados de consumo. Son los cargadores (*shippers*) de la cadena logística, responsables de contratar los servicios de flete terrestre. Su principal dolor es la pérdida de visibilidad y el riesgo de deterioro de los alimentos perecibles una vez que la unidad de transporte sale del centro de acopio con rumbo a su destino nacional.
+Este segmento está constituido por productores agrícolas medianos independientes, representantes de cooperativas y acopiadores locales que consolidan la carga agrícola en las zonas de producción para despacharla hacia los principales mercados de consumo. También comprende a los coordinadores encargados de organizar los recursos de transporte en representación de estas organizaciones. Son los responsables del despacho (*shippers*) de la cadena logística y de la coordinación de los servicios de flete terrestre. Su principal necesidad consiste en disponer de información confiable sobre el estado de sus envíos una vez que la unidad sale del centro de acopio, con el fin de anticipar incidencias y mantener informados a los compradores.
 
-**Características demográficas y estadísticas integradas:**  
-*   **Edad:** Entre 25 y 60 años.
-*   **Género:** Mixto, con una participación destacada de liderazgo femenino del **30 % en las juntas de cooperativas agrarias**.
-*   **Ubicación geográfica:** Ubicados en zonas de producción agrícola con alta conectividad comercial hacia Lima Metropolitana, tales como Junín, Huánuco, Ica, La Libertad, Cañete y Huaral. Estas regiones forman parte de la base productiva del país, donde la actividad agropecuaria representa aproximadamente el **6 % del Producto Bruto Interno (PBI) nacional** y ocupa a más del **28 % de la Población Económicamente Activa (PEA) rural**.
-*   **Nivel educativo y perfil organizacional:** Educación secundaria completa, técnica o superior universitaria en Agronomía, Administración de Negocios o carreras afines. Se organizan habitualmente bajo esquemas de cooperativas de acopio para mejorar su poder de negociación frente a intermediarios, representando un sector clave en el Perú donde el **78 % de las unidades agropecuarias poseen menos de 5 hectáreas**.
-*   **Experiencia laboral y volumen de mermas asociadas:** Más de 5 años en la gestión de cultivos, acopio y comercialización agrícola [9]. Operan en un entorno altamente crítico donde aproximadamente el **35 % de la producción agrícola peruana se pierde** entre la cosecha y el punto de venta debido a ineficiencias de transporte, lo que genera un impacto económico directo acumulado para los productores que supera los **S/ 2,000 millones anuales**.
+**Características demográficas y contexto:**  
+* **Edad:** Entre 25 y 60 años como rango orientativo inicial, sin excluir a usuarios adultos que desempeñen las funciones del segmento.
+* **Género:** Mixto; las responsabilidades de coordinación logística no se restringen a un género determinado.
+* **Ubicación geográfica:** Zonas de producción agrícola con vínculos comerciales hacia Lima Metropolitana y otros centros de distribución, tales como Junín, Huánuco, Ica, La Libertad, Cañete y Huaral. El INEI (2023) proporciona información sobre las condiciones productivas y el tamaño de las pequeñas y medianas unidades agropecuarias del país.
+* **Nivel educativo y perfil organizacional:** Formación y experiencia variables, desde educación secundaria hasta estudios técnicos o universitarios en agronomía, administración y áreas afines. Pueden desempeñarse en unidades productivas independientes, cooperativas o centros de acopio. Su clasificación se basa en la responsabilidad del despacho y no exclusivamente en la superficie de tierra, el grado académico o el tamaño de la organización.
+* **Experiencia laboral y volumen de operaciones:** Pueden contar con varios años de experiencia en el manejo de cultivos, acopio, comercialización o gestión de transporte. El número de envíos, vehículos y conductores que coordinan varía según la organización y las campañas productivas. El proyecto no asigna una cifra representativa a esta variable sin evidencia específica.
 
 **Características psicográficas y conductuales:**  
-*   **Presión por mermas:** Experimentan un alto nivel de estrés debido a la volatilidad de los precios en el mercado mayorista y el riesgo latente de que la carga sufra retrasos prolongados en carretera.
-*   **Coordinación informal:** Dependen casi exclusivamente de llamadas de voz y mensajes de WhatsApp con transportistas independientes para conocer el estado de sus despachos, enfrentándose a que más del **70 % del transporte de carga agrícola opere sin trazabilidad digital**.
-*   **Tecnología:** Utilizan smartphones Android de gama media con acceso a planes de datos móviles y aplicaciones de mensajería, además de computadoras portátiles para coordinar la facturación y guías de remisión.
-*   **Disposición tecnológica:** Alta receptividad a adoptar herramientas de bajo costo que demuestren reducir las pérdidas de alimentos y mejoren la transparencia con sus clientes.
+* **Presión por mermas:** Necesidad de conservar la calidad de la carga perecible y evitar demoras que afecten sus compromisos comerciales.
+* **Coordinación informal o dispersa:** Uso de llamadas y mensajes para conocer el estado de los despachos y comunicar novedades, según los escenarios explorados en el needfinding.
+* **Tecnología:** Uso potencial de teléfonos inteligentes y computadoras para comunicación, registro de información y coordinación de documentos operativos, como guías de remisión. Las condiciones de acceso y la familiaridad tecnológica pueden variar entre los usuarios.
+* **Disposición tecnológica:** Hipótesis de receptividad a herramientas accesibles que organicen las operaciones y mejoren la transparencia con sus clientes. La adopción depende de factores como facilidad de uso, costos, conectividad y beneficios percibidos, en consonancia con las barreras descritas por la FAO (2022).
 
 **Puntos de dolor (Pain Points):**  
-*   Incertidumbre absoluta sobre la ubicación física del camión que traslada sus productos agrícolas perecibles.
-*   Falta de mecanismos de alerta temprana para enterarse de incidencias viales (bloqueos, accidentes o fallas mecánicas) y poder desviar la carga o negociar prórrogas.
-*   Dificultad para demostrar ante el comprador final que un retraso o merma en el producto fue responsabilidad de incidencias viales en carretera y no de un mal manejo en origen.
-*   Pérdida de tiempo operativo llamando repetidamente a conductores que muchas veces no contestan el teléfono o transitan por zonas con cobertura intermitente.
+* Incertidumbre sobre la última ubicación reportada y el estado del vehículo que traslada los productos agrícolas.
+* Dificultad para conocer oportunamente incidencias viales, bloqueos o fallas mecánicas, y coordinar una respuesta con el comprador.
+* Falta de registros ordenados para reconstruir la evolución de una operación y comunicar los antecedentes de un retraso o una merma.
+* Tiempo operativo empleado en llamadas y mensajes reiterados a los conductores, especialmente en situaciones de información incompleta o conectividad intermitente.
+
+**Necesidades y relación con la propuesta:**
+
+| Necesidad del segmento | Funcionalidad propuesta por AgroFlet |
+|---|---|
+| Organizar los recursos de transporte. | Registro y consulta de vehículos y conductores; selección de recursos disponibles. |
+| Programar y controlar los despachos. | Creación de operaciones, consulta de estado, inicio del traslado y cierre del envío. |
+| Comunicar y revisar incidencias. | Registro de incidencias, historial y actualización de la llegada estimada según las reglas del sistema. |
+| Consultar información geográfica. | Visualización de la ruta planificada y de las posiciones reportadas con su fecha de actualización. |
+| Conservar antecedentes operativos. | Historial, búsqueda y filtros de las operaciones autorizadas. |
 
 ---
 
 ### Segmento 2: Compradores Mayoristas y Encargados de Abastecimiento
 
 **Descripción general:**  
-Este segmento agrupa a los actores que reciben los envíos de alimentos agrícolas en los centros de distribución, mercados de abastos o plataformas de supermercados. Pueden ser jefes de compras, encargados de abastecimiento, gerentes de logística de entrada o propietarios de puestos en mercados mayoristas. Su principal necesidad es contar con información anticipada y de confianza sobre la hora de llegada de los envíos para coordinar la recepción del producto, optimizar el uso de su personal y sus espacios de almacenamiento, y garantizar la continuidad de su cadena de suministro.
+Este segmento agrupa a los actores que reciben los envíos de alimentos agrícolas en centros de distribución, mercados de abastos y plataformas comerciales. Pueden ser jefes de compras, encargados de abastecimiento, gerentes de logística de entrada o propietarios de puestos en mercados mayoristas. Su principal necesidad es contar con información oportuna sobre el estado y la llegada estimada de los envíos para coordinar la recepción del producto, organizar el personal y los espacios de almacenamiento y dar continuidad a sus actividades de abastecimiento.
 
-**Características demográficas y estadísticas integradas:**  
-*   **Edad:** Entre 30 y 60 años.
-*   **Género:** Mixto, con representación equitativa según el contexto (mercados de abastos con predominio masculino; cadenas de supermercados con mayor participación femenina en roles de compras).
-*   **Ubicación geográfica y alcance de mercado:** Principalmente Lima Metropolitana (que concentra la mayor distribución del país) y capitales de región con mercados de abastos de alta actividad. En Lima Metropolitana, operan en un entorno que alberga más de **1,200 mercados de abastos**, donde los 4 mercados mayoristas principales manejan un volumen diario masivo de más de **8,000 toneladas de alimentos**.
-*   **Nivel educativo y tipología de negocio:** Variable, abarcando desde educación secundaria completa (comerciantes independientes de mercados de abastos) hasta educación superior universitaria o de posgrado (gerentes de compras de cadenas formales de supermercados).
-*   **Volumen de operaciones y participación comercial:** Entre **2 y 30 envíos recibidos por semana**, dependiendo del tamaño del negocio. En el canal moderno, las cadenas de supermercados (Wong, Plaza Vea, Tottus, Metro) representan una participación del **35 % del gasto en alimentos** de los hogares limeños de nivel socioeconómico medio y alto, lo que exige un estándar logístico de alta trazabilidad y confiabilidad.
+**Características demográficas y contexto:**  
+* **Edad:** Usuarios adultos con responsabilidad de compra o abastecimiento; se considera el rango de 25 a 60 años como referencia flexible para el diseño, no como criterio excluyente. La validación del Capítulo V incluye un participante de 26 años de este segmento, lo que refuerza la pertinencia de no restringirlo a mayores de 30 años.
+* **Género:** Mixto; la caracterización no presupone predominio de un género sin evidencia representativa.
+* **Ubicación geográfica y alcance de mercado:** Principalmente Lima Metropolitana y otras capitales de región con mercados de abastos, centros de distribución y establecimientos comerciales que reciben productos agrícolas.
+* **Nivel educativo y tipología de negocio:** Variable, desde comerciantes independientes hasta responsables con formación técnica o universitaria en compras, administración, logística y áreas relacionadas. La función de recepción y abastecimiento es el criterio central de pertenencia al segmento.
+* **Volumen de operaciones y participación comercial:** Depende del tamaño y tipo del negocio, la frecuencia de compra y la temporada. Las exigencias de planificación y trazabilidad pueden ser diferentes entre un comerciante independiente y una empresa distribuidora. El volumen de entregas se considera una variable de caracterización para las entrevistas, no una cifra generalizada para el mercado peruano.
 
 **Características psicográficas y conductuales:**  
-*   **Sensibilidad al tiempo:** Alta sensibilidad a la puntualidad de las entregas, ya que el retraso en productos perecibles impacta de manera directa en la frescura y calidad final del producto recibido.
-*   **Frustración operativa:** Frustración frecuente ante la falta de información proactiva de los transportistas sobre retrasos o incidencias en carretera.
-*   **Tecnología:** Mayor familiaridad con herramientas digitales de oficina (hojas de cálculo, correo electrónico) que el promedio del segmento transportista.
-*   **Disposición tecnológica:** Receptividad a adoptar herramientas que reduzcan la incertidumbre en su cadena de abastecimiento. En el caso de compradores formales (supermercados y distribuidoras), existe una exigencia creciente de trazabilidad como requisito contractual obligatorio para sus proveedores logísticos.
+* **Sensibilidad al tiempo:** Valoración de la puntualidad y de la información anticipada, debido a que los retrasos pueden afectar la organización de la recepción y la calidad de los productos perecibles.
+* **Frustración operativa:** Dificultad para planificar cuando no se reciben actualizaciones sobre la situación de los envíos o las incidencias en carretera.
+* **Tecnología:** Uso potencial de teléfonos inteligentes, hojas de cálculo, correo electrónico y otros medios de comunicación o gestión. La aplicación debe resultar comprensible para usuarios con distintos niveles de experiencia digital.
+* **Disposición tecnológica:** Hipótesis de receptividad a herramientas que reduzcan la incertidumbre en el abastecimiento y permitan consultar registros de entrega. Las exigencias formales de trazabilidad varían según la organización y las condiciones comerciales de cada usuario.
 
 **Puntos de dolor (Pain Points):**  
-*   Incertidumbre sobre la hora de llegada de los envíos, lo que obliga a mantener personal de recepción en espera durante periodos prolongados.
-*   Imposibilidad de anticipar retrasos que puedan generar desabastecimiento o pérdida de frescura del producto.
-*   Falta de un canal formal para recibir información sobre incidencias en ruta de parte del transportista.
-*   Dificultad para evaluar el desempeño de sus proveedores de transporte al carecer de registros históricos de cumplimiento.
-*   En el caso de compradores formales, presión creciente de sus propias cadenas de auditoría interna para documentar la trazabilidad de su cadena de suministro.
+* Incertidumbre sobre la hora de llegada de los envíos y dificultad para asignar oportunamente al personal de recepción.
+* Limitada capacidad de anticipar retrasos que puedan afectar el abastecimiento o la conservación de los productos.
+* Falta de información compartida sobre las incidencias del recorrido y su impacto estimado en la entrega.
+* Dificultad para revisar el cumplimiento de entregas anteriores cuando no se cuenta con un historial organizado.
+* Necesidad de respaldar la coordinación con proveedores mediante registros accesibles de las operaciones correspondientes.
+
+**Necesidades y relación con la propuesta:**
+
+| Necesidad del segmento | Funcionalidad propuesta por AgroFlet |
+|---|---|
+| Consultar los envíos que espera recibir. | Dashboard y detalle de los envíos asociados al comprador autenticado. |
+| Organizar el personal y el espacio de recepción. | Consulta del estado, la llegada estimada y sus actualizaciones. |
+| Anticipar cambios o contingencias. | Consulta de incidencias y notificaciones dentro de la aplicación. |
+| Comprender el avance de los productos. | Mapa con diferenciación de ruta planificada y última posición reportada. |
+| Revisar antecedentes de entregas. | Historial de operaciones autorizadas, búsqueda y filtros. |
 
 **Conclusión de los segmentos objetivos:**  
 
-La selección de los Medianos Productores Agrícolas y Acopiadores (Despachadores) y los Compradores Mayoristas y Encargados de Abastecimiento como segmentos objetivo de AgroFlet no responde a una decisión arbitraria, sino a un análisis riguroso de la cadena de valor agroalimentaria peruana. Ambos segmentos representan los dos extremos críticos de la misma operación logística: quien despacha la carga y quien la recibe. Esta interdependencia operativa los convierte en el foco ideal para una plataforma que busca insertarse como nodo de visibilidad y coordinación digital entre ambos actores.
+La selección de los Medianos Productores Agrícolas y Acopiadores (Despachadores) y los Compradores Mayoristas y Encargados de Abastecimiento responde a la complementariedad de sus responsabilidades dentro de una misma operación logística. Mientras el despachador organiza los recursos, programa los envíos y comunica su evolución, el comprador necesita conocer el estado de la carga y la llegada estimada para preparar su recepción. Esta relación justifica una plataforma que permita compartir información operativa de forma estructurada y con acceso restringido a los participantes autorizados.
 
-La magnitud estadística de ambos segmentos valida su potencial como mercado objetivo. Por un lado, los productores y acopiadores operan en un entorno donde el 78 % de las unidades agropecuarias tiene menos de 5 hectáreas, el 35 % de la producción se pierde entre la cosecha y el punto de venta, y más del 70 % del transporte agrícola carece de trazabilidad digital. Por el otro, los compradores mayoristas manejan volúmenes diarios superiores a las 8,000 toneladas de alimentos solo en Lima Metropolitana, con una exigencia creciente de confiabilidad y trazabilidad, especialmente en el canal moderno de supermercados, que ya representa el 35 % del gasto en alimentos de los hogares limeños de nivel socioeconómico medio y alto.
+El contexto agropecuario nacional documentado por el INEI (2023) y la magnitud de las pérdidas y desperdicios de alimentos estimada por Bedoya-Perales y Dal’ Magro (2021) sustentan la pertinencia de estudiar soluciones que contribuyan a mejorar los procesos de la cadena de suministro. Sin embargo, dichas fuentes no permiten calcular por sí mismas el tamaño del mercado de AgroFlet ni el porcentaje de pérdidas evitables mediante su uso. La identificación de las necesidades específicas proviene del proceso de needfinding desarrollado en el Capítulo II y de su posterior contrastación con las historias de usuario, los diseños y las entrevistas de validación.
 
-Además, ambos segmentos comparten una característica clave que los hace viables para la adopción de AgroFlet: disposición tecnológica diferenciada pero complementaria. Los productores, aunque operan en contextos de conectividad limitada, muestran alta receptividad a herramientas de bajo costo que reduzcan sus pérdidas. Los compradores, por su parte, ya cuentan con mayor madurez digital y, en el caso de los formales, exigen trazabilidad como requisito contractual. Esta dinámica crea un efecto de tracción cruzada: la adopción por parte de uno de los segmentos incentiva naturalmente la adopción del otro, reduciendo el costo de adquisición de usuarios y acelerando la penetración de la plataforma en el mercado. En síntesis, la concentración del problema logístico en la interacción entre estos dos actores, la magnitud económica de las pérdidas que enfrentan, su complementariedad operativa y su disposición diferenciada pero convergente hacia la digitalización, constituyen el sustento estratégico que justifica la selección de estos segmentos como foco inicial para el desarrollo, validación y escalamiento de AgroFlet.
+La complementariedad entre los dos segmentos permite plantear una hipótesis de adopción cruzada: si los despachadores registran información útil y actualizada, los compradores pueden beneficiarse de su consulta; si los compradores valoran dicha visibilidad, los despachadores pueden encontrar incentivos para mantener los registros. Esta dinámica constituye una oportunidad de negocio que deberá validarse empíricamente, no un efecto comercial ya demostrado. En síntesis, la selección de los segmentos responde a la coincidencia de sus necesidades de coordinación, a la relevancia del problema en la cadena agroalimentaria y a la posibilidad de evaluar una solución web compartida en escenarios de operación concretos.
